@@ -175,7 +175,8 @@ class Guest {
 
         let passwordSql = '';
         if (data.password !== undefined) {
-            passwordSql = 'password = ?,';
+            // 改密时同步递增 token_version，使客人旧令牌立即失效（与 updatePassword 一致）
+            passwordSql = 'password = ?, token_version = token_version + 1,';
             params.push(data.password || null);
         }
 

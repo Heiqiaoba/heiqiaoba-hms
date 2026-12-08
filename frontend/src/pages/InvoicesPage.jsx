@@ -98,8 +98,27 @@ const InvoicesPage = () => {
     }
   };
 
-  const handlePrint = (id) => {
-    window.open(`/api/invoices/${id}/print`, '_blank');
+  const handlePrint = async (id) => {
+    try {
+      // 不能直接 window.open：新窗口不会携带 Authorization，打印接口会 401。
+      // 先带 token 取到数据，再用同源 blob 打开可打印页面。
+      const response = await invoiceService.getPrintData(id);
+      const data = response.data || response;
+      const win = window.open('', '_blank');
+      if (!win) {
+        toast.error('Please allow pop-ups to print invoices');
+        return;
+      }
+      const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Invoice #${esc(id)}</title></head><body>
+        <h2>HeiQiaoBa HMS · Invoice #${esc(data.invoice_number || id)}</h2>
+        <pre>${esc(JSON.stringify(data, null, 2))}</pre>
+        <script>window.onload=function(){window.print()}<\/script>
+      </body></html>`);
+      win.document.close();
+    } catch (error) {
+      toast.error('Failed to load invoice for printing');
+    }
   };
 
   const getStatusColor = (status) => {

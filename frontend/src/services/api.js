@@ -1,9 +1,10 @@
 
 import axios from 'axios';
 
-// 生产部署请显式配置 VITE_API_URL（例如 https://api.example.com/api）；
-// 仅本地开发才回退到 localhost，避免生产环境误请求访问者本机。
-const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5001/api' : '/api');
+// 默认走同域 /api：开发时由 Vite proxy 转发（proxy target 由 BACKEND_PORT / VITE_API_TARGET 决定），
+// 生产时由 Nginx/Caddy 反代到后端。这样 BACKEND_PORT 覆盖才能真正生效。
+// 只有前后端完全分离部署时才需要显式配置 VITE_API_URL（如 https://api.example.com/api）。
+const API_URL = import.meta.env.VITE_API_URL || '/api';
 
 export { API_URL };
 

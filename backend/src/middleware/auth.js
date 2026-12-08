@@ -19,6 +19,11 @@ function handleJwtError(res, error) {
     if (error.name === 'TokenExpiredError') {
         return authError(res, 401, 'Token expired');
     }
+    // 数据库结构未迁移（例如手动复制旧库跳过迁移）时给出可诊断提示
+    if (error.code === 'ER_BAD_FIELD_ERROR' && /token_version/.test(error.sqlMessage || '')) {
+        console.error('Database schema not migrated:', error.message);
+        return authError(res, 500, 'Database schema not migrated. Run npm run db:migrate.');
+    }
     console.error('Authentication error:', error.message);
     return authError(res, 500, 'Authentication error');
 }

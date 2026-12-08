@@ -73,6 +73,16 @@ const invoiceService = {
     }
   },
 
+  // 获取打印所需数据（走 api 实例，自动携带 Authorization）
+  async getPrintData(id) {
+    try {
+      const response = await api.get(`/invoices/${id}/print`);
+      return response.data;
+    } catch (error) {
+      throw error.response?.data || error.message;
+    }
+  },
+
   // Send invoice email
   async sendInvoiceEmail(id, email) {
     try {

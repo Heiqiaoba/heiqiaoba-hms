@@ -1,12 +1,6 @@
 // ============================================
 // HELPER FUNCTIONS
 // ============================================
-const crypto = require('crypto');
-
-// 生成带可选前缀的唯一 ID（密码学安全，可用于令牌/邀请码等场景）
-const generateId = (prefix = '') => {
-    return `${prefix}${crypto.randomUUID()}`.toUpperCase();
-};
 
 // Validate email format
 const isValidEmail = (email) => {
@@ -16,6 +10,5 @@ const isValidEmail = (email) => {
 };
 
 module.exports = {
-    generateId,
     isValidEmail
 };

@@ -41,15 +41,7 @@ const emailService = {
         }
     },
 
-    // Send password reset email
-    async sendPasswordReset(email) {
-        try {
-            const response = await api.post('/email/password-reset', { email });
-            return response.data;
-        } catch (error) {
-            throw error.response?.data || error.message;
-        }
-    },
+    // 注意：后端的 /email/password-reset 因安全原因已移除，故前端不再保留对应方法。
 
     // Send welcome email (admin only)
     async sendWelcomeEmail(email, name, password) {

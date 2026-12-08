@@ -18,11 +18,18 @@ trap 'rm -rf "$WORK"' EXIT
 
 mkdir -p "$OUT_DIR"
 
+# 只读取 DB_* 变量，不 source 整个 .env：
+# EMAIL_FROM 这类值（如 "HeiQiaoBa HMS <...>"）在 shell 里 source 会语法报错，
+# 且 source 任意内容有执行风险。逐行解析并去掉可选引号即可。
 if [ -f "$ROOT/backend/.env" ]; then
-  set -a
-  # shellcheck disable=SC1090
-  source "$ROOT/backend/.env"
-  set +a
+  while IFS='=' read -r key value; do
+    case "$key" in
+      DB_HOST|DB_PORT|DB_USER|DB_PASSWORD|DB_NAME)
+        value="${value%\"}"; value="${value#\"}"; value="${value%\'}"; value="${value#\'}"
+        export "$key=$value"
+        ;;
+    esac
+  done < <(grep -vE '^[[:space:]]*(#|$)' "$ROOT/backend/.env")
 fi
 DB_USER="${DB_USER:-root}"
 DB_NAME="${DB_NAME:-heiqiaoba_hms}"
