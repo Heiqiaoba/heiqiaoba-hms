@@ -1,15 +1,38 @@
 # 生产部署指引
 
 > 本项目的生产部署目标是一台带 Docker 的 Linux 服务器（个人 VPS/云主机）。
-> 本文给出最小可运行方案，不含第三方 PaaS 绑定。
+> 推荐用根目录的 `docker-compose.prod.yml` 一条命令起全栈（MySQL + 后端 + 前端 + Caddy 自动 HTTPS）。
 
 ## 1. 准备
 
 - Docker + Docker Compose v2
-- 一个域名（可选，建议配 HTTPS）
-- 服务器开放 80/443（若用反代）或后端端口
+- 一个域名（Caddy 自动申请 HTTPS 证书用）
+- 服务器开放 80/443
 
-## 2. 配置环境变量
+## 2. 一键生产部署（推荐）
+
+```bash
+cp .env.production.example .env.production
+# 编辑 .env.production：至少填写 DOMAIN / DB_PASSWORD / JWT_SECRET
+docker compose --env-file .env.production -f docker-compose.prod.yml up -d --build
+```
+
+访问 `https://你的域名`，Caddy 会自动申请并续期证书。
+只有 Caddy 暴露 80/443；MySQL、后端、前端都在内网，不直接暴露公网。
+
+常用运维：
+
+```bash
+docker compose --env-file .env.production -f docker-compose.prod.yml logs -f backend
+docker compose --env-file .env.production -f docker-compose.prod.yml ps
+docker compose --env-file .env.production -f docker-compose.prod.yml down
+```
+
+## 3. 手工部署（不用 Docker 全栈时）
+
+以下为不使用生产 compose 时的手工方案，需自备 Nginx/Caddy 与 Node 运行环境。
+
+### 配置环境变量
 
 ```bash
 cp backend/.env.example backend/.env
@@ -34,7 +57,7 @@ cp frontend/.env.example frontend/.env
 - `VITE_API_URL`：后端 API 地址。若前后端同域反代（`/api` → 后端），填 `/api`；
   否则填 `https://api.example.com/api`。
 
-## 3. 启动数据库
+## 3.1 启动数据库
 
 ```bash
 cd backend && docker compose up -d mysql
@@ -43,7 +66,7 @@ cd backend && docker compose up -d mysql
 > 数据卷 `mysql_data` 持久化在 Docker 命名卷中，容器重建不丢数据。
 > compose 文件默认把 3306 暴露到 `127.0.0.1`，生产建议进一步限制访问来源。
 
-## 4. 构建并启动后端
+## 3.2 构建并启动后端
 
 ```bash
 cd backend
@@ -53,7 +76,7 @@ NODE_ENV=production npm start      # 建议用 pm2 / systemd 守护
 
 后端监听 `PORT`（默认 5001），健康检查：`/api/health`。
 
-## 5. 构建并启动前端
+## 3.3 构建并启动前端
 
 ```bash
 cd frontend
@@ -82,7 +105,7 @@ server {
 
 HTTPS 建议用 Caddy 自动申请证书，或在 Nginx 前挂 Cloudflare / certbot。
 
-## 6. 备份
+## 4. 备份
 
 详见根目录 [`scripts/backup.sh`](../scripts/backup.sh) 与 README「备份与恢复」章节。
 生产建议加 cron 每日备份并异地保存：
@@ -91,7 +114,7 @@ HTTPS 建议用 Caddy 自动申请证书，或在 Nginx 前挂 Cloudflare / cert
 0 3 * * * /path/to/heiqiaoba-hms/scripts/backup.sh /path/to/backups >> /var/log/hms-backup.log 2>&1
 ```
 
-## 7. 升级
+## 5. 升级
 
 ```bash
 git pull

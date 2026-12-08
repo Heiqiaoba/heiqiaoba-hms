@@ -1,0 +1,96 @@
+# 生产全栈编排：MySQL + 后端 + 前端(Nginx) + Caddy(自动 HTTPS)
+#
+# 用法：
+#   1. cp .env.production.example .env.production 并填写域名与密钥
+#   2. docker compose --env-file .env.production -f docker-compose.prod.yml up -d --build
+#
+# 说明：
+#   - 只有 Caddy 暴露 80/443；MySQL/后端/前端都不直接暴露到公网
+#   - 数据库用命名卷持久化；后端启动前自动执行迁移
+#   - Caddy 自动申请并续期 Let's Encrypt 证书
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: heiqiaoba-hms-mysql
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?请在 .env.production 设置 DB_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME:-heiqiaoba_hms}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"${DB_PASSWORD}\" mysqladmin ping -h 127.0.0.1 -u root --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: heiqiaoba-hms-backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 5001
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: ${DB_PASSWORD:?请在 .env.production 设置 DB_PASSWORD}
+      DB_NAME: ${DB_NAME:-heiqiaoba_hms}
+      JWT_SECRET: ${JWT_SECRET:?请在 .env.production 设置 JWT_SECRET}
+      JWT_EXPIRE: ${JWT_EXPIRE:-1d}
+      CLIENT_URL: https://${DOMAIN:?请在 .env.production 设置 DOMAIN}
+      FRONTEND_URL: https://${DOMAIN}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_NAME: ${ADMIN_NAME:-Administrator}
+      SEED_DEMO_DATA: "false"
+      EMAIL_HOST: ${EMAIL_HOST:-}
+      EMAIL_PORT: ${EMAIL_PORT:-587}
+      EMAIL_USER: ${EMAIL_USER:-}
+      EMAIL_PASS: ${EMAIL_PASS:-}
+      EMAIL_FROM: ${EMAIL_FROM:-HeiQiaoBa HMS <noreply@example.com>}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5001/api/health/live"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: heiqiaoba-hms-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: heiqiaoba-hms-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?请在 .env.production 设置 DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+
+volumes:
+  mysql_data:
+  caddy_data:
+  caddy_config:

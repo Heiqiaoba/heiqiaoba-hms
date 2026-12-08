@@ -76,10 +76,27 @@ initializeDatabase().then(success => {
 });
 
 // ============================================
-// Health check
+// Health check：liveness（进程存活，不查依赖）/ readiness（查 DB）/ 兼容旧 /health
 // ============================================
+const { pool } = require('./config/db');
+
+// liveness：只要进程能响应就 200，DB 抖动不应导致编排器误重启
+app.get('/api/health/live', (req, res) => {
+    res.json({ status: 'ok', uptime: process.uptime(), timestamp: new Date().toISOString() });
+});
+
+// readiness：真正 SELECT 1 探库，DB 不可用才 503
+app.get('/api/health/ready', async (req, res) => {
+    try {
+        await pool.execute('SELECT 1');
+        res.json({ status: 'ready', timestamp: new Date().toISOString() });
+    } catch (error) {
+        res.status(503).json({ status: 'not_ready', message: 'Database unavailable', timestamp: new Date().toISOString() });
+    }
+});
+
+// 兼容旧探针与脚本：沿用原来的语义（DB 未就绪返回 503）
 app.get('/api/health', (req, res) => {
-    // 数据库初始化失败时返回 503，避免编排工具把无数据库的实例当成健康节点
     if (!dbReady) {
         return res.status(503).json({
             status: 'degraded',

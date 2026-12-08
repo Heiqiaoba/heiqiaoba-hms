@@ -1,0 +1,12 @@
+# Caddy 自动 HTTPS：域名由环境变量注入，反代到前端 Nginx
+{$DOMAIN} {
+  reverse_proxy frontend:80
+
+  encode zstd gzip
+
+  header {
+    X-Content-Type-Options nosniff
+    X-Frame-Options DENY
+    Referrer-Policy strict-origin-when-cross-origin
+  }
+}
