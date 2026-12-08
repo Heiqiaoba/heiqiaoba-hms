@@ -1,0 +1,35 @@
+# 本地开发用 MySQL 8（供 scripts/start.sh 一键启动）
+#
+# 用法：
+#   cd backend && docker compose up -d mysql
+#   docker compose exec mysql mysql -u root -p"$DB_PASSWORD" -e "SHOW DATABASES;"
+#
+# 数据存放在命名卷 heiqiaoba-hms-mysql-data，容器重建不丢数据。
+# 端口与凭据由根目录/backend 的 .env 或环境变量覆盖；默认值见下方。
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: heiqiaoba-hms-mysql
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      # 注意：不要设置 --default-authentication-plugin=mysql_native_password
+      # 该参数在 MySQL 8.4 已移除；mysql2@3 原生支持默认的 caching_sha2_password
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root}
+      MYSQL_DATABASE: ${DB_NAME:-heiqiaoba_hms}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      # 用 MYSQL_PWD 传递密码，避免出现在命令行/容器进程列表；仅探活，凭据由应用层验证
+      test: ["CMD-SHELL", "MYSQL_PWD=\"${DB_PASSWORD:-root}\" mysqladmin ping -h 127.0.0.1 -u root --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mysql_data:

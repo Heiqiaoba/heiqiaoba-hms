@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Environment variables (the .example files ARE committed)
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Build output
+dist/
+build/
+coverage/
+
+# IDE / OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local database files
+*.sqlite
+*.db
+
+# 一键脚本的 PID 文件（scripts/start.sh 生成）
+.dev-pids
+
+# Backups
+backups/
+
+# 日志（脚本日志写在 /tmp，不由仓库管理）
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp

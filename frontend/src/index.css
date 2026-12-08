@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply hqb-bg-gray-50;
+  }
+}
+
+@layer components {
+  .hqb-btn-primary {
+    @apply hqb-bg-primary-600 hover:hqb-bg-primary-700 hqb-text-white hqb-font-medium hqb-py-2 hqb-px-4 hqb-rounded-lg hqb-transition-colors;
+  }
+  .hqb-btn-secondary {
+    @apply hqb-bg-gray-200 hover:hqb-bg-gray-300 hqb-text-gray-800 hqb-font-medium hqb-py-2 hqb-px-4 hqb-rounded-lg hqb-transition-colors;
+  }
+  .hqb-btn-danger {
+    @apply hqb-bg-red-600 hover:hqb-bg-red-700 hqb-text-white hqb-font-medium hqb-py-2 hqb-px-4 hqb-rounded-lg hqb-transition-colors;
+  }
+  .hqb-input-field {
+    @apply hqb-w-full hqb-px-3 hqb-py-2 hqb-border hqb-border-gray-300 hqb-rounded-lg focus:hqb-outline-none focus:hqb-ring-2 focus:hqb-ring-primary-500 focus:hqb-border-transparent;
+  }
+  .hqb-card {
+    @apply hqb-bg-white hqb-rounded-xl hqb-shadow-sm hover:hqb-shadow-md hqb-transition-shadow hqb-p-6;
+  }
+}
