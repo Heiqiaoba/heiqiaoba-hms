@@ -73,6 +73,7 @@ CREATE TABLE IF NOT EXISTS room_types (
 CREATE TABLE IF NOT EXISTS rooms (
     id INT PRIMARY KEY AUTO_INCREMENT,
     room_number VARCHAR(10) NOT NULL UNIQUE,
+    image_url VARCHAR(255),
     room_type_id INT NOT NULL,
     floor INT DEFAULT 1,
     building VARCHAR(50) DEFAULT 'Main',

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
-import { FaPlus, FaSearch, FaEdit, FaTrash, FaEye } from 'react-icons/fa';
+import { FaPlus, FaSearch, FaEdit, FaTrash, FaEye, FaDownload } from 'react-icons/fa';
+import { exportCsv } from '../utils/csv';
 import guestService from '../services/guestService';
 import GuestForm from '../components/guests/GuestForm';
 
@@ -63,16 +64,33 @@ const GuestsPage = () => {
       {/* Header */}
       <div className="hqb-flex hqb-flex-col sm:hqb-flex-row hqb-justify-between hqb-items-start sm:hqb-items-center hqb-mb-6">
         <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">Guests</h1>
-        <button
-          onClick={() => {
-            setEditingGuest(null);
-            setShowForm(true);
-          }}
-          className="hqb-mt-3 sm:hqb-mt-0 hqb-btn-primary hqb-flex hqb-items-center"
-        >
-          <FaPlus className="hqb-mr-2" />
-          Add Guest
-        </button>
+        <div className="hqb-flex hqb-gap-2 hqb-mt-3 sm:hqb-mt-0">
+          <button
+            onClick={() => exportCsv(guests, [
+              { key: 'id', label: 'ID' },
+              { key: 'first_name', label: 'First Name' },
+              { key: 'last_name', label: 'Last Name' },
+              { key: 'email', label: 'Email' },
+              { key: 'phone', label: 'Phone' },
+              { key: 'total_stays', label: 'Total Stays' },
+              { key: 'total_spent', label: 'Total Spent' }
+            ], 'HeiQiaoBa-HMS-guests.csv')}
+            className="hqb-btn-secondary hqb-flex hqb-items-center"
+          >
+            <FaDownload className="hqb-mr-2" />
+            Export CSV
+          </button>
+          <button
+            onClick={() => {
+              setEditingGuest(null);
+              setShowForm(true);
+            }}
+            className="hqb-btn-primary hqb-flex hqb-items-center"
+          >
+            <FaPlus className="hqb-mr-2" />
+            Add Guest
+          </button>
+        </div>
       </div>
 
       {/* Search */}

@@ -8,6 +8,7 @@ const RoomForm = ({ room, onClose, onSuccess }) => {
   const [roomTypes, setRoomTypes] = useState([]);
   const [formData, setFormData] = useState({
     room_number: '',
+    image_url: '',
     room_type_id: '',
     floor: 1,
     building: 'Main',
@@ -23,6 +24,7 @@ const RoomForm = ({ room, onClose, onSuccess }) => {
     if (room) {
       setFormData({
         room_number: room.room_number || '',
+        image_url: room.image_url || '',
         room_type_id: room.room_type_id || '',
         floor: room.floor || 1,
         building: room.building || 'Main',
@@ -106,6 +108,20 @@ const RoomForm = ({ room, onClose, onSuccess }) => {
                 className="hqb-input-field"
                 placeholder="101"
                 required
+              />
+            </div>
+
+            <div>
+              <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">
+                Image URL
+              </label>
+              <input
+                type="text"
+                name="image_url"
+                value={formData.image_url}
+                onChange={handleChange}
+                className="hqb-input-field"
+                placeholder="https://example.com/room.jpg"
               />
             </div>
 

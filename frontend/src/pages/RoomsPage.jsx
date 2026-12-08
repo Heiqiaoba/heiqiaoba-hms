@@ -121,6 +121,15 @@ const RoomsPage = () => {
         <div className="hqb-grid hqb-grid-cols-1 sm:hqb-grid-cols-2 lg:hqb-grid-cols-3 xl:hqb-grid-cols-4 hqb-gap-4">
           {rooms.map((room) => (
             <div key={room.id} className="hqb-card hover:hqb-shadow-lg hqb-transition-all hqb-duration-300">
+              {room.image_url && (
+                <img
+                  src={room.image_url}
+                  alt={`Room ${room.room_number}`}
+                  className="hqb-w-full hqb-h-40 hqb-object-cover hqb-rounded-lg hqb-mb-3"
+                  loading="lazy"
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                />
+              )}
               <div className="hqb-flex hqb-justify-between hqb-items-start hqb-mb-3">
                 <div>
                   <p className="hqb-text-lg hqb-font-bold hqb-text-gray-900">Room {room.room_number}</p>

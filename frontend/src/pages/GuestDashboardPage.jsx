@@ -14,7 +14,8 @@ import {
     FaTimes,
     FaUtensils,      // ✅ Food Orders icon
     FaShoppingCart,  // ✅ Additional food icon
-    FaEnvelope       // ✅ Messages icon
+    FaEnvelope,      // ✅ Messages icon
+    FaLock           // ✅ Change password icon
 } from 'react-icons/fa';
 
 const GuestDashboardPage = () => {
@@ -29,6 +30,9 @@ const GuestDashboardPage = () => {
     const [foodLoading, setFoodLoading] = useState(false); // ✅ NEW
     const [activeTab, setActiveTab] = useState('dashboard');
     const [showEditModal, setShowEditModal] = useState(false);
+    const [showPwdModal, setShowPwdModal] = useState(false);
+    const [pwdForm, setPwdForm] = useState({ currentPassword: '', newPassword: '' });
+    const [pwdLoading, setPwdLoading] = useState(false);
     const [editLoading, setEditLoading] = useState(false);
     const [editForm, setEditForm] = useState({
         first_name: '',
@@ -165,6 +169,31 @@ const GuestDashboardPage = () => {
         setShowEditModal(true);
     };
 
+    const handleChangePassword = async (e) => {
+        e.preventDefault();
+        const token = localStorage.getItem('guestToken');
+        setPwdLoading(true);
+        try {
+            const response = await fetch(`${API_URL}/guest/change-password`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify(pwdForm)
+            });
+            const data = await response.json();
+            if (data.success) {
+                toast.success('密码已修改');
+                setPwdForm({ currentPassword: '', newPassword: '' });
+                setShowPwdModal(false);
+            } else {
+                toast.error(data.message || '修改失败');
+            }
+        } catch (error) {
+            toast.error('修改失败，请重试');
+        } finally {
+            setPwdLoading(false);
+        }
+    };
+
     const handleEditChange = (e) => {
         const { name, value } = e.target;
         setEditForm(prev => ({ ...prev, [name]: value }));
@@ -291,12 +320,20 @@ const GuestDashboardPage = () => {
                             <p className="hqb-text-gray-600">{guest?.email}</p>
                             <p className="hqb-text-gray-500 hqb-text-sm">{guest?.phone}</p>
                         </div>
-                        <button 
-                            onClick={handleEditClick}
-                            className="hqb-btn-secondary hqb-text-sm hqb-flex hqb-items-center hqb-gap-2"
-                        >
-                            <FaEdit /> Edit Profile
-                        </button>
+                        <div className="hqb-flex hqb-flex-col sm:hqb-flex-row hqb-gap-2">
+                            <button
+                                onClick={() => setShowPwdModal(true)}
+                                className="hqb-btn-secondary hqb-text-sm hqb-flex hqb-items-center hqb-gap-2"
+                            >
+                                <FaLock /> Change Password
+                            </button>
+                            <button
+                                onClick={handleEditClick}
+                                className="hqb-btn-secondary hqb-text-sm hqb-flex hqb-items-center hqb-gap-2"
+                            >
+                                <FaEdit /> Edit Profile
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -691,6 +728,46 @@ const GuestDashboardPage = () => {
                                     {editLoading ? 'Saving...' : 'Save Changes'}
                                 </button>
                             </div>
+                        </form>
+                    </div>
+                </div>
+            )}
+
+            {/* Change Password Modal */}
+            {showPwdModal && (
+                <div className="hqb-fixed hqb-inset-0 hqb-z-50 hqb-overflow-y-auto hqb-bg-black/50 hqb-flex hqb-items-center hqb-justify-center hqb-p-4">
+                    <div className="hqb-w-full hqb-max-w-md hqb-rounded-xl hqb-bg-white hqb-p-6">
+                        <div className="hqb-flex hqb-justify-between hqb-items-center hqb-mb-4">
+                            <h2 className="hqb-text-lg hqb-font-bold hqb-text-gray-900">Change Password</h2>
+                            <button onClick={() => setShowPwdModal(false)} className="hqb-text-gray-400 hover:hqb-text-gray-600">
+                                <FaTimes />
+                            </button>
+                        </div>
+                        <form onSubmit={handleChangePassword} className="hqb-space-y-4">
+                            <div>
+                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-mb-1">Current Password</label>
+                                <input
+                                    type="password"
+                                    className="hqb-input-field"
+                                    value={pwdForm.currentPassword}
+                                    onChange={(e) => setPwdForm({ ...pwdForm, currentPassword: e.target.value })}
+                                    required
+                                />
+                            </div>
+                            <div>
+                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-mb-1">New Password</label>
+                                <input
+                                    type="password"
+                                    className="hqb-input-field"
+                                    value={pwdForm.newPassword}
+                                    onChange={(e) => setPwdForm({ ...pwdForm, newPassword: e.target.value })}
+                                    placeholder="至少 8 位，含大小写、数字和特殊字符"
+                                    required
+                                />
+                            </div>
+                            <button type="submit" disabled={pwdLoading} className="hqb-btn-primary hqb-w-full hqb-disabled:opacity-50">
+                                {pwdLoading ? 'Saving...' : 'Change Password'}
+                            </button>
                         </form>
                     </div>
                 </div>

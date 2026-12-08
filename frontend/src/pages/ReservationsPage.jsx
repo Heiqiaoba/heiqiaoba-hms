@@ -11,8 +11,10 @@ import {
     FaSignOutAlt,
     FaCalendarAlt,
     FaBed,
+    FaDownload,
 } from 'react-icons/fa';
 
+import { exportCsv } from '../utils/csv';
 import reservationService from '../services/reservationService';
 import ReservationForm from '../components/reservations/ReservationForm';
 
@@ -247,6 +249,24 @@ const ReservationsPage = () => {
                     >
                         <FaSyncAlt className={loading ? 'hqb-animate-spin' : ''} />
                         Refresh
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() => exportCsv(reservations, [
+                            { key: 'id', label: 'ID' },
+                            { key: 'reservation_number', label: 'Reservation' },
+                            { key: 'guest_name', label: 'Guest' },
+                            { key: 'room_number', label: 'Room' },
+                            { key: 'check_in_date', label: 'Check-in' },
+                            { key: 'check_out_date', label: 'Check-out' },
+                            { key: 'total_amount', label: 'Total' },
+                            { key: 'reservation_status', label: 'Status' }
+                        ], 'HeiQiaoBa-HMS-reservations.csv')}
+                        className="hqb-btn-secondary hqb-flex hqb-items-center hqb-justify-center hqb-gap-2"
+                    >
+                        <FaDownload />
+                        Export CSV
                     </button>
 
                     <button

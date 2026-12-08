@@ -28,6 +28,7 @@ import FoodOrdersPage from './pages/FoodOrdersPage';
 
 // ✅ Import the 404 Page
 import NotFoundPage from './pages/NotFoundPage';
+import NotificationsPage from './pages/NotificationsPage';
 
 // Layout Component
 import Layout from './components/common/Layout';
@@ -201,6 +202,14 @@ function App() {
               <ProtectedRoute>
                 <Layout>
                   <FoodOrdersPage />
+                </Layout>
+              </ProtectedRoute>
+            } />
+
+            <Route path="/notifications" element={
+              <ProtectedRoute>
+                <Layout>
+                  <NotificationsPage />
                 </Layout>
               </ProtectedRoute>
             } />

@@ -14,6 +14,7 @@ import {
   FaCog,
   FaSignOutAlt,
   FaHotel,
+  FaBell,
   FaUserCircle,
   FaFileInvoice,
   FaMoneyBillWave,
@@ -42,6 +43,7 @@ const Sidebar = ({ isOpen = false, onClose = () => {} }) => {
     { path: '/housekeeping', icon: FaBroom, label: 'Housekeeping' },
     { path: '/maintenance', icon: FaTools, label: 'Maintenance' },
     { path: '/reports', icon: FaChartBar, label: 'Reports' },
+    { path: '/notifications', icon: FaBell, label: 'Notifications' },
   ];
 
   // Admin/Manager only items

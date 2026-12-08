@@ -6,7 +6,7 @@ const withDefault = (value, fallback) => (value === undefined || value === null 
 
 // Columns that can be changed through update()
 const UPDATABLE_FIELDS = [
-    'room_number', 'room_type_id', 'floor', 'building', 'status',
+    'room_number', 'image_url', 'room_type_id', 'floor', 'building', 'status',
     'housekeeping_status', 'price_override', 'amenities', 'notes', 'is_active'
 ];
 
@@ -68,17 +68,18 @@ class Room {
 
     static async create(data) {
         const {
-            room_number, room_type_id, floor, building, status,
+            room_number, image_url, room_type_id, floor, building, status,
             housekeeping_status, price_override, amenities, notes
         } = data;
 
         const [result] = await pool.execute(
             `INSERT INTO rooms (
-                room_number, room_type_id, floor, building, status,
+                room_number, image_url, room_type_id, floor, building, status,
                 housekeeping_status, price_override, amenities, notes
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             [
                 room_number,
+                toNull(image_url),
                 room_type_id,
                 withDefault(floor, 1),
                 withDefault(building, 'Main'),

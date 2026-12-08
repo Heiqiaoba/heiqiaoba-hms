@@ -59,6 +59,7 @@ const SettingsPage = () => {
 
     // Audit logs state
     const [auditLogs, setAuditLogs] = useState([]);
+    const [expandedLog, setExpandedLog] = useState(null);
     const [auditLoading, setAuditLoading] = useState(false);
 
     useEffect(() => {
@@ -583,7 +584,8 @@ const SettingsPage = () => {
                                 </thead>
                                 <tbody>
                                     {auditLogs.map(log => (
-                                        <tr key={log.id} className="hqb-border-b hqb-border-gray-100 hover:hqb-bg-gray-50 hqb-transition">
+                                        <React.Fragment key={log.id}>
+                                        <tr className="hqb-border-b hqb-border-gray-100 hover:hqb-bg-gray-50 hqb-transition">
                                             <td className="hqb-py-3 hqb-px-4 hqb-text-sm hqb-text-gray-500">
                                                 {new Date(log.created_at).toLocaleString()}
                                             </td>
@@ -604,10 +606,38 @@ const SettingsPage = () => {
                                             <td className="hqb-py-3 hqb-px-4 hqb-text-sm hqb-text-gray-600 hqb-capitalize">
                                                 {log.entity}
                                             </td>
-                                            <td className="hqb-py-3 hqb-px-4 hqb-text-sm hqb-text-gray-500 hqb-max-w-xs hqb-truncate">
-                                                {log.entity_id ? `ID: ${log.entity_id}` : '-'}
+                                            <td className="hqb-py-3 hqb-px-4 hqb-text-sm hqb-text-gray-500">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setExpandedLog(expandedLog === log.id ? null : log.id)}
+                                                    className="hqb-text-primary-600 hover:hqb-underline"
+                                                    title="查看变更详情"
+                                                >
+                                                    {log.entity_id ? `ID: ${log.entity_id}` : '-'} {log.previous_data || log.new_data ? '· 详情' : ''}
+                                                </button>
                                             </td>
                                         </tr>
+                                        {expandedLog === log.id && (
+                                            <tr key={`${log.id}-detail`} className="hqb-bg-gray-50">
+                                                <td colSpan={5} className="hqb-py-3 hqb-px-4">
+                                                    <div className="hqb-grid hqb-grid-cols-1 md:hqb-grid-cols-2 hqb-gap-4">
+                                                        <div>
+                                                            <p className="hqb-text-xs hqb-font-semibold hqb-text-gray-500 hqb-mb-1">Before</p>
+                                                            <pre className="hqb-text-xs hqb-bg-white hqb-p-2 hqb-rounded hqb-overflow-x-auto">
+                                                                {log.previous_data ? JSON.stringify(typeof log.previous_data === 'string' ? JSON.parse(log.previous_data || '{}') : log.previous_data, null, 2) : '-'}
+                                                            </pre>
+                                                        </div>
+                                                        <div>
+                                                            <p className="hqb-text-xs hqb-font-semibold hqb-text-gray-500 hqb-mb-1">After</p>
+                                                            <pre className="hqb-text-xs hqb-bg-white hqb-p-2 hqb-rounded hqb-overflow-x-auto">
+                                                                {log.new_data ? JSON.stringify(typeof log.new_data === 'string' ? JSON.parse(log.new_data || '{}') : log.new_data, null, 2) : '-'}
+                                                            </pre>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        )}
+                                        </React.Fragment>
                                     ))}
                                 </tbody>
                             </table>
