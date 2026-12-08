@@ -13,7 +13,8 @@ import {
     FaEdit,
     FaTimes,
     FaUtensils,      // ✅ Food Orders icon
-    FaShoppingCart   // ✅ Additional food icon
+    FaShoppingCart,  // ✅ Additional food icon
+    FaEnvelope       // ✅ Messages icon
 } from 'react-icons/fa';
 
 const GuestDashboardPage = () => {
@@ -21,6 +22,9 @@ const GuestDashboardPage = () => {
     const [reservations, setReservations] = useState([]);
     const [invoices, setInvoices] = useState([]);
     const [foodOrders, setFoodOrders] = useState([]); // ✅ NEW
+    const [messages, setMessages] = useState([]);
+    const [msgForm, setMsgForm] = useState({ subject: '', content: '' });
+    const [msgSending, setMsgSending] = useState(false);
     const [loading, setLoading] = useState(true);
     const [foodLoading, setFoodLoading] = useState(false); // ✅ NEW
     const [activeTab, setActiveTab] = useState('dashboard');
@@ -39,6 +43,7 @@ const GuestDashboardPage = () => {
     useEffect(() => {
         fetchGuestData();
         fetchFoodOrders(); // ✅ Fetch food orders
+        fetchMessages();
     }, []);
 
     const fetchGuestData = async () => {
@@ -103,6 +108,49 @@ const GuestDashboardPage = () => {
             console.error('Error fetching food orders:', error);
         } finally {
             setFoodLoading(false);
+        }
+    };
+
+    const fetchMessages = async () => {
+        const token = localStorage.getItem('guestToken');
+        if (!token) return;
+        try {
+            const response = await fetch(`${API_URL}/guest/messages`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const data = await response.json();
+            if (data.success) setMessages(data.data || []);
+        } catch (error) {
+            console.error('Error fetching messages:', error);
+        }
+    };
+
+    const handleSendMessage = async (e) => {
+        e.preventDefault();
+        const token = localStorage.getItem('guestToken');
+        if (!msgForm.subject.trim() || !msgForm.content.trim()) {
+            toast.error('请填写主题和内容');
+            return;
+        }
+        setMsgSending(true);
+        try {
+            const response = await fetch(`${API_URL}/guest/messages`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify(msgForm)
+            });
+            const data = await response.json();
+            if (data.success) {
+                toast.success('留言已发送');
+                setMsgForm({ subject: '', content: '' });
+                fetchMessages();
+            } else {
+                toast.error(data.message || '发送失败');
+            }
+        } catch (error) {
+            toast.error('发送失败，请重试');
+        } finally {
+            setMsgSending(false);
         }
     };
 
@@ -287,6 +335,17 @@ const GuestDashboardPage = () => {
                         <FaUtensils className="hqb-inline hqb-mr-2" />
                         Food Orders
                     </button>
+                    <button
+                        onClick={() => setActiveTab('messages')}
+                        className={`hqb-px-4 hqb-py-2 hqb-border-b-2 hqb-transition-colors hqb-whitespace-nowrap ${
+                            activeTab === 'messages'
+                                ? 'hqb-border-primary-500 hqb-text-primary-600'
+                                : 'hqb-border-transparent hqb-text-gray-500 hover:hqb-text-gray-700'
+                        }`}
+                    >
+                        <FaEnvelope className="hqb-inline hqb-mr-2" />
+                        Messages
+                    </button>
                 </div>
 
                 {/* Reservations Tab */}
@@ -451,6 +510,63 @@ const GuestDashboardPage = () => {
                                                 </p>
                                             </div>
                                         </div>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                )}
+
+                {/* Messages Tab */}
+                {activeTab === 'messages' && (
+                    <div>
+                        <h3 className="hqb-text-lg hqb-font-semibold hqb-mb-3">留言 / Messages</h3>
+                        <form onSubmit={handleSendMessage} className="hqb-card hqb-mb-6 hqb-space-y-4">
+                            <div>
+                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-mb-1">主题 Subject</label>
+                                <input
+                                    type="text"
+                                    value={msgForm.subject}
+                                    onChange={(e) => setMsgForm({ ...msgForm, subject: e.target.value })}
+                                    className="hqb-input-field"
+                                    placeholder="例如：请求额外的毛巾"
+                                    maxLength={200}
+                                />
+                            </div>
+                            <div>
+                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-mb-1">内容 Content</label>
+                                <textarea
+                                    value={msgForm.content}
+                                    onChange={(e) => setMsgForm({ ...msgForm, content: e.target.value })}
+                                    className="hqb-input-field"
+                                    rows={4}
+                                    placeholder="请描述您的需求，酒店工作人员会尽快回复"
+                                />
+                            </div>
+                            <button type="submit" disabled={msgSending} className="hqb-btn-primary hqb-disabled:opacity-50">
+                                {msgSending ? '发送中...' : '发送消息'}
+                            </button>
+                        </form>
+
+                        <h4 className="hqb-text-md hqb-font-semibold hqb-mb-3">我的留言</h4>
+                        {messages.length === 0 ? (
+                            <div className="hqb-card hqb-text-center hqb-py-8 hqb-text-gray-500">暂无留言</div>
+                        ) : (
+                            <div className="hqb-space-y-3">
+                                {messages.map((msg) => (
+                                    <div key={msg.id} className="hqb-card">
+                                        <div className="hqb-flex hqb-justify-between hqb-items-start">
+                                            <h5 className="hqb-font-semibold">{msg.subject}</h5>
+                                            <span className="hqb-text-xs hqb-text-gray-400">
+                                                {new Date(msg.created_at).toLocaleString()}
+                                            </span>
+                                        </div>
+                                        <p className="hqb-text-sm hqb-text-gray-600 hqb-mt-2 hqb-whitespace-pre-wrap">{msg.content}</p>
+                                        <span className={`hqb-inline-block hqb-mt-2 hqb-text-xs hqb-px-2 hqb-py-0.5 hqb-rounded-full ${
+                                            msg.is_read ? 'hqb-bg-green-100 hqb-text-green-800' : 'hqb-bg-yellow-100 hqb-text-yellow-800'
+                                        }`}>
+                                            {msg.is_read ? '已读' : '待处理'}
+                                        </span>
                                     </div>
                                 ))}
                             </div>

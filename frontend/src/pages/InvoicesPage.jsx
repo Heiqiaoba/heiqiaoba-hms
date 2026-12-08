@@ -14,6 +14,7 @@ import {
 import invoiceService from '../services/invoiceService';
 import InvoiceForm from '../components/invoices/InvoiceForm';
 import emailService from '../services/emailService';
+import { extractInvoice, downloadInvoicePdf, printInvoicePdf } from '../utils/invoicePdf';
 
 const InvoicesPage = () => {
   const [invoices, setInvoices] = useState([]);
@@ -70,14 +71,8 @@ const InvoicesPage = () => {
   const handleDownload = async (id) => {
     try {
       const response = await invoiceService.downloadInvoice(id);
-      const url = window.URL.createObjectURL(new Blob([response.data]));
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', `invoice-${id}.pdf`);
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.URL.revokeObjectURL(url);
+      const invoice = extractInvoice(response);
+      downloadInvoicePdf(invoice);
       toast.success('Invoice downloaded successfully');
     } catch (error) {
       toast.error('Failed to download invoice');
@@ -100,22 +95,12 @@ const InvoicesPage = () => {
 
   const handlePrint = async (id) => {
     try {
-      // 不能直接 window.open：新窗口不会携带 Authorization，打印接口会 401。
-      // 先带 token 取到数据，再用同源 blob 打开可打印页面。
+      // 先带 token 取到数据，再生成 PDF 用 blob 打开（新窗口无需 Authorization）
       const response = await invoiceService.getPrintData(id);
-      const data = response.data || response;
-      const win = window.open('', '_blank');
-      if (!win) {
+      const invoice = extractInvoice(response);
+      if (!printInvoicePdf(invoice)) {
         toast.error('Please allow pop-ups to print invoices');
-        return;
       }
-      const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-      win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Invoice #${esc(id)}</title></head><body>
-        <h2>HeiQiaoBa HMS · Invoice #${esc(data.invoice_number || id)}</h2>
-        <pre>${esc(JSON.stringify(data, null, 2))}</pre>
-        <script>window.onload=function(){window.print()}<\/script>
-      </body></html>`);
-      win.document.close();
     } catch (error) {
       toast.error('Failed to load invoice for printing');
     }

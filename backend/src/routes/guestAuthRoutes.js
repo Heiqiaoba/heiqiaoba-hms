@@ -276,6 +276,42 @@ router.post('/change-password', verifyGuestToken, async (req, res) => {
 });
 
 // ============================================
+// GUEST MESSAGES（客人留言）
+// ============================================
+router.get('/messages', verifyGuestToken, async (req, res) => {
+    try {
+        const [messages] = await pool.execute(
+            'SELECT id, subject, content, is_read, created_at FROM guest_messages WHERE guest_id = ? ORDER BY created_at DESC',
+            [req.user.id]
+        );
+        res.json({ success: true, data: messages });
+    } catch (error) {
+        console.error('Error fetching guest messages:', error);
+        res.status(500).json({ success: false, message: 'Error fetching messages' });
+    }
+});
+
+router.post('/messages', verifyGuestToken, async (req, res) => {
+    try {
+        const { subject, content } = req.body;
+        if (!subject || !subject.trim() || !content || !content.trim()) {
+            return res.status(400).json({ success: false, message: 'Subject and content are required' });
+        }
+        if (subject.length > 200) {
+            return res.status(400).json({ success: false, message: 'Subject must be at most 200 characters' });
+        }
+        const [result] = await pool.execute(
+            'INSERT INTO guest_messages (guest_id, subject, content) VALUES (?, ?, ?)',
+            [req.user.id, subject.trim(), content.trim()]
+        );
+        res.status(201).json({ success: true, message: 'Message sent', data: { id: result.insertId } });
+    } catch (error) {
+        console.error('Error creating guest message:', error);
+        res.status(500).json({ success: false, message: 'Error sending message' });
+    }
+});
+
+// ============================================
 // ADMIN: SET GUEST PASSWORD
 // ============================================
 router.post('/set-password', verifyStaffToken, authorize('admin', 'manager'), async (req, res) => {
