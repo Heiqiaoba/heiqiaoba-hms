@@ -1,0 +1,20 @@
+#!/bin/sh
+# 校验 AGENTS.md 强制的中英双语 commit 格式：
+#   <type>: <中文> / <English>
+# type 允许：feat/fix/docs/chore/refactor/test/perf/style
+commit_file="$1"
+subject="$(head -n 1 "$commit_file")"
+
+# 跳过合并提交与 revert
+case "$subject" in
+  Merge*|Revert*|revert:*) exit 0 ;;
+esac
+
+if ! printf '%s' "$subject" | grep -Eq '^(feat|fix|docs|chore|refactor|test|perf|style)(\([^)]+\))?: .+ / .+'; then
+  echo "❌ Commit 信息不符合规范：<type>: <中文> / <English>"
+  echo "   示例: feat: 新增登录页 / add login page"
+  echo "   详见 AGENTS.md"
+  exit 1
+fi
+
+echo "✅ Commit 信息格式正确"

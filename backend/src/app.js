@@ -30,6 +30,10 @@ const notificationRoutes = require('./routes/notificationRoutes');
 const app = express();
 const isProduction = process.env.NODE_ENV === 'production';
 
+// requestId 中间件：必须在路由之前，让所有请求都带关联 ID
+const { requestId } = require('./middleware/requestId');
+app.use(requestId);
+
 // ============================================
 // Security middleware
 // ============================================

@@ -46,6 +46,9 @@ else
 fi
 echo "数据库导出完成: $(wc -c <"$WORK/database.sql") bytes"
 
+echo "==> 生成校验和..."
+(cd "$WORK" && shasum -a 256 database.sql > SHA256SUMS)
+
 echo "==> 打包..."
 tar czf "$OUT_DIR/backup-$STAMP.tar.gz" -C "$WORK" .
 echo "✅ 备份完成: $OUT_DIR/backup-$STAMP.tar.gz"
