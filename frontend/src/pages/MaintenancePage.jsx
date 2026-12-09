@@ -16,8 +16,10 @@ import {
 } from 'react-icons/fa';
 import maintenanceService from '../services/maintenanceService';
 import MaintenanceForm from '../components/maintenance/MaintenanceForm';
+import { useI18n } from '../i18n';
 
 const MaintenancePage = () => {
+    const { t } = useI18n();
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -160,7 +162,7 @@ const MaintenancePage = () => {
       {/* Header */}
       <div className="hqb-flex hqb-flex-col sm:hqb-flex-row hqb-justify-between hqb-items-start sm:hqb-items-center hqb-mb-6">
         <div>
-          <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">Maintenance</h1>
+          <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">{t('maintenance.title')}</h1>
           <p className="hqb-text-gray-600 hqb-mt-1">Manage and track maintenance requests</p>
         </div>
         <button 

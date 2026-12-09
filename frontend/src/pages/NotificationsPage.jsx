@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { FaBell, FaCheckDouble } from 'react-icons/fa';
 import notificationService from '../services/notificationService';
+import { useI18n } from '../i18n';
 
 const NotificationsPage = () => {
+    const { t } = useI18n();
     const [notifications, setNotifications] = useState([]);
     const [loading, setLoading] = useState(true);
     const [filter, setFilter] = useState('all'); // all | unread
@@ -49,7 +51,7 @@ const NotificationsPage = () => {
         <div>
             <div className="hqb-flex hqb-justify-between hqb-items-center hqb-mb-6">
                 <div>
-                    <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">Notifications</h1>
+                    <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">{t('notifications.title')}</h1>
                     <p className="hqb-text-sm hqb-text-gray-500 hqb-mt-1">
                         {notifications.filter((n) => !n.is_read).length} unread
                     </p>

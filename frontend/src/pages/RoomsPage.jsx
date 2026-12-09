@@ -3,8 +3,10 @@ import toast from 'react-hot-toast';
 import { FaPlus, FaEdit, FaTrash, FaBed } from 'react-icons/fa';
 import roomService from '../services/roomService';
 import RoomForm from '../components/rooms/RoomForm';
+import { useI18n } from '../i18n';
 
 const RoomsPage = () => {
+    const { t } = useI18n();
   const [rooms, setRooms] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
@@ -83,7 +85,7 @@ const RoomsPage = () => {
     <div>
       {/* Header */}
       <div className="hqb-flex hqb-flex-col sm:hqb-flex-row hqb-justify-between hqb-items-start sm:hqb-items-center hqb-mb-6">
-        <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">Rooms</h1>
+        <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">{t('rooms.title')}</h1>
         <button
           onClick={() => {
             setEditingRoom(null);

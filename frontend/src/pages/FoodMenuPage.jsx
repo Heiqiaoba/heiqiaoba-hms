@@ -6,8 +6,10 @@ import React, { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { FaPlus, FaEdit, FaTrash, FaSearch, FaUtensils, FaTags } from 'react-icons/fa';
 import foodService from '../services/foodService';
+import { useI18n } from '../i18n';
 
 const FoodMenuPage = () => {
+    const { t } = useI18n();
     const [categories, setCategories] = useState([]);
     const [items, setItems] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -127,7 +129,7 @@ const FoodMenuPage = () => {
     return (
         <div>
             <div className="hqb-flex hqb-justify-between hqb-items-center hqb-mb-6">
-                <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">Food Menu</h1>
+                <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">{t('food.menu.title')}</h1>
                 <div className="hqb-flex hqb-gap-2">
                     <button
                         onClick={() => { setEditingCategory(null); setCategoryForm({ name: '', description: '' }); setShowCategoryModal(true); }}

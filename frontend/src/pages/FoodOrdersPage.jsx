@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { FaEye, FaEdit, FaTrash, FaSearch, FaFilter } from 'react-icons/fa';
 import foodService from '../services/foodService';
+import { useI18n } from '../i18n';
 
 const FoodOrdersPage = () => {
+    const { t } = useI18n();
     const [orders, setOrders] = useState([]);
     const [loading, setLoading] = useState(true);
     const [selectedOrder, setSelectedOrder] = useState(null);
@@ -92,7 +94,7 @@ const FoodOrdersPage = () => {
     return (
         <div>
             <div className="hqb-flex hqb-justify-between hqb-items-center hqb-mb-6">
-                <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">Food Orders</h1>
+                <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">{t('food.orders.title')}</h1>
                 <button onClick={fetchOrders} className="hqb-btn-secondary">Refresh</button>
             </div>
 

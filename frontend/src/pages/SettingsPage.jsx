@@ -21,8 +21,10 @@ import {
     FaUserCog,
     FaImage
 } from 'react-icons/fa';
+import { useI18n } from '../i18n';
 
 const SettingsPage = () => {
+    const { t } = useI18n();
     const { user } = useAuth();
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
@@ -226,7 +228,7 @@ const SettingsPage = () => {
     return (
         <div>
             <div className="hqb-mb-6">
-                <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">Settings</h1>
+                <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">{t('settings.title')}</h1>
                 <p className="hqb-text-gray-600">Manage hotel configuration, users, and audit logs</p>
             </div>
 

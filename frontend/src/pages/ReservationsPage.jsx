@@ -17,6 +17,7 @@ import {
 import { exportCsv } from '../utils/csv';
 import reservationService from '../services/reservationService';
 import ReservationForm from '../components/reservations/ReservationForm';
+import { useI18n } from '../i18n';
 
 const getErrorMessage = (error) => {
     if (typeof error === 'string') return error;
@@ -57,6 +58,7 @@ const statusClass = (status) => {
 };
 
 const ReservationsPage = () => {
+    const { t } = useI18n();
     const [reservations, setReservations] = useState([]);
     const [loading, setLoading] = useState(true);
     const [actionLoading, setActionLoading] = useState(null);
@@ -234,7 +236,7 @@ const ReservationsPage = () => {
             {/* Page heading */}
             <div className="hqb-flex hqb-flex-col hqb-justify-between hqb-gap-4 md:hqb-flex-row md:hqb-items-center">
                 <div>
-                    <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">Reservations</h1>
+                    <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">{t('reservations.title')}</h1>
                     <p className="hqb-mt-1 hqb-text-sm hqb-text-gray-500">
                         Manage guest bookings, room assignments, check-ins, and check-outs.
                     </p>

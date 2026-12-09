@@ -5,8 +5,10 @@ import foodService from '../services/foodService';
 import guestService from '../services/guestService';
 import reservationService from '../services/reservationService';
 import { useAuth } from '../context/AuthContext';
+import { useI18n } from '../i18n';
 
 const FoodOrderPage = () => {
+    const { t } = useI18n();
     const { user } = useAuth();
     const [items, setItems] = useState([]);
     const [categories, setCategories] = useState([]);
@@ -169,7 +171,7 @@ const FoodOrderPage = () => {
             {/* Menu Column */}
             <div className="lg:hqb-col-span-2">
                 <div className="hqb-flex hqb-justify-between hqb-items-center hqb-mb-6">
-                    <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">Place Order</h1>
+                    <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">{t('food.placeOrder.title')}</h1>
                 </div>
 
                 {/* Guest Selection */}

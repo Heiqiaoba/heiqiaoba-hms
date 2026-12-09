@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useI18n } from '../../i18n';
 import toast from 'react-hot-toast';
 import {
   FaHome,
@@ -26,29 +27,30 @@ import {
 
 const Sidebar = ({ isOpen = false, onClose = () => {} }) => {
   const { user, logout } = useAuth();
+  const { t } = useI18n();
   const navigate = useNavigate();
 
   const menuItems = [
-    { path: '/', icon: FaHome, label: 'Dashboard' },
-    { path: '/guests', icon: FaUsers, label: 'Guests' },
-    { path: '/rooms', icon: FaBed, label: 'Rooms' },
-    { path: '/reservations', icon: FaCalendarCheck, label: 'Reservations' },
-    { path: '/payments', icon: FaCreditCard, label: 'Payments' },
-    { path: '/invoices', icon: FaFileInvoice, label: 'Invoices' },
-    { path: '/expenses', icon: FaMoneyBillWave, label: 'Expenses' },
+    { path: '/', icon: FaHome, label: t('nav.dashboard') },
+    { path: '/guests', icon: FaUsers, label: t('nav.guests') },
+    { path: '/rooms', icon: FaBed, label: t('nav.rooms') },
+    { path: '/reservations', icon: FaCalendarCheck, label: t('nav.reservations') },
+    { path: '/payments', icon: FaCreditCard, label: t('nav.payments') },
+    { path: '/invoices', icon: FaFileInvoice, label: t('nav.invoices') },
+    { path: '/expenses', icon: FaMoneyBillWave, label: t('nav.expenses') },
     // ✅ Food Module Links
-    { path: '/food/menu', icon: FaUtensils, label: 'Menu' },
-    { path: '/food/place-order', icon: FaShoppingCart, label: 'Place Order' },
-    { path: '/food/orders', icon: FaList, label: 'Food Orders' },
-    { path: '/housekeeping', icon: FaBroom, label: 'Housekeeping' },
-    { path: '/maintenance', icon: FaTools, label: 'Maintenance' },
-    { path: '/reports', icon: FaChartBar, label: 'Reports' },
-    { path: '/notifications', icon: FaBell, label: 'Notifications' },
+    { path: '/food/menu', icon: FaUtensils, label: t('nav.menu') },
+    { path: '/food/place-order', icon: FaShoppingCart, label: t('nav.placeOrder') },
+    { path: '/food/orders', icon: FaList, label: t('nav.foodOrders') },
+    { path: '/housekeeping', icon: FaBroom, label: t('nav.housekeeping') },
+    { path: '/maintenance', icon: FaTools, label: t('nav.maintenance') },
+    { path: '/reports', icon: FaChartBar, label: t('nav.reports') },
+    { path: '/notifications', icon: FaBell, label: t('nav.notifications') },
   ];
 
   // Admin/Manager only items
   if (user?.role === 'admin' || user?.role === 'manager') {
-    menuItems.push({ path: '/settings', icon: FaCog, label: 'Settings' });
+    menuItems.push({ path: '/settings', icon: FaCog, label: t('nav.settings') });
   }
 
   const handleLogout = () => {

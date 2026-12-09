@@ -12,8 +12,10 @@ import {
     FaEdit
 } from 'react-icons/fa';
 import expenseService from '../services/expenseService';
+import { useI18n } from '../i18n';
 
 const ExpensesPage = () => {
+    const { t } = useI18n();
     const [expenses, setExpenses] = useState([]);
     const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState('');
@@ -148,7 +150,7 @@ const ExpensesPage = () => {
             {/* Header */}
             <div className="hqb-flex hqb-flex-col sm:hqb-flex-row hqb-justify-between hqb-items-start sm:hqb-items-center hqb-mb-6">
                 <div>
-                    <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">Expenses</h1>
+                    <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">{t('expenses.title')}</h1>
                     <p className="hqb-text-gray-600 hqb-mt-1">Track hotel expenses and spending</p>
                 </div>
                 <button

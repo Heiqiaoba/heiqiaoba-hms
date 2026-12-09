@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
+import { useI18n } from '../../i18n';
 import { FaBars, FaBell, FaUserCircle, FaSearch, FaTimes } from 'react-icons/fa';
 import notificationService from '../../services/notificationService';
 
 const Navbar = ({ toggleSidebar }) => {
     const { user } = useAuth();
+    const { t, lang, setLang } = useI18n();
     const [notifications, setNotifications] = useState([]);
     const [unreadCount, setUnreadCount] = useState(0);
     const [showNotifications, setShowNotifications] = useState(false);
@@ -61,6 +63,16 @@ const Navbar = ({ toggleSidebar }) => {
 
                 {/* Right side */}
                 <div className="hqb-flex hqb-items-center hqb-space-x-3">
+                    {/* 语言切换：中文界面显示 EN，英文界面显示 中（与博客一致） */}
+                    <button
+                        onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')}
+                        title={lang === 'zh' ? 'Switch to English' : '切换到中文'}
+                        aria-label="switch language"
+                        className="hqb-px-2 hqb-py-1 hqb-rounded-lg hover:hqb-bg-gray-100 hqb-text-sm hqb-font-medium hqb-text-gray-600 hqb-transition-colors"
+                    >
+                        {t('lang.switch')}
+                    </button>
+
                     {/* ✅ Notifications with real data */}
                     <div className="hqb-relative">
                         <button
@@ -78,13 +90,13 @@ const Navbar = ({ toggleSidebar }) => {
                         {showNotifications && (
                             <div className="hqb-absolute hqb-right-0 hqb-mt-2 hqb-w-80 hqb-bg-white hqb-rounded-xl hqb-shadow-2xl hqb-border hqb-border-gray-200 hqb-py-2 hqb-z-50 hqb-max-h-96 hqb-overflow-y-auto">
                                 <div className="hqb-px-4 hqb-py-3 hqb-border-b hqb-border-gray-200 hqb-flex hqb-justify-between hqb-items-center">
-                                    <p className="hqb-font-semibold hqb-text-gray-900">Notifications</p>
+                                    <p className="hqb-font-semibold hqb-text-gray-900">{t('nav.notifications')}</p>
                                     {unreadCount > 0 && (
                                         <button 
                                             onClick={markAllAsRead} 
                                             className="hqb-text-xs hqb-text-primary-600 hover:hqb-text-primary-700"
                                         >
-                                            Mark all as read
+                                            {t('notifications.markAll')}
                                         </button>
                                     )}
                                     <button 

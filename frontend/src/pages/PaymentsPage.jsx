@@ -13,8 +13,10 @@ import {
 import paymentService from '../services/paymentService';
 import PaymentForm from '../components/payments/PaymentForm';
 import RefundModal from '../components/payments/RefundModal';
+import { useI18n } from '../i18n';
 
 const PaymentsPage = () => {
+    const { t } = useI18n();
   const [payments, setPayments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -119,7 +121,7 @@ const PaymentsPage = () => {
       {/* Header */}
       <div className="hqb-flex hqb-flex-col sm:hqb-flex-row hqb-justify-between hqb-items-start sm:hqb-items-center hqb-mb-6">
         <div>
-          <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">Payments</h1>
+          <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">{t('payments.title')}</h1>
           <p className="hqb-text-gray-600 hqb-mt-1">Manage all guest payments and transactions</p>
         </div>
         <button
