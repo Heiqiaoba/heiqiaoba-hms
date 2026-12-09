@@ -23,11 +23,11 @@ const ROOM_TYPES = [
 ];
 
 const SAMPLE_GUESTS = [
-    { first_name: 'John', last_name: 'Smith', email: 'john.smith@example.com', phone: '+1234567890', id_type: 'passport', id_number: 'P123456', country: 'USA', city: 'New York' },
-    { first_name: 'Maria', last_name: 'Garcia', email: 'maria.garcia@example.com', phone: '+9876543210', id_type: 'passport', id_number: 'P789012', country: 'Spain', city: 'Madrid' },
-    { first_name: 'David', last_name: 'Chen', email: 'david.chen@example.com', phone: '+5551234567', id_type: 'passport', id_number: 'P345678', country: 'China', city: 'Beijing' },
-    { first_name: 'Sarah', last_name: 'Johnson', email: 'sarah.johnson@example.com', phone: '+4449876543', id_type: 'national_id', id_number: 'N987654', country: 'UK', city: 'London' },
-    { first_name: 'Michael', last_name: 'Brown', email: 'michael.brown@example.com', phone: '+7775551234', id_type: 'driver_license', id_number: 'D876543', country: 'Canada', city: 'Toronto' }
+    { first_name: '伟', last_name: '张', email: 'guest1@example.com', phone: '13800138001', id_type: 'national_id', id_number: '110101199001010011', country: '中国', city: '北京' },
+    { first_name: '芳', last_name: '李', email: 'guest2@example.com', phone: '13800138002', id_type: 'national_id', id_number: '110101199203050022', country: '中国', city: '上海' },
+    { first_name: '强', last_name: '王', email: 'guest3@example.com', phone: '13800138003', id_type: 'passport', id_number: 'E12345678', country: '中国', city: '广州' },
+    { first_name: '敏', last_name: '刘', email: 'guest4@example.com', phone: '13800138004', id_type: 'national_id', id_number: '110101199507080044', country: '中国', city: '深圳' },
+    { first_name: '磊', last_name: '陈', email: 'guest5@example.com', phone: '13800138005', id_type: 'passport', id_number: 'E87654321', country: '中国', city: '杭州' }
 ];
 
 const FOOD_CATEGORIES = [

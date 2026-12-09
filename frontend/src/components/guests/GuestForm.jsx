@@ -3,11 +3,11 @@ import toast from 'react-hot-toast';
 import { FaTimes } from 'react-icons/fa';
 import guestService from '../../services/guestService';
 
-// Validators
-const isValidEthiopianPhone = (phone) => {
+// Validators：中国大陆手机号（1 开头 11 位）
+const isValidPhone = (phone) => {
     if (!phone) return false;
     const cleaned = phone.replace(/[\s\-()]/g, '');
-    return /^09\d{8}$/.test(cleaned);
+    return /^1\d{10}$/.test(cleaned);
 };
 
 const isValidEmail = (email) => {
@@ -86,8 +86,8 @@ const GuestForm = ({ guest, onClose, onSuccess }) => {
             toast.error('Phone number is required');
             return;
         }
-        if (!isValidEthiopianPhone(formData.phone)) {
-            toast.error('Phone must start with 09 and be 10 digits (e.g., 0912345678)');
+        if (!isValidPhone(formData.phone)) {
+            toast.error('请输入 11 位中国大陆手机号');
             return;
         }
 
@@ -198,11 +198,11 @@ const GuestForm = ({ guest, onClose, onSuccess }) => {
                                 value={formData.phone}
                                 onChange={handleChange}
                                 className="hqb-input-field"
-                                placeholder="0912345678"
+                                placeholder="13800138000"
                                 required
                             />
                             <p className="hqb-text-xs hqb-text-gray-500 hqb-mt-1">
-                                Must start with 09 (e.g., 0912345678)
+                                11 位手机号，例如 13800138000
                             </p>
                         </div>
 
@@ -259,7 +259,7 @@ const GuestForm = ({ guest, onClose, onSuccess }) => {
                                 value={formData.country}
                                 onChange={handleChange}
                                 className="hqb-input-field"
-                                placeholder="Ethiopia"
+                                placeholder="中国"
                             />
                         </div>
 
@@ -324,7 +324,7 @@ const GuestForm = ({ guest, onClose, onSuccess }) => {
                                 value={formData.nationality}
                                 onChange={handleChange}
                                 className="hqb-input-field"
-                                placeholder="Ethiopian"
+                                placeholder="中国"
                             />
                         </div>
 
@@ -348,7 +348,7 @@ const GuestForm = ({ guest, onClose, onSuccess }) => {
                                 value={formData.emergency_contact_phone}
                                 onChange={handleChange}
                                 className="hqb-input-field"
-                                placeholder="0912345678"
+                                placeholder="13800138000"
                             />
                         </div>
 

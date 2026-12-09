@@ -2,7 +2,7 @@
 
 仓库：https://github.com/Heiqiaoba/heiqiaoba-hms
 
-私有化改造版酒店管理系统，保留原项目完整业务功能，去除原作者署名、公开演示账号和第三方服务绑定。配置与品牌已统一为 `HeiQiaoBa HMS`。
+HeiQiaoBa 的个人酒店管理系统，覆盖员工管理、客房、预订、支付、餐饮、报表与客人自助等完整业务。品牌统一为 `HeiQiaoBa HMS`。
 
 ## 目录
 
@@ -79,7 +79,7 @@ cd ../frontend && npm run dev  # http://localhost:3000
 
 - **样式**：Tailwind 原子类统一使用 `hqb-` 前缀（`tailwind.config.js` 的 `prefix`），
   自定义组件类也以 `hqb-` 开头（如 `hqb-btn-primary`），避免与第三方样式冲突
-- **品牌**：界面/文案/导出文件名统一使用 `HeiQiaoBa HMS`，不要回退为 `Hotel HMS`
+- **品牌**：界面/文案/导出文件名统一使用 `HeiQiaoBa HMS`
 - **安全**：不在控制台/日志打印密码与完整认证响应；`backend/.env` 不入库
 - **提交**：commit message 必须中英双语，详见 [`AGENTS.md`](AGENTS.md)
 
@@ -99,7 +99,7 @@ cd ../frontend && npm run dev  # http://localhost:3000
 
 ## 说明
 
-- 本项目为个人私有项目，不保留上游作者署名、社交链接和外部联系方式。
+- 本项目为个人私有项目，不提供公开注册与外部账号绑定。
 - 生产部署前请设置强随机 `JWT_SECRET`、配置 SMTP、开启 HTTPS，并不要开启 `SEED_DEMO_DATA`。
 
 > 提交代码前请阅读 `AGENTS.md`：commit message 必须中英双语，且提交前前端通过 `npm run build`、

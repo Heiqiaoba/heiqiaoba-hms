@@ -15,7 +15,7 @@ const VALIDATED_FIELDS = ['first_name', 'last_name', 'phone', 'email', 'date_of_
 const PLACEHOLDERS = {
     first_name: 'Valid',
     last_name: 'Valid',
-    phone: '0900000000',
+    phone: '13800138000',
     email: 'valid@example.com'
 };
 

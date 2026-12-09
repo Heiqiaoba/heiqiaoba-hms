@@ -665,7 +665,7 @@ const GuestDashboardPage = () => {
                                     value={editForm.phone}
                                     onChange={handleEditChange}
                                     className="hqb-input-field"
-                                    placeholder="0912345678"
+                                    placeholder="13800138000"
                                     required
                                 />
                             </div>
@@ -708,7 +708,7 @@ const GuestDashboardPage = () => {
                                     value={editForm.country}
                                     onChange={handleEditChange}
                                     className="hqb-input-field"
-                                    placeholder="Ethiopia"
+                                    placeholder="中国"
                                 />
                             </div>
 

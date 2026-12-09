@@ -6,11 +6,9 @@
 
 ## 项目定位
 
-- 酒店管理系统（HMS），私有化改造版，保留原项目完整业务功能，去除原作者署名、
-  公开演示账号和第三方服务绑定；配置与品牌统一为 `HeiQiaoBa HMS`。
-- 与原上游仓库无协作关系：不向上游提 PR / issue。
-- 本项目遵循与个人博客（`HeiQiaoBa-personal-site`）、状态页（`heiqiaoba-status`）
-  相同的工程规范。
+- 酒店管理系统（HMS），HeiQiaoBa 的个人项目，覆盖员工管理、客房、预订、支付、餐饮、
+  报表与客人自助等完整业务；品牌统一为 `HeiQiaoBa HMS`。
+- 本项目遵循 HeiQiaoBa 各项目统一的工程规范（中英双语 commit、`hqb-` class 前缀等）。
 
 ## Commit Message 规范（中英双语，强制）
 
@@ -49,7 +47,7 @@ fix: 修复登录接口密码泄露日志 / remove password leak from login debu
   应用启动会自动执行并记录到 `schema_migrations` 表，也可 `cd backend && npm run db:migrate` 手动执行
 - **样式**：Tailwind 原子类统一使用 `hqb-` 前缀（`tailwind.config.js` 的 `prefix`），
   自定义组件类也以 `hqb-` 开头（如 `hqb-btn-primary`），避免与第三方样式冲突
-- **品牌**：界面/文案/导出文件名统一使用 `HeiQiaoBa HMS`，不要回退为 `Hotel HMS`
+- **品牌**：界面/文案/导出文件名统一使用 `HeiQiaoBa HMS`
 - **敏感信息**：不得在控制台或日志打印密码、完整认证响应；`backend/.env` 不入库
 - **启动**：`./scripts/start.sh` / `./scripts/stop.sh`（见 README）
 - **仓库**：GitHub `Heiqiaoba/heiqiaoba-hms`，目录名 `heiqiaoba-hms`（全小写连字符）

@@ -11,11 +11,11 @@ const isStrongPassword = (password) => {
         && /\d/.test(password) && /[^A-Za-z0-9]/.test(password);
 };
 
-// 本地手机号：以 09 开头，共 10 位
-const isValidEthiopianPhone = (phone) => {
+// 中国大陆手机号：1 开头，共 11 位
+const isValidPhone = (phone) => {
     if (!phone) return false;
     const cleaned = phone.replace(/[\s\-()]/g, '');
-    return /^09\d{8}$/.test(cleaned);
+    return /^1\d{10}$/.test(cleaned);
 };
 
 // Validate Guest Data
@@ -30,8 +30,8 @@ const validateGuest = (data) => {
     }
     if (!data.phone) {
         errors.push('Phone number is required');
-    } else if (!isValidEthiopianPhone(data.phone)) {
-        errors.push('Phone number must start with 09 and be 10 digits (e.g., 0912345678)');
+    } else if (!isValidPhone(data.phone)) {
+        errors.push('请输入 11 位中国大陆手机号');
     }
     if (!data.email) {
         errors.push('Email is required');
@@ -72,7 +72,7 @@ const validateRoom = (data) => {
 module.exports = {
     validateGuest,
     validateRoom,
-    isValidEthiopianPhone,
+    isValidPhone,
     isValidEmail,
     isStrongPassword
 };
