@@ -1,6 +1,6 @@
 /**
  * 轻量 i18n（与个人博客项目同方案）：不引入额外依赖，用上下文提供 t() 与语言切换。
- * 语言持久化到 localStorage（hms-lang），首次访问按浏览器语言自动选择。
+ * 语言持久化到 localStorage（hms-lang）；无历史记录时默认中文（不跟随浏览器语言）。
  * document.documentElement.lang 随语言同步；缺失的 key 回退为 key 本身。
  */
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
@@ -12,7 +12,7 @@ export function detectInitialLang() {
     } catch {
         // 隐私模式下 localStorage 不可用，忽略
     }
-    return navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+    return 'zh'; // 默认中文；用户可通过语言切换按钮改为英文
 }
 
 /** 页面文案字典：新增文案时 zh/en 两边都要补。 */
@@ -1310,7 +1310,7 @@ export function tPlain(key) {
     try {
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored === 'zh' || stored === 'en') lang = stored;
-        else lang = navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+        else lang = 'zh'; // 默认中文（不跟随浏览器语言）
     } catch {
         // 忽略
     }
