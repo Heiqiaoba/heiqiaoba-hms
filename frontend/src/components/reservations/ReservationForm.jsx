@@ -612,7 +612,7 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
                                         <span>${formatCurrency(formData.discount)}</span>
                                     </div>
                                     <div className="hqb-flex hqb-justify-between hqb-text-sm">
-                                        <span>Tax</span>
+                                        <span>{t("Tax")}</span>
                                         <span>${formatCurrency(formData.tax)}</span>
                                     </div>
                                     <div className="hqb-flex hqb-justify-between hqb-border-t hqb-pt-2 hqb-text-lg hqb-font-bold">

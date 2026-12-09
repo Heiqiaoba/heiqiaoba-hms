@@ -187,7 +187,7 @@ const MaintenanceForm = ({ request, onClose, onSuccess }) => {
               onChange={handleChange}
               className="hqb-input-field"
             >
-              <option value="low">Low</option>
+              <option value="low">{t("Low")}</option>
               <option value="medium">{t("Medium")}</option>
               <option value="high">{t("High")}</option>
               <option value="critical">{t("Critical")}</option>

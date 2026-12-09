@@ -145,7 +145,7 @@ const TaskForm = ({ task, onClose, onSuccess }) => {
               onChange={handleChange}
               className="hqb-input-field"
             >
-              <option value="low">Low</option>
+              <option value="low">{t("Low")}</option>
               <option value="normal">{t("Normal")}</option>
               <option value="high">{t("High")}</option>
               <option value="urgent">{t("Urgent")}</option>

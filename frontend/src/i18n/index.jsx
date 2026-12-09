@@ -648,6 +648,13 @@ export const dict = {
         '请输入有效的邮箱地址': '请输入有效的邮箱地址',
         '请输入管理员邮箱': '请输入管理员邮箱',
         '酒店管理系统': '酒店管理系统',
+        // 按钮/表单补充文案：补齐遗漏的中英对照
+        'Low': '低',
+        'Tax': '税费',
+        "Driver's License": '驾驶证',
+        "Here's what's happening with your hotel today": '这是您酒店今天的动态',
+        "Here's a summary of your stays": '这是您入住记录的摘要',
+        "Don't have an account?": '还没有账号？',
     },
     en: {
         'lang.switch': '中',
@@ -1266,6 +1273,13 @@ export const dict = {
         '请输入有效的邮箱地址': '请输入有效的邮箱地址',
         '请输入管理员邮箱': '请输入管理员邮箱',
         '酒店管理系统': '酒店管理系统',
+        // Additional button/form labels: complete zh/en pairs
+        'Low': 'Low',
+        'Tax': 'Tax',
+        "Driver's License": "Driver's License",
+        "Here's what's happening with your hotel today": "Here's what's happening with your hotel today",
+        "Here's a summary of your stays": "Here's a summary of your stays",
+        "Don't have an account?": "Don't have an account?",
     },
 };
 
