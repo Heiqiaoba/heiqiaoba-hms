@@ -104,6 +104,7 @@ cd ../frontend && npm run dev  # http://localhost:3000
 
 - 本项目为个人私有项目，不提供公开注册与外部账号绑定。
 - 生产部署前请设置强随机 `JWT_SECRET`、配置 SMTP、开启 HTTPS，并不要开启 `SEED_DEMO_DATA`。
+- **版权声明**：本项目代码公开仅供学习参考，未授予任何使用、修改或再分发许可，保留所有权利。如需使用请联系作者。
 
 > 提交代码前请阅读 `AGENTS.md`：commit message 必须中英双语，且提交前前端通过 `npm run build`、
 > 后端通过语法检查（CI 会自动执行）。
