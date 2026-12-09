@@ -1,0 +1,14 @@
+# Railway/Nixpacks 配置：HMS 前端（构建后用内置静态服务器托管 dist/）
+# Railway/Nixpacks config for the HMS frontend (builds then serves dist/)
+
+[phases.setup]
+nixPkgs = ["nodejs_20"]
+
+[phases.install]
+cmds = ["npm ci --no-audit --no-fund"]
+
+[phases.build]
+cmds = ["npm run build"]
+
+[start]
+cmd = "npm start"

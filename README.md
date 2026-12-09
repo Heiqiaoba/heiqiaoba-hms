@@ -85,6 +85,11 @@ cd ../frontend && npm run dev  # http://localhost:3000
 - **安全**：不在控制台/日志打印密码与完整认证响应；`backend/.env` 不入库
 - **提交**：commit message 必须中英双语，详见 [`AGENTS.md`](AGENTS.md)
 
+## 云端部署（Railway 试用额度）
+
+使用 Railway 免费试用额度部署到 `*.railway.app`（含 MySQL + 后端 + 前端），
+详见 [`docs/RAILWAY-DEPLOY.md`](docs/RAILWAY-DEPLOY.md)。
+
 ## 备份与恢复
 
 ```bash
