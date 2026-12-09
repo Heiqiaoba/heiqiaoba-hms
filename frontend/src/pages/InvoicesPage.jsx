@@ -48,7 +48,7 @@ const InvoicesPage = () => {
       const response = await invoiceService.getInvoices(1, 50, filterStatus);
       setInvoices(response.data || []);
     } catch (error) {
-      toast.error('Failed to load invoices');
+      toast.error(t('Failed to load invoices'));
       console.error('Error:', error);
     } finally {
       setLoading(false);
@@ -75,9 +75,9 @@ const InvoicesPage = () => {
       const response = await invoiceService.downloadInvoice(id);
       const invoice = extractInvoice(response);
       downloadInvoicePdf(invoice);
-      toast.success('Invoice downloaded successfully');
+      toast.success(t('Invoice downloaded successfully'));
     } catch (error) {
-      toast.error('Failed to download invoice');
+      toast.error(t('Failed to download invoice'));
     }
   };
 
@@ -86,11 +86,11 @@ const InvoicesPage = () => {
     
     try {
       await emailService.sendInvoiceEmail(id);
-      toast.success('✅ Invoice email sent successfully!');
+      toast.success(t('✅ Invoice email sent successfully!'));
       fetchInvoices();
       fetchStats(); // ✅ Refresh stats after sending
     } catch (error) {
-      toast.error('Failed to send invoice email');
+      toast.error(t('Failed to send invoice email'));
       console.error('Error:', error);
     }
   };
@@ -101,10 +101,10 @@ const InvoicesPage = () => {
       const response = await invoiceService.getPrintData(id);
       const invoice = extractInvoice(response);
       if (!printInvoicePdf(invoice)) {
-        toast.error('Please allow pop-ups to print invoices');
+        toast.error(t('Please allow pop-ups to print invoices'));
       }
     } catch (error) {
-      toast.error('Failed to load invoice for printing');
+      toast.error(t('Failed to load invoice for printing'));
     }
   };
 
@@ -140,7 +140,7 @@ const InvoicesPage = () => {
       <div className="hqb-flex hqb-flex-col sm:hqb-flex-row hqb-justify-between hqb-items-start sm:hqb-items-center hqb-mb-6">
         <div>
           <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">{t('invoices.title')}</h1>
-          <p className="hqb-text-gray-600 hqb-mt-1">Manage guest invoices and billing</p>
+          <p className="hqb-text-gray-600 hqb-mt-1">{t("Manage guest invoices and billing")}</p>
         </div>
         <button
           onClick={() => {
@@ -159,7 +159,7 @@ const InvoicesPage = () => {
         <div className="hqb-card hqb-bg-white">
           <div className="hqb-flex hqb-items-center hqb-justify-between">
             <div>
-              <p className="hqb-text-sm hqb-text-gray-600">Total Invoices</p>
+              <p className="hqb-text-sm hqb-text-gray-600">{t("Total Invoices")}</p>
               <p className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">
                 {statsLoading ? '...' : stats.total}
               </p>
@@ -172,7 +172,7 @@ const InvoicesPage = () => {
         <div className="hqb-card hqb-bg-white">
           <div className="hqb-flex hqb-items-center hqb-justify-between">
             <div>
-              <p className="hqb-text-sm hqb-text-gray-600">Paid</p>
+              <p className="hqb-text-sm hqb-text-gray-600">{t("Paid")}</p>
               <p className="hqb-text-2xl hqb-font-bold hqb-text-green-600">
                 {statsLoading ? '...' : stats.paid}
               </p>
@@ -185,7 +185,7 @@ const InvoicesPage = () => {
         <div className="hqb-card hqb-bg-white">
           <div className="hqb-flex hqb-items-center hqb-justify-between">
             <div>
-              <p className="hqb-text-sm hqb-text-gray-600">Overdue</p>
+              <p className="hqb-text-sm hqb-text-gray-600">{t("Overdue")}</p>
               <p className="hqb-text-2xl hqb-font-bold hqb-text-red-600">
                 {statsLoading ? '...' : stats.overdue}
               </p>
@@ -198,7 +198,7 @@ const InvoicesPage = () => {
         <div className="hqb-card hqb-bg-white">
           <div className="hqb-flex hqb-items-center hqb-justify-between">
             <div>
-              <p className="hqb-text-sm hqb-text-gray-600">Total Amount</p>
+              <p className="hqb-text-sm hqb-text-gray-600">{t("Total Amount")}</p>
               <p className="hqb-text-2xl hqb-font-bold hqb-text-primary-600">
                 ${statsLoading ? '...' : formatCurrency(stats.totalAmount)}
               </p>
@@ -217,7 +217,7 @@ const InvoicesPage = () => {
             <FaSearch className="hqb-absolute hqb-left-3 hqb-top-1/2 hqb-transform hqb--translate-y-1/2 hqb-text-gray-400" />
             <input
               type="text"
-              placeholder="Search by guest name, invoice #, or reservation #..."
+              placeholder={t('Search by guest name, invoice #, or reservation #...')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="hqb-input-field hqb-pl-10"
@@ -229,12 +229,12 @@ const InvoicesPage = () => {
               onChange={(e) => setFilterStatus(e.target.value)}
               className="hqb-input-field"
             >
-              <option value="">All Status</option>
-              <option value="draft">Draft</option>
-              <option value="sent">Sent</option>
-              <option value="paid">Paid</option>
-              <option value="overdue">Overdue</option>
-              <option value="cancelled">Cancelled</option>
+              <option value="">{t("All Status")}</option>
+              <option value="draft">{t("Draft")}</option>
+              <option value="sent">{t("Sent")}</option>
+              <option value="paid">{t("Paid")}</option>
+              <option value="overdue">{t("Overdue")}</option>
+              <option value="cancelled">{t("Cancelled")}</option>
             </select>
           </div>
           <button onClick={() => { fetchInvoices(); fetchStats(); }} className="hqb-btn-secondary">
@@ -247,13 +247,13 @@ const InvoicesPage = () => {
       {loading ? (
         <div className="hqb-text-center hqb-py-12">
           <div className="hqb-animate-spin hqb-rounded-full hqb-h-10 hqb-w-10 hqb-border-b-2 hqb-border-primary-600 hqb-mx-auto"></div>
-          <p className="hqb-mt-3 hqb-text-gray-600">Loading invoices...</p>
+          <p className="hqb-mt-3 hqb-text-gray-600">{t("Loading invoices...")}</p>
         </div>
       ) : filteredInvoices.length === 0 ? (
         <div className="hqb-card hqb-text-center hqb-py-12">
           <FaFileInvoice className="hqb-h-16 hqb-w-16 hqb-text-gray-300 hqb-mx-auto hqb-mb-4" />
-          <p className="hqb-text-gray-500 hqb-text-lg">No invoices found</p>
-          <p className="hqb-text-gray-400 hqb-text-sm">Generate your first invoice</p>
+          <p className="hqb-text-gray-500 hqb-text-lg">{t("No invoices found")}</p>
+          <p className="hqb-text-gray-400 hqb-text-sm">{t("Generate your first invoice")}</p>
         </div>
       ) : (
         <div className="hqb-space-y-3">
@@ -271,7 +271,7 @@ const InvoicesPage = () => {
                         {invoice.first_name} {invoice.last_name}
                       </h3>
                       <span className={`hqb-px-2 hqb-py-0.5 hqb-text-xs hqb-font-medium hqb-rounded-full ${getStatusColor(invoice.status)}`}>
-                        {invoice.status || 'Draft'}
+                        {invoice.status || t('Draft')}
                       </span>
                     </div>
                     <div className="hqb-flex hqb-flex-wrap hqb-items-center hqb-gap-3 hqb-text-sm hqb-text-gray-600 hqb-mt-1">
@@ -308,14 +308,14 @@ const InvoicesPage = () => {
                     <button
                       onClick={() => handleDownload(invoice.id)}
                       className="hqb-p-2 hqb-text-blue-600 hover:hqb-bg-blue-50 hqb-rounded-lg hqb-transition-colors"
-                      title="Download PDF"
+                      title={t('Download PDF')}
                     >
                       <FaDownload className="hqb-h-4 hqb-w-4" />
                     </button>
                     <button
                       onClick={() => handlePrint(invoice.id)}
                       className="hqb-p-2 hqb-text-gray-600 hover:hqb-bg-gray-50 hqb-rounded-lg hqb-transition-colors"
-                      title="Print"
+                      title={t('Print')}
                     >
                       <FaPrint className="hqb-h-4 hqb-w-4" />
                     </button>
@@ -323,7 +323,7 @@ const InvoicesPage = () => {
                       <button
                         onClick={() => handleSendEmail(invoice.id)}
                         className="hqb-p-2 hqb-text-green-600 hover:hqb-bg-green-50 hqb-rounded-lg hqb-transition-colors"
-                        title="Send Invoice Email"
+                        title={t('Send Invoice Email')}
                       >
                         <FaEnvelope className="hqb-h-4 hqb-w-4" />
                       </button>

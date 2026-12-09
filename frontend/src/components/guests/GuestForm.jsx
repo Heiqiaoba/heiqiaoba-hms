@@ -2,9 +2,11 @@ import React, { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { FaTimes } from 'react-icons/fa';
 import guestService from '../../services/guestService';
+import { useI18n } from '../../i18n';
 
 // Validators：中国大陆手机号（1 开头 11 位）
 const isValidPhone = (phone) => {
+    const { t } = useI18n();
     if (!phone) return false;
     const cleaned = phone.replace(/[\s\-()]/g, '');
     return /^1\d{10}$/.test(cleaned);
@@ -69,35 +71,35 @@ const GuestForm = ({ guest, onClose, onSuccess }) => {
         
         // Required fields
         if (!formData.first_name || !formData.last_name) {
-            toast.error('First name and last name are required');
+            toast.error(t('First name and last name are required'));
             return;
         }
 
         if (!formData.email) {
-            toast.error('Email is required');
+            toast.error(t('Email is required'));
             return;
         }
         if (!isValidEmail(formData.email)) {
-            toast.error('请输入有效的邮箱地址');
+            toast.error(t('请输入有效的邮箱地址'));
             return;
         }
 
         if (!formData.phone) {
-            toast.error('Phone number is required');
+            toast.error(t('Phone number is required'));
             return;
         }
         if (!isValidPhone(formData.phone)) {
-            toast.error('请输入 11 位中国大陆手机号');
+            toast.error(t('请输入 11 位中国大陆手机号'));
             return;
         }
 
         // ✅ Password validation – only required when creating a new guest
         if (!guest && !formData.password) {
-            toast.error('Password is required for new guests');
+            toast.error(t('Password is required for new guests'));
             return;
         }
         if (formData.password && formData.password.length < 6) {
-            toast.error('Password must be at least 6 characters');
+            toast.error(t('Password must be at least 6 characters'));
             return;
         }
 
@@ -111,10 +113,10 @@ const GuestForm = ({ guest, onClose, onSuccess }) => {
 
             if (guest) {
                 await guestService.updateGuest(guest.id, submitData);
-                toast.success('Guest updated successfully');
+                toast.success(t('Guest updated successfully'));
             } else {
                 await guestService.createGuest(submitData);
-                toast.success('Guest created successfully');
+                toast.success(t('Guest created successfully'));
             }
             onSuccess();
         } catch (error) {
@@ -150,7 +152,7 @@ const GuestForm = ({ guest, onClose, onSuccess }) => {
                                 value={formData.first_name}
                                 onChange={handleChange}
                                 className="hqb-input-field"
-                                placeholder="John"
+                                placeholder={t('John')}
                                 required
                             />
                         </div>
@@ -165,7 +167,7 @@ const GuestForm = ({ guest, onClose, onSuccess }) => {
                                 value={formData.last_name}
                                 onChange={handleChange}
                                 className="hqb-input-field"
-                                placeholder="Smith"
+                                placeholder={t('Smith')}
                                 required
                             />
                         </div>
@@ -217,7 +219,7 @@ const GuestForm = ({ guest, onClose, onSuccess }) => {
                                 value={formData.password}
                                 onChange={handleChange}
                                 className="hqb-input-field"
-                                placeholder={guest ? 'Leave blank to keep current password' : 'Set a password for guest login'}
+                                placeholder={guest ? t('Leave blank to keep current password') : 'Set a password for guest login'}
                             />
                             <p className="hqb-text-xs hqb-text-gray-500 hqb-mt-1">
                                 {guest
@@ -228,7 +230,7 @@ const GuestForm = ({ guest, onClose, onSuccess }) => {
 
                         {/* Address & Location */}
                         <div>
-                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Address</label>
+                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Address")}</label>
                             <input
                                 type="text"
                                 name="address"
@@ -240,7 +242,7 @@ const GuestForm = ({ guest, onClose, onSuccess }) => {
                         </div>
 
                         <div>
-                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">City</label>
+                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("City")}</label>
                             <input
                                 type="text"
                                 name="city"
@@ -252,7 +254,7 @@ const GuestForm = ({ guest, onClose, onSuccess }) => {
                         </div>
 
                         <div>
-                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Country</label>
+                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Country")}</label>
                             <input
                                 type="text"
                                 name="country"
@@ -265,34 +267,34 @@ const GuestForm = ({ guest, onClose, onSuccess }) => {
 
                         {/* ID & Personal Details */}
                         <div>
-                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">ID Type</label>
+                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("ID Type")}</label>
                             <select
                                 name="id_type"
                                 value={formData.id_type}
                                 onChange={handleChange}
                                 className="hqb-input-field"
                             >
-                                <option value="passport">Passport</option>
-                                <option value="national_id">National ID</option>
-                                <option value="driver_license">Driver's License</option>
-                                <option value="other">Other</option>
+                                <option value="passport">{t("Passport")}</option>
+                                <option value="national_id">{t("National ID")}</option>
+                                <option value="driver_license">{t("Driver's License")}</option>
+                                <option value="other">{t("Other")}</option>
                             </select>
                         </div>
 
                         <div>
-                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">ID Number</label>
+                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("ID Number")}</label>
                             <input
                                 type="text"
                                 name="id_number"
                                 value={formData.id_number}
                                 onChange={handleChange}
                                 className="hqb-input-field"
-                                placeholder="ID Number"
+                                placeholder={t('ID Number')}
                             />
                         </div>
 
                         <div>
-                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Date of Birth</label>
+                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Date of Birth")}</label>
                             <input
                                 type="date"
                                 name="date_of_birth"
@@ -303,21 +305,21 @@ const GuestForm = ({ guest, onClose, onSuccess }) => {
                         </div>
 
                         <div>
-                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Gender</label>
+                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Gender")}</label>
                             <select
                                 name="gender"
                                 value={formData.gender}
                                 onChange={handleChange}
                                 className="hqb-input-field"
                             >
-                                <option value="male">Male</option>
-                                <option value="female">Female</option>
-                                <option value="other">Other</option>
+                                <option value="male">{t("Male")}</option>
+                                <option value="female">{t("Female")}</option>
+                                <option value="other">{t("Other")}</option>
                             </select>
                         </div>
 
                         <div>
-                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Nationality</label>
+                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Nationality")}</label>
                             <input
                                 type="text"
                                 name="nationality"
@@ -329,19 +331,19 @@ const GuestForm = ({ guest, onClose, onSuccess }) => {
                         </div>
 
                         <div>
-                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Emergency Contact Name</label>
+                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Emergency Contact Name")}</label>
                             <input
                                 type="text"
                                 name="emergency_contact_name"
                                 value={formData.emergency_contact_name}
                                 onChange={handleChange}
                                 className="hqb-input-field"
-                                placeholder="Emergency Contact"
+                                placeholder={t('Emergency Contact')}
                             />
                         </div>
 
                         <div>
-                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Emergency Contact Phone</label>
+                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Emergency Contact Phone")}</label>
                             <input
                                 type="text"
                                 name="emergency_contact_phone"
@@ -353,14 +355,14 @@ const GuestForm = ({ guest, onClose, onSuccess }) => {
                         </div>
 
                         <div className="md:hqb-col-span-2">
-                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Notes</label>
+                            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Notes")}</label>
                             <textarea
                                 name="notes"
                                 value={formData.notes}
                                 onChange={handleChange}
                                 rows="3"
                                 className="hqb-input-field"
-                                placeholder="Additional notes..."
+                                placeholder={t('Additional notes...')}
                             />
                         </div>
                     </div>

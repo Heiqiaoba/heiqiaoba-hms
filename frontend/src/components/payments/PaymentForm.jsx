@@ -3,8 +3,10 @@ import toast from 'react-hot-toast';
 import { FaTimes, FaCreditCard, FaMoneyBillWave, FaUniversity, FaMobileAlt, FaSync } from 'react-icons/fa';
 import paymentService from '../../services/paymentService';
 import reservationService from '../../services/reservationService';
+import { useI18n } from '../../i18n';
 
 const PaymentForm = ({ reservationId, guestId, onClose, onSuccess }) => {
+    const { t } = useI18n();
   const [loading, setLoading] = useState(false);
   const [loadingData, setLoadingData] = useState(true);
   const [loadingReservations, setLoadingReservations] = useState(false);
@@ -49,7 +51,7 @@ const PaymentForm = ({ reservationId, guestId, onClose, onSuccess }) => {
       }
     } catch (error) {
       console.error('Error fetching reservations:', error);
-      toast.error('Failed to load reservations');
+      toast.error(t('Failed to load reservations'));
     } finally {
       setLoadingReservations(false);
       setLoadingData(false);
@@ -110,7 +112,7 @@ const PaymentForm = ({ reservationId, guestId, onClose, onSuccess }) => {
       }
     } catch (error) {
       console.error('Error loading reservation:', error);
-      toast.error('Failed to load reservation details');
+      toast.error(t('Failed to load reservation details'));
     }
   };
 
@@ -123,22 +125,22 @@ const PaymentForm = ({ reservationId, guestId, onClose, onSuccess }) => {
     e.preventDefault();
     
     if (!formData.reservation_id) {
-      toast.error('Please select a reservation');
+      toast.error(t('Please select a reservation'));
       return;
     }
 
     if (!formData.guest_id) {
-      toast.error('Guest information is missing. Please select a reservation first.');
+      toast.error(t('Guest information is missing. Please select a reservation first.'));
       return;
     }
 
     if (!formData.amount || parseFloat(formData.amount) <= 0) {
-      toast.error('Please enter a valid amount');
+      toast.error(t('Please enter a valid amount'));
       return;
     }
 
     if (!formData.payment_method) {
-      toast.error('Please select a payment method');
+      toast.error(t('Please select a payment method'));
       return;
     }
 
@@ -153,7 +155,7 @@ const PaymentForm = ({ reservationId, guestId, onClose, onSuccess }) => {
 
       
       await paymentService.createPayment(paymentData);
-      toast.success('Payment recorded successfully');
+      toast.success(t('Payment recorded successfully'));
       onSuccess();
     } catch (error) {
       console.error('❌ Payment error:', error);
@@ -168,7 +170,7 @@ const PaymentForm = ({ reservationId, guestId, onClose, onSuccess }) => {
       <div className="hqb-fixed hqb-inset-0 hqb-z-50 hqb-overflow-y-auto hqb-bg-black/50 hqb-flex hqb-items-center hqb-justify-center hqb-p-4">
         <div className="hqb-bg-white hqb-rounded-xl hqb-shadow-2xl hqb-max-w-md hqb-w-full hqb-p-8 hqb-text-center">
           <div className="hqb-animate-spin hqb-rounded-full hqb-h-10 hqb-w-10 hqb-border-b-2 hqb-border-primary-600 hqb-mx-auto"></div>
-          <p className="hqb-mt-4 hqb-text-gray-600">Loading reservations...</p>
+          <p className="hqb-mt-4 hqb-text-gray-600">{t("Loading reservations...")}</p>
         </div>
       </div>
     );
@@ -201,7 +203,7 @@ const PaymentForm = ({ reservationId, guestId, onClose, onSuccess }) => {
                 className="hqb-input-field hqb-flex-1"
                 required
               >
-                <option value="">Select Reservation</option>
+                <option value="">{t("Select Reservation")}</option>
                 {reservations.map((res) => (
                   <option key={res.id} value={res.id}>
                     #{res.reservation_number} - {res.first_name} {res.last_name} 
@@ -214,15 +216,15 @@ const PaymentForm = ({ reservationId, guestId, onClose, onSuccess }) => {
                 onClick={refreshReservations}
                 disabled={loadingReservations}
                 className="hqb-btn-secondary hqb-px-4 hqb-flex hqb-items-center hqb-gap-2 hqb-whitespace-nowrap"
-                title="Refresh reservation list"
+                title={t('Refresh reservation list')}
               >
                 <FaSync className={`${loadingReservations ? 'hqb-animate-spin' : ''}`} />
-                <span className="hqb-hidden sm:hqb-inline">Refresh</span>
+                <span className="hqb-hidden sm:hqb-inline">{t("Refresh")}</span>
               </button>
             </div>
             {reservations.length === 0 && (
               <div className="hqb-mt-1 hqb-text-xs hqb-text-yellow-600 hqb-flex hqb-items-center hqb-gap-2">
-                <span>No reservations found.</span>
+                <span>{t("No reservations found.")}</span>
                 <button
                   type="button"
                   onClick={refreshReservations}
@@ -237,7 +239,7 @@ const PaymentForm = ({ reservationId, guestId, onClose, onSuccess }) => {
           {/* Guest Name */}
           {guestName && (
             <div className="hqb-bg-blue-50 hqb-rounded-lg hqb-p-3">
-              <p className="hqb-text-sm hqb-text-gray-600">Guest</p>
+              <p className="hqb-text-sm hqb-text-gray-600">{t("Guest")}</p>
               <p className="hqb-font-medium hqb-text-gray-900">{guestName}</p>
             </div>
           )}
@@ -246,27 +248,27 @@ const PaymentForm = ({ reservationId, guestId, onClose, onSuccess }) => {
           {selectedReservation && (
             <div className="hqb-bg-gray-50 hqb-rounded-lg hqb-p-3 hqb-space-y-1 hqb-text-sm">
               <div className="hqb-flex hqb-justify-between">
-                <span className="hqb-text-gray-600">Reservation</span>
+                <span className="hqb-text-gray-600">{t("Reservation")}</span>
                 <span className="hqb-font-medium">#{selectedReservation.reservation_number}</span>
               </div>
               <div className="hqb-flex hqb-justify-between">
-                <span className="hqb-text-gray-600">Room</span>
+                <span className="hqb-text-gray-600">{t("Room")}</span>
                 <span className="hqb-font-medium">Room {selectedReservation.room_number}</span>
               </div>
               <div className="hqb-flex hqb-justify-between">
-                <span className="hqb-text-gray-600">Check In</span>
+                <span className="hqb-text-gray-600">{t("Check In")}</span>
                 <span className="hqb-font-medium">{selectedReservation.check_in_date}</span>
               </div>
               <div className="hqb-flex hqb-justify-between">
-                <span className="hqb-text-gray-600">Check Out</span>
+                <span className="hqb-text-gray-600">{t("Check Out")}</span>
                 <span className="hqb-font-medium">{selectedReservation.check_out_date}</span>
               </div>
               <div className="hqb-flex hqb-justify-between hqb-border-t hqb-border-gray-200 hqb-pt-2 hqb-mt-1">
-                <span className="hqb-text-gray-600">Total Amount</span>
+                <span className="hqb-text-gray-600">{t("Total Amount")}</span>
                 <span className="hqb-font-bold hqb-text-gray-900">${selectedReservation.total_amount}</span>
               </div>
               <div className="hqb-flex hqb-justify-between">
-                <span className="hqb-text-gray-600">Balance Due</span>
+                <span className="hqb-text-gray-600">{t("Balance Due")}</span>
                 <span className="hqb-font-bold hqb-text-primary-600">${selectedReservation.balance}</span>
               </div>
             </div>
@@ -305,12 +307,12 @@ const PaymentForm = ({ reservationId, guestId, onClose, onSuccess }) => {
             </label>
             <div className="hqb-grid hqb-grid-cols-2 hqb-gap-2">
               {[
-                { value: 'cash', label: 'Cash', icon: FaMoneyBillWave },
-                { value: 'credit_card', label: 'Credit Card', icon: FaCreditCard },
+                { value: 'cash', label: t('Cash'), icon: FaMoneyBillWave },
+                { value: 'credit_card', label: t('Credit Card'), icon: FaCreditCard },
                 { value: 'debit_card', label: 'Debit Card', icon: FaCreditCard },
-                { value: 'bank_transfer', label: 'Bank Transfer', icon: FaUniversity },
+                { value: 'bank_transfer', label: t('Bank Transfer'), icon: FaUniversity },
                 { value: 'mobile_money', label: 'Mobile Money', icon: FaMobileAlt },
-                { value: 'other', label: 'Other', icon: FaCreditCard }
+                { value: 'other', label: t('Other'), icon: FaCreditCard }
               ].map((method) => (
                 <button
                   key={method.value}
@@ -340,51 +342,51 @@ const PaymentForm = ({ reservationId, guestId, onClose, onSuccess }) => {
               value={formData.reference_number}
               onChange={handleChange}
               className="hqb-input-field"
-              placeholder="Transaction reference / check number"
+              placeholder={t('Transaction reference / check number')}
             />
           </div>
 
           {/* Currency */}
           <div>
-            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Currency</label>
+            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Currency")}</label>
             <select
               name="currency"
               value={formData.currency}
               onChange={handleChange}
               className="hqb-input-field"
             >
-              <option value="USD">USD - US Dollar</option>
-              <option value="EUR">EUR - Euro</option>
-              <option value="GBP">GBP - British Pound</option>
-              <option value="CNY">CNY - 人民币 (¥)</option>
+              <option value="USD">{t("USD - US Dollar")}</option>
+              <option value="EUR">{t("EUR - Euro")}</option>
+              <option value="GBP">{t("GBP - British Pound")}</option>
+              <option value="CNY">{t("CNY - 人民币 (¥)")}</option>
             </select>
           </div>
 
           {/* Status */}
           <div>
-            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Status</label>
+            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Status")}</label>
             <select
               name="status"
               value={formData.status}
               onChange={handleChange}
               className="hqb-input-field"
             >
-              <option value="completed">Completed</option>
-              <option value="pending">Pending</option>
-              <option value="failed">Failed</option>
+              <option value="completed">{t("Completed")}</option>
+              <option value="pending">{t("Pending")}</option>
+              <option value="failed">{t("Failed")}</option>
             </select>
           </div>
 
           {/* Notes */}
           <div>
-            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Notes</label>
+            <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Notes")}</label>
             <textarea
               name="notes"
               value={formData.notes}
               onChange={handleChange}
               rows="2"
               className="hqb-input-field"
-              placeholder="Additional notes about this payment..."
+              placeholder={t('Additional notes about this payment...')}
             />
           </div>
 

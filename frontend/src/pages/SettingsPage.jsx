@@ -88,7 +88,7 @@ const SettingsPage = () => {
                 setSettings(response.data);
             }
         } catch (error) {
-            toast.error('Failed to load settings');
+            toast.error(t('Failed to load settings'));
         }
     };
 
@@ -100,7 +100,7 @@ const SettingsPage = () => {
                 setUsers(response.data || []);
             }
         } catch (error) {
-            toast.error('Failed to load users');
+            toast.error(t('Failed to load users'));
         } finally {
             setUsersLoading(false);
         }
@@ -132,7 +132,7 @@ const SettingsPage = () => {
         try {
             const response = await settingsService.updateSettings(settings);
             if (response.success) {
-                toast.success('Settings updated successfully');
+                toast.success(t('Settings updated successfully'));
                 setSettings(response.data);
             }
         } catch (error) {
@@ -167,11 +167,11 @@ const SettingsPage = () => {
     const handleUserSubmit = async (e) => {
         e.preventDefault();
         if (!userForm.name || !userForm.email) {
-            toast.error('Name and email are required');
+            toast.error(t('Name and email are required'));
             return;
         }
         if (!editingUser && !userForm.password) {
-            toast.error('Password is required for new users');
+            toast.error(t('Password is required for new users'));
             return;
         }
 
@@ -179,10 +179,10 @@ const SettingsPage = () => {
         try {
             if (editingUser) {
                 await settingsService.updateUser(editingUser.id, userForm);
-                toast.success('User updated successfully');
+                toast.success(t('User updated successfully'));
             } else {
                 await settingsService.createUser(userForm);
-                toast.success('User created successfully');
+                toast.success(t('User created successfully'));
             }
             setShowUserModal(false);
             fetchUsers();
@@ -196,12 +196,12 @@ const SettingsPage = () => {
     const handleDeleteUser = async (id) => {
         if (!window.confirm('Are you sure you want to delete this user?')) return;
         if (id === user?.id) {
-            toast.error('You cannot delete your own account');
+            toast.error(t('You cannot delete your own account'));
             return;
         }
         try {
             await settingsService.deleteUser(id);
-            toast.success('User deleted successfully');
+            toast.success(t('User deleted successfully'));
             fetchUsers();
         } catch (error) {
             toast.error(error.message || 'Failed to delete user');
@@ -222,14 +222,14 @@ const SettingsPage = () => {
 
     // ========== RENDER ==========
     if (loading) {
-        return <div className="hqb-text-center hqb-py-12">Loading settings...</div>;
+        return <div className="hqb-text-center hqb-py-12">{t("Loading settings...")}</div>;
     }
 
     return (
         <div>
             <div className="hqb-mb-6">
                 <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">{t('settings.title')}</h1>
-                <p className="hqb-text-gray-600">Manage hotel configuration, users, and audit logs</p>
+                <p className="hqb-text-gray-600">{t("Manage hotel configuration, users, and audit logs")}</p>
             </div>
 
             {/* Tabs */}
@@ -284,7 +284,7 @@ const SettingsPage = () => {
                                     value={settings.hotel_name || ''}
                                     onChange={handleSettingsChange}
                                     className="hqb-input-field"
-                                    placeholder="My Hotel"
+                                    placeholder={t('My Hotel')}
                                 />
                             </div>
 
@@ -345,9 +345,9 @@ const SettingsPage = () => {
                                     className="hqb-input-field"
                                 >
                                     <option value="USD">USD ($)</option>
-                                    <option value="EUR">EUR (€)</option>
-                                    <option value="GBP">GBP (£)</option>
-                                    <option value="CNY">CNY (¥)</option>
+                                    <option value="EUR">{t("EUR (€)")}</option>
+                                    <option value="GBP">{t("GBP (£)")}</option>
+                                    <option value="CNY">{t("CNY (¥)")}</option>
                                 </select>
                             </div>
 
@@ -364,9 +364,9 @@ const SettingsPage = () => {
                                 >
                                     <option value="UTC">UTC</option>
                                     <option value="Asia/Shanghai">上海</option>
-                                    <option value="America/New_York">New York</option>
-                                    <option value="Europe/London">London</option>
-                                    <option value="Asia/Dubai">Dubai</option>
+                                    <option value="America/New_York">{t("New York")}</option>
+                                    <option value="Europe/London">{t("London")}</option>
+                                    <option value="Asia/Dubai">{t("Dubai")}</option>
                                 </select>
                             </div>
 
@@ -442,9 +442,9 @@ const SettingsPage = () => {
                                     className="hqb-input-field"
                                 >
                                     <option value="USD">USD ($)</option>
-                                    <option value="EUR">EUR (€)</option>
-                                    <option value="GBP">GBP (£)</option>
-                                    <option value="CNY">CNY (¥)</option>
+                                    <option value="EUR">{t("EUR (€)")}</option>
+                                    <option value="GBP">{t("GBP (£)")}</option>
+                                    <option value="CNY">{t("CNY (¥)")}</option>
                                 </select>
                             </div>
 
@@ -484,7 +484,7 @@ const SettingsPage = () => {
             {activeTab === 'users' && (
                 <div>
                     <div className="hqb-flex hqb-justify-between hqb-items-center hqb-mb-4">
-                        <p className="hqb-text-gray-600">Manage staff users and roles</p>
+                        <p className="hqb-text-gray-600">{t("Manage staff users and roles")}</p>
                         <button
                             onClick={() => openUserModal()}
                             className="hqb-btn-primary hqb-flex hqb-items-center hqb-gap-2"
@@ -494,19 +494,19 @@ const SettingsPage = () => {
                     </div>
 
                     {usersLoading ? (
-                        <div className="hqb-text-center hqb-py-8">Loading users...</div>
+                        <div className="hqb-text-center hqb-py-8">{t("Loading users...")}</div>
                     ) : users.length === 0 ? (
-                        <div className="hqb-card hqb-text-center hqb-py-8 hqb-text-gray-500">No users found</div>
+                        <div className="hqb-card hqb-text-center hqb-py-8 hqb-text-gray-500">{t("No users found")}</div>
                     ) : (
                         <div className="hqb-card hqb-overflow-x-auto">
                             <table className="hqb-w-full">
                                 <thead>
                                     <tr className="hqb-border-b hqb-border-gray-200">
-                                        <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Name</th>
-                                        <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Email</th>
-                                        <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Role</th>
-                                        <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Status</th>
-                                        <th className="hqb-text-center hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Actions</th>
+                                        <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Name")}</th>
+                                        <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Email")}</th>
+                                        <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Role")}</th>
+                                        <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Status")}</th>
+                                        <th className="hqb-text-center hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Actions")}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -529,7 +529,7 @@ const SettingsPage = () => {
                                                     <button
                                                         onClick={() => openUserModal(u)}
                                                         className="hqb-p-1.5 hqb-text-blue-600 hover:hqb-bg-blue-50 hqb-rounded hqb-transition-colors"
-                                                        title="Edit"
+                                                        title={t('Edit')}
                                                     >
                                                         <FaEdit />
                                                     </button>
@@ -537,7 +537,7 @@ const SettingsPage = () => {
                                                         <button
                                                             onClick={() => handleDeleteUser(u.id)}
                                                             className="hqb-p-1.5 hqb-text-red-600 hover:hqb-bg-red-50 hqb-rounded hqb-transition-colors"
-                                                            title="Delete"
+                                                            title={t('Delete')}
                                                         >
                                                             <FaTrash />
                                                         </button>
@@ -559,7 +559,7 @@ const SettingsPage = () => {
             {activeTab === 'audit' && (
                 <div>
                     <div className="hqb-flex hqb-justify-between hqb-items-center hqb-mb-4">
-                        <p className="hqb-text-gray-600">System activity log</p>
+                        <p className="hqb-text-gray-600">{t("System activity log")}</p>
                         <button
                             onClick={fetchAuditLogs}
                             className="hqb-btn-secondary hqb-text-sm"
@@ -569,19 +569,19 @@ const SettingsPage = () => {
                     </div>
 
                     {auditLoading ? (
-                        <div className="hqb-text-center hqb-py-8">Loading audit logs...</div>
+                        <div className="hqb-text-center hqb-py-8">{t("Loading audit logs...")}</div>
                     ) : auditLogs.length === 0 ? (
-                        <div className="hqb-card hqb-text-center hqb-py-8 hqb-text-gray-500">No audit logs found</div>
+                        <div className="hqb-card hqb-text-center hqb-py-8 hqb-text-gray-500">{t("No audit logs found")}</div>
                     ) : (
                         <div className="hqb-card hqb-overflow-x-auto">
                             <table className="hqb-w-full">
                                 <thead>
                                     <tr className="hqb-border-b hqb-border-gray-200">
-                                        <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Time</th>
-                                        <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">User</th>
-                                        <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Action</th>
-                                        <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Entity</th>
-                                        <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Details</th>
+                                        <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Time")}</th>
+                                        <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("User")}</th>
+                                        <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Action")}</th>
+                                        <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Entity")}</th>
+                                        <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Details")}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -624,13 +624,13 @@ const SettingsPage = () => {
                                                 <td colSpan={5} className="hqb-py-3 hqb-px-4">
                                                     <div className="hqb-grid hqb-grid-cols-1 md:hqb-grid-cols-2 hqb-gap-4">
                                                         <div>
-                                                            <p className="hqb-text-xs hqb-font-semibold hqb-text-gray-500 hqb-mb-1">Before</p>
+                                                            <p className="hqb-text-xs hqb-font-semibold hqb-text-gray-500 hqb-mb-1">{t("Before")}</p>
                                                             <pre className="hqb-text-xs hqb-bg-white hqb-p-2 hqb-rounded hqb-overflow-x-auto">
                                                                 {log.previous_data ? JSON.stringify(typeof log.previous_data === 'string' ? JSON.parse(log.previous_data || '{}') : log.previous_data, null, 2) : '-'}
                                                             </pre>
                                                         </div>
                                                         <div>
-                                                            <p className="hqb-text-xs hqb-font-semibold hqb-text-gray-500 hqb-mb-1">After</p>
+                                                            <p className="hqb-text-xs hqb-font-semibold hqb-text-gray-500 hqb-mb-1">{t("After")}</p>
                                                             <pre className="hqb-text-xs hqb-bg-white hqb-p-2 hqb-rounded hqb-overflow-x-auto">
                                                                 {log.new_data ? JSON.stringify(typeof log.new_data === 'string' ? JSON.parse(log.new_data || '{}') : log.new_data, null, 2) : '-'}
                                                             </pre>
@@ -676,7 +676,7 @@ const SettingsPage = () => {
                                     value={userForm.name}
                                     onChange={(e) => setUserForm({ ...userForm, name: e.target.value })}
                                     className="hqb-input-field"
-                                    placeholder="John Doe"
+                                    placeholder={t('John Doe')}
                                     required
                                 />
                             </div>
@@ -709,7 +709,7 @@ const SettingsPage = () => {
                                     minLength={6}
                                 />
                                 {editingUser && (
-                                    <p className="hqb-text-xs hqb-text-gray-500 hqb-mt-1">Leave blank to keep current password</p>
+                                    <p className="hqb-text-xs hqb-text-gray-500 hqb-mt-1">{t("Leave blank to keep current password")}</p>
                                 )}
                             </div>
 
@@ -723,12 +723,12 @@ const SettingsPage = () => {
                                     className="hqb-input-field"
                                     required
                                 >
-                                    <option value="admin">Admin</option>
-                                    <option value="manager">Manager</option>
-                                    <option value="receptionist">Receptionist</option>
-                                    <option value="housekeeping">Housekeeping</option>
-                                    <option value="maintenance">Maintenance</option>
-                                    <option value="accountant">Accountant</option>
+                                    <option value="admin">{t("Admin")}</option>
+                                    <option value="manager">{t("Manager")}</option>
+                                    <option value="receptionist">{t("Receptionist")}</option>
+                                    <option value="housekeeping">{t("Housekeeping")}</option>
+                                    <option value="maintenance">{t("Maintenance")}</option>
+                                    <option value="accountant">{t("Accountant")}</option>
                                 </select>
                             </div>
 

@@ -67,7 +67,7 @@ const Navbar = ({ toggleSidebar }) => {
                     <button
                         onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')}
                         title={lang === 'zh' ? 'Switch to English' : '切换到中文'}
-                        aria-label="switch language"
+                        aria-label={t('switch language')}
                         className="hqb-px-2 hqb-py-1 hqb-rounded-lg hover:hqb-bg-gray-100 hqb-text-sm hqb-font-medium hqb-text-gray-600 hqb-transition-colors"
                     >
                         {t('lang.switch')}
@@ -152,8 +152,8 @@ const Navbar = ({ toggleSidebar }) => {
                     {/* User profile */}
                     <div className="hqb-flex hqb-items-center hqb-space-x-3 hqb-border-l hqb-border-gray-200 hqb-pl-3">
                         <div className="hqb-hidden sm:hqb-block hqb-text-right">
-                            <p className="hqb-text-sm hqb-font-medium hqb-text-gray-700">{user?.name || 'User'}</p>
-                            <p className="hqb-text-xs hqb-text-gray-500 hqb-capitalize">{user?.role || 'Role'}</p>
+                            <p className="hqb-text-sm hqb-font-medium hqb-text-gray-700">{user?.name || t('User')}</p>
+                            <p className="hqb-text-xs hqb-text-gray-500 hqb-capitalize">{user?.role || t('Role')}</p>
                         </div>
                         <div className="hqb-w-9 hqb-h-9 hqb-rounded-full hqb-bg-gradient-to-br hqb-from-primary-500 hqb-to-primary-600 hqb-flex hqb-items-center hqb-justify-center hqb-text-white hqb-font-bold hqb-shadow-md">
                             {user?.name?.charAt(0) || 'U'}

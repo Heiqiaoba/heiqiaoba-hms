@@ -55,7 +55,7 @@ const Sidebar = ({ isOpen = false, onClose = () => {} }) => {
 
   const handleLogout = () => {
     logout();
-    toast.success('Logged out successfully');
+    toast.success(t('Logged out successfully'));
     navigate('/login');
   };
 
@@ -81,15 +81,15 @@ const Sidebar = ({ isOpen = false, onClose = () => {} }) => {
               <FaHotel className="hqb-h-6 hqb-w-6 hqb-text-white" />
             </div>
             <div className="hqb-ml-3">
-              <span className="hqb-text-xl hqb-font-bold hqb-text-white">HeiQiaoBa HMS</span>
-              <p className="hqb-text-xs hqb-text-gray-400">Management System</p>
+              <span className="hqb-text-xl hqb-font-bold hqb-text-white">{t("HeiQiaoBa HMS")}</span>
+              <p className="hqb-text-xs hqb-text-gray-400">{t("Management System")}</p>
             </div>
           </div>
         </div>
 
         {/* Navigation */}
         <nav className="hqb-flex-1 hqb-overflow-y-auto hqb-py-4 hqb-px-3">
-          <p className="hqb-text-xs hqb-text-gray-500 hqb-uppercase hqb-tracking-wider hqb-px-3 hqb-mb-3">Main Menu</p>
+          <p className="hqb-text-xs hqb-text-gray-500 hqb-uppercase hqb-tracking-wider hqb-px-3 hqb-mb-3">{t("Main Menu")}</p>
           <ul className="hqb-space-y-1">
             {menuItems.map((item) => (
               <li key={item.path}>
@@ -125,10 +125,10 @@ const Sidebar = ({ isOpen = false, onClose = () => {} }) => {
             </div>
             <div className="hqb-ml-3 hqb-flex-1 hqb-min-w-0">
               <p className="hqb-text-sm hqb-font-medium hqb-text-white hqb-truncate">
-                {user?.name || 'User'}
+                {user?.name || t('User')}
               </p>
               <p className="hqb-text-xs hqb-text-gray-400 hqb-capitalize hqb-truncate">
-                {user?.role || 'Role'}
+                {user?.role || t('Role')}
               </p>
             </div>
             <FaUserCircle className="hqb-h-5 hqb-w-5 hqb-text-gray-500" />
@@ -139,7 +139,7 @@ const Sidebar = ({ isOpen = false, onClose = () => {} }) => {
             className="hqb-flex hqb-items-center hqb-w-full hqb-px-4 hqb-py-2.5 hqb-text-sm hqb-text-red-400 hover:hqb-bg-red-900/20 hqb-rounded-lg hqb-transition-colors group"
           >
             <FaSignOutAlt className="hqb-h-4 hqb-w-4 hqb-mr-3 group-hover:hqb-scale-110 hqb-transition-transform" />
-            <span>Logout</span>
+            <span>{t("Logout")}</span>
           </button>
         </div>
       </div>

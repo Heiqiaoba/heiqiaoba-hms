@@ -34,6 +34,7 @@ import {
 import { Bar, Pie, Line } from 'react-chartjs-2';
 import dashboardService from '../services/dashboardService';
 import foodService from '../services/foodService';
+import { useI18n } from '../i18n';
 
 ChartJS.register(
   CategoryScale,
@@ -49,6 +50,7 @@ ChartJS.register(
 );
 
 const DashboardPage = () => {
+    const { t } = useI18n();
   const { user } = useAuth();
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({
@@ -145,7 +147,7 @@ const DashboardPage = () => {
       
     } catch (error) {
       console.error('Error fetching dashboard data:', error);
-      toast.error('Failed to load some dashboard data');
+      toast.error(t('Failed to load some dashboard data'));
     } finally {
       setLoading(false);
     }
@@ -183,14 +185,14 @@ const DashboardPage = () => {
     labels: occupancyData.map(d => d.date) || [],
     datasets: [
       {
-        label: 'Occupied',
+        label: t('Occupied'),
         data: occupancyData.map(d => d.occupied || 0) || [],
         backgroundColor: 'rgba(59, 130, 246, 0.5)',
         borderColor: 'rgb(59, 130, 246)',
         borderWidth: 2
       },
       {
-        label: 'Reserved',
+        label: t('Reserved'),
         data: occupancyData.map(d => d.reserved || 0) || [],
         backgroundColor: 'rgba(251, 191, 36, 0.5)',
         borderColor: 'rgb(251, 191, 36)',
@@ -213,7 +215,7 @@ const DashboardPage = () => {
   };
 
   const paymentChartData = {
-    labels: paymentBreakdown.map(d => d.payment_method?.replace('_', ' ') || 'Other') || [],
+    labels: paymentBreakdown.map(d => d.payment_method?.replace('_', ' ') || t('Other')) || [],
     datasets: [{
       data: paymentBreakdown.map(d => d.total || 0) || [],
       backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'],
@@ -252,7 +254,7 @@ const DashboardPage = () => {
       <div className="hqb-flex hqb-items-center hqb-justify-center hqb-h-96">
         <div className="hqb-text-center">
           <div className="hqb-animate-spin hqb-rounded-full hqb-h-12 hqb-w-12 hqb-border-b-2 hqb-border-primary-600 hqb-mx-auto"></div>
-          <p className="hqb-mt-4 hqb-text-gray-600">Loading dashboard...</p>
+          <p className="hqb-mt-4 hqb-text-gray-600">{t("Loading dashboard...")}</p>
         </div>
       </div>
     );
@@ -265,57 +267,57 @@ const DashboardPage = () => {
     <div>
       <div className="hqb-mb-8">
         <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">
-          Welcome back, {user?.name || 'User'}! 👋
+          Welcome back, {user?.name || t('User')}! 👋
         </h1>
-        <p className="hqb-text-gray-600 hqb-mt-1">Here's what's happening with your hotel today</p>
+        <p className="hqb-text-gray-600 hqb-mt-1">{t("Here's what's happening with your hotel today")}</p>
       </div>
 
       {/* Stats Grid - Row 1 (with Food Revenue & Total Revenue) */}
       <div className="hqb-grid hqb-grid-cols-1 sm:hqb-grid-cols-2 lg:hqb-grid-cols-6 hqb-gap-4 hqb-mb-6">
         <StatCard
           icon={FaBed}
-          title="Total Rooms"
+          title={t('Total Rooms')}
           value={stats.totalRooms || 0}
           color="hqb-bg-primary-500"
           subtitle={`${stats.availableRooms || 0} available • ${stats.occupiedRooms || 0} occupied`}
         />
         <StatCard
           icon={FaDoorOpen}
-          title="Occupancy Rate"
+          title={t('Occupancy Rate')}
           value={`${stats.occupancyRate || 0}%`}
           color="hqb-bg-green-500"
           subtitle={`${stats.occupiedRooms || 0} rooms occupied`}
         />
         <StatCard
           icon={FaUsers}
-          title="Current Guests"
+          title={t('Current Guests')}
           value={stats.currentGuests || 0}
           color="hqb-bg-blue-500"
           subtitle={`${stats.todayArrivals || 0} arriving today`}
         />
         <StatCard
           icon={FaMoneyBillWave}
-          title="Hotel Revenue"
+          title={t('Hotel Revenue')}
           value={stats.monthlyRevenue || 0}
           color="hqb-bg-yellow-500"
           prefix="$"
-          subtitle="This month"
+          subtitle={t('This month')}
         />
         <StatCard
           icon={FaUtensils}
-          title="Food Revenue"
+          title={t('Food Revenue')}
           value={foodStats.monthlyRevenue || 0}
           color="hqb-bg-amber-500"
           prefix="$"
-          subtitle="This month"
+          subtitle={t('This month')}
         />
         <StatCard
           icon={FaMoneyBillWave}
-          title="Total Revenue"
+          title={t('Total Revenue')}
           value={totalRevenue}
           color="hqb-bg-emerald-500"
           prefix="$"
-          subtitle="Hotel + Food"
+          subtitle={t('Hotel + Food')}
         />
       </div>
 
@@ -335,14 +337,14 @@ const DashboardPage = () => {
         />
         <StatCard
           icon={FaExclamationTriangle}
-          title="Dirty Rooms"
+          title={t('Dirty Rooms')}
           value={stats.dirtyRooms || 0}
           color="hqb-bg-red-500"
-          subtitle="Need cleaning"
+          subtitle={t('Need cleaning')}
         />
         <StatCard
           icon={FaCreditCard}
-          title="Outstanding Balance"
+          title={t('Outstanding Balance')}
           value={stats.outstandingBalance || 0}
           color="hqb-bg-orange-500"
           prefix="$"
@@ -353,26 +355,26 @@ const DashboardPage = () => {
       <div className="hqb-grid hqb-grid-cols-1 sm:hqb-grid-cols-2 lg:hqb-grid-cols-4 hqb-gap-4 hqb-mb-8">
         <StatCard
           icon={FaUtensils}
-          title="Total Food Orders"
+          title={t('Total Food Orders')}
           value={foodStats.totalOrders || 0}
           color="hqb-bg-amber-500"
         />
         <StatCard
           icon={FaShoppingCart}
-          title="Food Revenue (All Time)"
+          title={t('Food Revenue (All Time)')}
           value={foodStats.totalRevenue || 0}
           color="hqb-bg-emerald-500"
           prefix="$"
         />
         <StatCard
           icon={FaList}
-          title="Pending Orders"
+          title={t('Pending Orders')}
           value={foodStats.byStatus?.find(s => s.status === 'pending')?.count || 0}
           color="hqb-bg-yellow-500"
         />
         <StatCard
           icon={FaCheckCircle}
-          title="Ready Orders"
+          title={t('Ready Orders')}
           value={foodStats.byStatus?.find(s => s.status === 'ready')?.count || 0}
           color="hqb-bg-green-500"
         />
@@ -382,21 +384,21 @@ const DashboardPage = () => {
       <div className="hqb-grid hqb-grid-cols-1 sm:hqb-grid-cols-2 lg:hqb-grid-cols-3 hqb-gap-4 hqb-mb-8">
         <StatCard
           icon={FaWallet}
-          title="Total Expenses"
+          title={t('Total Expenses')}
           value={stats.totalExpenses || 0}
           color="hqb-bg-red-500"
           prefix="$"
         />
         <StatCard
           icon={FaWallet}
-          title="Monthly Expenses"
+          title={t('Monthly Expenses')}
           value={stats.monthlyExpenses || 0}
           color="hqb-bg-orange-500"
           prefix="$"
         />
         <StatCard
           icon={FaMoneyBillWave}
-          title="Net Profit"
+          title={t('Net Profit')}
           value={stats.netProfit || 0}
           color={stats.netProfit >= 0 ? 'hqb-bg-green-500' : 'hqb-bg-red-500'}
           prefix="$"
@@ -423,7 +425,7 @@ const DashboardPage = () => {
                 }}
               />
             ) : (
-              <div className="hqb-flex hqb-items-center hqb-justify-center hqb-h-full hqb-text-gray-500">No occupancy data</div>
+              <div className="hqb-flex hqb-items-center hqb-justify-center hqb-h-full hqb-text-gray-500">{t("No occupancy data")}</div>
             )}
           </div>
         </div>
@@ -445,7 +447,7 @@ const DashboardPage = () => {
                 }}
               />
             ) : (
-              <div className="hqb-flex hqb-items-center hqb-justify-center hqb-h-full hqb-text-gray-500">No revenue data</div>
+              <div className="hqb-flex hqb-items-center hqb-justify-center hqb-h-full hqb-text-gray-500">{t("No revenue data")}</div>
             )}
           </div>
         </div>
@@ -474,7 +476,7 @@ const DashboardPage = () => {
                 }}
               />
             ) : (
-              <div className="hqb-flex hqb-items-center hqb-justify-center hqb-h-full hqb-text-gray-500">No food orders</div>
+              <div className="hqb-flex hqb-items-center hqb-justify-center hqb-h-full hqb-text-gray-500">{t("No food orders")}</div>
             )}
           </div>
         </div>
@@ -500,16 +502,16 @@ const DashboardPage = () => {
                 }}
               />
             ) : (
-              <div className="hqb-flex hqb-items-center hqb-justify-center hqb-h-full hqb-text-gray-500">No payment data</div>
+              <div className="hqb-flex hqb-items-center hqb-justify-center hqb-h-full hqb-text-gray-500">{t("No payment data")}</div>
             )}
           </div>
         </div>
 
         <div className="hqb-card lg:hqb-col-span-1">
-          <h3 className="hqb-text-lg hqb-font-semibold hqb-text-gray-900 hqb-mb-4">Recent Activity</h3>
+          <h3 className="hqb-text-lg hqb-font-semibold hqb-text-gray-900 hqb-mb-4">{t("Recent Activity")}</h3>
           <div className="hqb-space-y-3 hqb-max-h-64 hqb-overflow-y-auto">
             {recentActivity.length === 0 ? (
-              <p className="hqb-text-gray-500 hqb-text-center hqb-py-4">No recent activity</p>
+              <p className="hqb-text-gray-500 hqb-text-center hqb-py-4">{t("No recent activity")}</p>
             ) : (
               recentActivity.map((activity, index) => (
                 <div key={index} className="hqb-flex hqb-items-center hqb-justify-between hqb-p-3 hqb-bg-gray-50 hqb-rounded-lg hover:hqb-bg-gray-100 hqb-transition-colors">
@@ -521,12 +523,12 @@ const DashboardPage = () => {
                     )}
                     <div>
                       <p className="hqb-text-sm hqb-font-medium hqb-text-gray-900">
-                        {activity.type === 'reservation' ? 'Reservation' : 'Payment'}
+                        {activity.type === 'reservation' ? t('Reservation') : 'Payment'}
                         {activity.guest_name && ` - ${activity.guest_name}`}
                       </p>
                       <p className="hqb-text-xs hqb-text-gray-500">
                         {activity.type === 'reservation' 
-                          ? `Room ${activity.room_number || ''} • ${activity.status || 'Pending'}`
+                          ? `Room ${activity.room_number || ''} • ${activity.status || t('Pending')}`
                           : `$${activity.amount || 0} • ${activity.payment_method?.replace('_', ' ') || ''}`
                         }
                       </p>

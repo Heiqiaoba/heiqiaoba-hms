@@ -3,8 +3,10 @@ import toast from 'react-hot-toast';
 import { FaTimes, FaFileInvoice, FaMoneyBillWave, FaCalendar } from 'react-icons/fa';
 import invoiceService from '../../services/invoiceService';
 import reservationService from '../../services/reservationService';
+import { useI18n } from '../../i18n';
 
 const InvoiceForm = ({ invoice, onClose, onSuccess }) => {
+    const { t } = useI18n();
   const [loading, setLoading] = useState(false);
   const [reservations, setReservations] = useState([]);
   const [formData, setFormData] = useState({
@@ -73,7 +75,7 @@ const InvoiceForm = ({ invoice, onClose, onSuccess }) => {
     e.preventDefault();
     
     if (!formData.reservation_id) {
-      toast.error('Please select a reservation');
+      toast.error(t('Please select a reservation'));
       return;
     }
 
@@ -89,10 +91,10 @@ const InvoiceForm = ({ invoice, onClose, onSuccess }) => {
 
       if (invoice) {
         await invoiceService.updateInvoice(invoice.id, data);
-        toast.success('Invoice updated successfully');
+        toast.success(t('Invoice updated successfully'));
       } else {
         await invoiceService.createInvoice(data);
-        toast.success('Invoice created successfully');
+        toast.success(t('Invoice created successfully'));
       }
       onSuccess();
     } catch (error) {
@@ -128,7 +130,7 @@ const InvoiceForm = ({ invoice, onClose, onSuccess }) => {
               className="hqb-input-field"
               required
             >
-              <option value="">Select Reservation</option>
+              <option value="">{t("Select Reservation")}</option>
               {reservations.map((res) => (
                 <option key={res.id} value={res.id}>
                   #{res.reservation_number} - {res.first_name} {res.last_name} - Room {res.room_number}
@@ -165,7 +167,7 @@ const InvoiceForm = ({ invoice, onClose, onSuccess }) => {
           </div>
 
           <div className="hqb-bg-gray-50 hqb-rounded-lg hqb-p-4 hqb-space-y-3">
-            <h3 className="hqb-text-sm hqb-font-semibold hqb-text-gray-700">Amount Details</h3>
+            <h3 className="hqb-text-sm hqb-font-semibold hqb-text-gray-700">{t("Amount Details")}</h3>
             
             <div>
               <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">
@@ -238,7 +240,7 @@ const InvoiceForm = ({ invoice, onClose, onSuccess }) => {
               onChange={handleChange}
               rows="2"
               className="hqb-input-field"
-              placeholder="Invoice notes..."
+              placeholder={t('Invoice notes...')}
             />
           </div>
 

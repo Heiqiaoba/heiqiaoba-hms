@@ -32,9 +32,11 @@ import NotificationsPage from './pages/NotificationsPage';
 
 // Layout Component
 import Layout from './components/common/Layout';
+import { useI18n } from './i18n';
 
 // Protected Route Component (for staff)
 const ProtectedRoute = ({ children }) => {
+    const { t } = useI18n();
   const { isAuthenticated, loading } = useAuth();
   
   if (loading) {
@@ -42,7 +44,7 @@ const ProtectedRoute = ({ children }) => {
       <div className="hqb-min-h-screen hqb-flex hqb-items-center hqb-justify-center">
         <div className="hqb-text-center">
           <div className="hqb-animate-spin hqb-rounded-full hqb-h-12 hqb-w-12 hqb-border-b-2 hqb-border-primary-600 hqb-mx-auto"></div>
-          <p className="hqb-mt-4 hqb-text-gray-600">Loading...</p>
+          <p className="hqb-mt-4 hqb-text-gray-600">{t("Loading...")}</p>
         </div>
       </div>
     );

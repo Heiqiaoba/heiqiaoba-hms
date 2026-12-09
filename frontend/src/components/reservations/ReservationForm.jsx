@@ -11,10 +11,12 @@ import {
 import reservationService from '../../services/reservationService';
 import guestService from '../../services/guestService';
 import roomService from '../../services/roomService';
+import { useI18n } from '../../i18n';
 
 const getErrorMessage = (error) => {
+    const { t } = useI18n();
     if (typeof error === 'string') return error;
-    return error?.message || error?.error || 'Something went wrong';
+    return error?.message || error?.error || t('Something went wrong');
 };
 
 const toDateInput = (value) => {
@@ -109,7 +111,7 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
             setGuests(Array.isArray(response.data) ? response.data : []);
         } catch (error) {
             console.error('Could not load guests:', error);
-            toast.error('Could not load guests');
+            toast.error(t('Could not load guests'));
         }
     };
 
@@ -171,12 +173,12 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
 
     const checkAvailability = async () => {
         if (!formData.check_in_date || !formData.check_out_date) {
-            toast.error('Please select check-in and check-out dates');
+            toast.error(t('Please select check-in and check-out dates'));
             return;
         }
 
         if (new Date(formData.check_out_date) <= new Date(formData.check_in_date)) {
-            toast.error('Check-out must be after check-in');
+            toast.error(t('Check-out must be after check-in'));
             return;
         }
 
@@ -212,7 +214,7 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
             setPriceCalculated(false);
 
             if (rooms.length === 0) {
-                toast.error('No rooms available for selected dates');
+                toast.error(t('No rooms available for selected dates'));
             } else {
                 toast.success(`${rooms.length} room(s) available`);
             }
@@ -226,7 +228,7 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
 
     const calculatePrice = () => {
         if (!formData.room_id) {
-            toast.error('Please select a room first');
+            toast.error(t('Please select a room first'));
             return;
         }
 
@@ -235,7 +237,7 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
         );
 
         if (!selectedRoom) {
-            toast.error('Selected room not found');
+            toast.error(t('Selected room not found'));
             return;
         }
 
@@ -244,7 +246,7 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
         const nights = Math.round((checkOut - checkIn) / 86400000);
 
         if (nights <= 0) {
-            toast.error('Check-out must be after check-in');
+            toast.error(t('Check-out must be after check-in'));
             return;
         }
 
@@ -273,8 +275,8 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
     const validateForm = () => {
         const newErrors = {};
 
-        if (!formData.guest_id) newErrors.guest_id = 'Please select a guest';
-        if (!formData.room_id) newErrors.room_id = 'Please select a room';
+        if (!formData.guest_id) newErrors.guest_id = t('Please select a guest');
+        if (!formData.room_id) newErrors.room_id = t('Please select a room');
         if (!formData.check_in_date) newErrors.check_in_date = 'Check-in date is required';
         if (!formData.check_out_date) newErrors.check_out_date = 'Check-out date is required';
 
@@ -283,7 +285,7 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
             formData.check_out_date &&
             new Date(formData.check_out_date) <= new Date(formData.check_in_date)
         ) {
-            newErrors.check_out_date = 'Check-out must be after check-in';
+            newErrors.check_out_date = t('Check-out must be after check-in');
         }
 
         if (Number(formData.adults) < 1) {
@@ -302,7 +304,7 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
         event.preventDefault();
 
         if (!validateForm()) {
-            toast.error('Please fill in all required fields correctly');
+            toast.error(t('Please fill in all required fields correctly'));
             return;
         }
 
@@ -324,10 +326,10 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
 
             if (reservation) {
                 await reservationService.updateReservation(reservation.id, data);
-                toast.success('Reservation updated successfully');
+                toast.success(t('Reservation updated successfully'));
             } else {
                 await reservationService.createReservation(data);
-                toast.success('Reservation created successfully');
+                toast.success(t('Reservation created successfully'));
             }
 
             onSuccess?.();
@@ -377,14 +379,14 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
                                 value={guestSearch}
                                 onChange={handleGuestSearch}
                                 onFocus={() => setShowGuestSearch(true)}
-                                placeholder="Search guest by name, email, or phone"
+                                placeholder={t('Search guest by name, email, or phone')}
                                 className="hqb-input-field hqb-pl-10"
                             />
 
                             {showGuestSearch && guestSearch.length > 0 && (
                                 <div className="hqb-absolute hqb-z-30 hqb-mt-1 hqb-max-h-48 hqb-w-full hqb-overflow-y-auto hqb-rounded-lg hqb-border hqb-bg-white hqb-shadow-lg">
                                     {filteredGuests.length === 0 ? (
-                                        <p className="hqb-p-3 hqb-text-sm hqb-text-gray-500">No guests found</p>
+                                        <p className="hqb-p-3 hqb-text-sm hqb-text-gray-500">{t("No guests found")}</p>
                                     ) : (
                                         filteredGuests.map((guest) => (
                                             <button
@@ -433,7 +435,7 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
                     {/* Dates */}
                     <div className="hqb-grid hqb-grid-cols-1 hqb-gap-4 md:hqb-grid-cols-2">
                         <div>
-                            <label className="hqb-mb-1 hqb-block hqb-text-sm hqb-font-medium">Check-in date *</label>
+                            <label className="hqb-mb-1 hqb-block hqb-text-sm hqb-font-medium">{t("Check-in date *")}</label>
                             <input
                                 type="date"
                                 name="check_in_date"
@@ -445,7 +447,7 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
                         </div>
 
                         <div>
-                            <label className="hqb-mb-1 hqb-block hqb-text-sm hqb-font-medium">Check-out date *</label>
+                            <label className="hqb-mb-1 hqb-block hqb-text-sm hqb-font-medium">{t("Check-out date *")}</label>
                             <input
                                 type="date"
                                 name="check_out_date"
@@ -470,7 +472,7 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
                     {/* Rooms */}
                     {availableRooms.length > 0 && (
                         <div>
-                            <label className="hqb-mb-2 hqb-block hqb-text-sm hqb-font-medium">Select room *</label>
+                            <label className="hqb-mb-2 hqb-block hqb-text-sm hqb-font-medium">{t("Select room *")}</label>
                             <div className="hqb-grid hqb-grid-cols-1 hqb-gap-3 sm:hqb-grid-cols-2">
                                 {availableRooms.map((room) => (
                                     <button
@@ -494,13 +496,13 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
                                             Room {room.room_number || room.id}
                                         </span>
                                         <span className="hqb-block hqb-text-sm hqb-text-gray-600">
-                                            {room.room_type_name || 'Room'}
+                                            {room.room_type_name || t('Room')}
                                         </span>
                                         <span className="hqb-mt-1 hqb-block hqb-text-sm hqb-font-bold hqb-text-primary-600">
                                             ${formatCurrency(room.price_override ?? room.base_price)}/night
                                         </span>
                                         {room.status === 'currently assigned' && (
-                                            <span className="hqb-text-xs hqb-text-amber-700">Currently assigned</span>
+                                            <span className="hqb-text-xs hqb-text-amber-700">{t("Currently assigned")}</span>
                                         )}
                                     </button>
                                 ))}
@@ -512,7 +514,7 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
                     {/* Occupancy and source */}
                     <div className="hqb-grid hqb-grid-cols-1 hqb-gap-4 md:hqb-grid-cols-3">
                         <div>
-                            <label className="hqb-mb-1 hqb-block hqb-text-sm hqb-font-medium">Adults</label>
+                            <label className="hqb-mb-1 hqb-block hqb-text-sm hqb-font-medium">{t("Adults")}</label>
                             <input
                                 type="number"
                                 name="adults"
@@ -525,7 +527,7 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
                         </div>
 
                         <div>
-                            <label className="hqb-mb-1 hqb-block hqb-text-sm hqb-font-medium">Children</label>
+                            <label className="hqb-mb-1 hqb-block hqb-text-sm hqb-font-medium">{t("Children")}</label>
                             <input
                                 type="number"
                                 name="children"
@@ -538,20 +540,20 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
                         </div>
 
                         <div>
-                            <label className="hqb-mb-1 hqb-block hqb-text-sm hqb-font-medium">Source</label>
+                            <label className="hqb-mb-1 hqb-block hqb-text-sm hqb-font-medium">{t("Source")}</label>
                             <select
                                 name="source"
                                 value={formData.source}
                                 onChange={handleChange}
                                 className="hqb-input-field"
                             >
-                                <option value="direct">Direct</option>
-                                <option value="website">Website</option>
-                                <option value="phone">Phone</option>
-                                <option value="walk_in">Walk-in</option>
-                                <option value="travel_agent">Travel Agent</option>
-                                <option value="booking_platform">Booking Platform</option>
-                                <option value="corporate">Corporate</option>
+                                <option value="direct">{t("Direct")}</option>
+                                <option value="website">{t("Website")}</option>
+                                <option value="phone">{t("Phone")}</option>
+                                <option value="walk_in">{t("Walk-in")}</option>
+                                <option value="travel_agent">{t("Travel Agent")}</option>
+                                <option value="booking_platform">{t("Booking Platform")}</option>
+                                <option value="corporate">{t("Corporate")}</option>
                             </select>
                         </div>
                     </div>
@@ -570,7 +572,7 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
 
                             <div className="hqb-grid hqb-grid-cols-1 hqb-gap-3 md:hqb-grid-cols-2">
                                 <div>
-                                    <label className="hqb-mb-1 hqb-block hqb-text-sm hqb-font-medium">Discount</label>
+                                    <label className="hqb-mb-1 hqb-block hqb-text-sm hqb-font-medium">{t("Discount")}</label>
                                     <input
                                         type="number"
                                         name="discount"
@@ -586,7 +588,7 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
                                 </div>
 
                                 <div>
-                                    <label className="hqb-mb-1 hqb-block hqb-text-sm hqb-font-medium">Deposit paid</label>
+                                    <label className="hqb-mb-1 hqb-block hqb-text-sm hqb-font-medium">{t("Deposit paid")}</label>
                                     <input
                                         type="number"
                                         name="deposit_paid"
@@ -602,11 +604,11 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
                             {priceCalculated && (
                                 <div className="hqb-space-y-2 hqb-rounded-lg hqb-bg-gray-50 hqb-p-4">
                                     <div className="hqb-flex hqb-justify-between hqb-text-sm">
-                                        <span>Rate per night</span>
+                                        <span>{t("Rate per night")}</span>
                                         <span>${formatCurrency(formData.rate)}</span>
                                     </div>
                                     <div className="hqb-flex hqb-justify-between hqb-text-sm">
-                                        <span>Discount</span>
+                                        <span>{t("Discount")}</span>
                                         <span>${formatCurrency(formData.discount)}</span>
                                     </div>
                                     <div className="hqb-flex hqb-justify-between hqb-text-sm">
@@ -614,7 +616,7 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
                                         <span>${formatCurrency(formData.tax)}</span>
                                     </div>
                                     <div className="hqb-flex hqb-justify-between hqb-border-t hqb-pt-2 hqb-text-lg hqb-font-bold">
-                                        <span>Total</span>
+                                        <span>{t("Total")}</span>
                                         <span>${formatCurrency(formData.total_amount)}</span>
                                     </div>
                                 </div>
@@ -623,7 +625,7 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
                     )}
 
                     <div>
-                        <label className="hqb-mb-1 hqb-block hqb-text-sm hqb-font-medium">Special requests</label>
+                        <label className="hqb-mb-1 hqb-block hqb-text-sm hqb-font-medium">{t("Special requests")}</label>
                         <textarea
                             name="special_requests"
                             rows="2"
@@ -634,7 +636,7 @@ const ReservationForm = ({ reservation, onClose, onSuccess }) => {
                     </div>
 
                     <div>
-                        <label className="hqb-mb-1 hqb-block hqb-text-sm hqb-font-medium">Notes</label>
+                        <label className="hqb-mb-1 hqb-block hqb-text-sm hqb-font-medium">{t("Notes")}</label>
                         <textarea
                             name="notes"
                             rows="2"

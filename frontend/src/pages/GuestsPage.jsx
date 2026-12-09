@@ -37,7 +37,7 @@ const GuestsPage = () => {
         }));
       }
     } catch (error) {
-      toast.error('Failed to load guests');
+      toast.error(t('Failed to load guests'));
     } finally {
       setLoading(false);
     }
@@ -48,10 +48,10 @@ const GuestsPage = () => {
     
     try {
       await guestService.deleteGuest(id);
-      toast.success('Guest deleted successfully');
+      toast.success(t('Guest deleted successfully'));
       fetchGuests();
     } catch (error) {
-      toast.error('Failed to delete guest');
+      toast.error(t('Failed to delete guest'));
     }
   };
 
@@ -69,13 +69,13 @@ const GuestsPage = () => {
         <div className="hqb-flex hqb-gap-2 hqb-mt-3 sm:hqb-mt-0">
           <button
             onClick={() => exportCsv(guests, [
-              { key: 'id', label: 'ID' },
+              { key: 'id', label: t('ID') },
               { key: 'first_name', label: 'First Name' },
               { key: 'last_name', label: 'Last Name' },
-              { key: 'email', label: 'Email' },
-              { key: 'phone', label: 'Phone' },
-              { key: 'total_stays', label: 'Total Stays' },
-              { key: 'total_spent', label: 'Total Spent' }
+              { key: 'email', label: t('Email') },
+              { key: 'phone', label: t('Phone') },
+              { key: 'total_stays', label: t('Total Stays') },
+              { key: 'total_spent', label: t('Total Spent') }
             ], 'HeiQiaoBa-HMS-guests.csv')}
             className="hqb-btn-secondary hqb-flex hqb-items-center"
           >
@@ -102,7 +102,7 @@ const GuestsPage = () => {
             <FaSearch className="hqb-absolute hqb-left-3 hqb-top-1/2 hqb-transform hqb--translate-y-1/2 hqb-text-gray-400" />
             <input
               type="text"
-              placeholder="Search by name, email, or phone..."
+              placeholder={t('Search by name, email, or phone...')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="hqb-input-field hqb-pl-10"
@@ -117,19 +117,19 @@ const GuestsPage = () => {
       {/* Table */}
       <div className="hqb-card hqb-overflow-x-auto">
         {loading ? (
-          <div className="hqb-text-center hqb-py-8">Loading...</div>
+          <div className="hqb-text-center hqb-py-8">{t("Loading...")}</div>
         ) : guests.length === 0 ? (
-          <div className="hqb-text-center hqb-py-8 hqb-text-gray-500">No guests found</div>
+          <div className="hqb-text-center hqb-py-8 hqb-text-gray-500">{t("No guests found")}</div>
         ) : (
           <>
             <table className="hqb-w-full">
               <thead>
                 <tr className="hqb-border-b hqb-border-gray-200">
-                  <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Name</th>
-                  <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Email</th>
-                  <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Phone</th>
-                  <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Stays</th>
-                  <th className="hqb-text-right hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Actions</th>
+                  <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Name")}</th>
+                  <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Email")}</th>
+                  <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Phone")}</th>
+                  <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Stays")}</th>
+                  <th className="hqb-text-right hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Actions")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -158,14 +158,14 @@ const GuestsPage = () => {
                             setShowForm(true);
                           }}
                           className="hqb-p-2 hqb-text-blue-600 hover:hqb-bg-blue-50 hqb-rounded-lg hqb-transition-colors"
-                          title="Edit"
+                          title={t('Edit')}
                         >
                           <FaEdit />
                         </button>
                         <button
                           onClick={() => handleDelete(guest.id)}
                           className="hqb-p-2 hqb-text-red-600 hover:hqb-bg-red-50 hqb-rounded-lg hqb-transition-colors"
-                          title="Delete"
+                          title={t('Delete')}
                         >
                           <FaTrash />
                         </button>

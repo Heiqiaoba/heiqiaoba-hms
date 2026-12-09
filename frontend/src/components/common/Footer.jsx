@@ -1,7 +1,9 @@
 import React from 'react';
 import { FaHotel, FaCode } from 'react-icons/fa';
+import { useI18n } from '../../i18n';
 
 const Footer = () => {
+    const { t } = useI18n();
     const currentYear = new Date().getFullYear();
 
     return (
@@ -13,8 +15,8 @@ const Footer = () => {
                             <FaHotel className="hqb-h-5 hqb-w-5 hqb-text-white" />
                         </div>
                         <div>
-                            <span className="hqb-text-lg hqb-font-bold">HeiQiaoBa HMS</span>
-                            <p className="hqb-text-xs hqb-text-gray-400">酒店管理系统</p>
+                            <span className="hqb-text-lg hqb-font-bold">{t("HeiQiaoBa HMS")}</span>
+                            <p className="hqb-text-xs hqb-text-gray-400">{t("酒店管理系统")}</p>
                         </div>
                     </div>
 

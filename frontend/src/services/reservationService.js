@@ -1,8 +1,9 @@
+import { tPlain as t } from '../i18n';
 
 import api from './api';
 
 const getError = (error) =>
-    error.response?.data || error.message || 'Something went wrong';
+    error.response?.data || error.message || t('Something went wrong');
 
 const reservationService = {
     async getReservations(page = 1, limit = 20, status = '', date = '') {

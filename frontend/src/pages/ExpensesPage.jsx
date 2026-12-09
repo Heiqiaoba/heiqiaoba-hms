@@ -44,7 +44,7 @@ const ExpensesPage = () => {
                 setExpenses(response.data || []);
             }
         } catch (error) {
-            toast.error('Failed to load expenses');
+            toast.error(t('Failed to load expenses'));
             console.error('Error:', error);
         } finally {
             setLoading(false);
@@ -55,7 +55,7 @@ const ExpensesPage = () => {
         e.preventDefault();
 
         if (!formData.category || !formData.description || !formData.amount) {
-            toast.error('Please fill in all required fields');
+            toast.error(t('Please fill in all required fields'));
             return;
         }
 
@@ -67,10 +67,10 @@ const ExpensesPage = () => {
 
             if (editingExpense) {
                 await expenseService.updateExpense(editingExpense.id, expenseData);
-                toast.success('Expense updated successfully');
+                toast.success(t('Expense updated successfully'));
             } else {
                 await expenseService.createExpense(expenseData);
-                toast.success('Expense created successfully');
+                toast.success(t('Expense created successfully'));
             }
 
             setShowForm(false);
@@ -86,10 +86,10 @@ const ExpensesPage = () => {
         if (!window.confirm('Are you sure you want to delete this expense?')) return;
         try {
             await expenseService.deleteExpense(id);
-            toast.success('Expense deleted successfully');
+            toast.success(t('Expense deleted successfully'));
             fetchExpenses();
         } catch (error) {
-            toast.error('Failed to delete expense');
+            toast.error(t('Failed to delete expense'));
         }
     };
 
@@ -110,15 +110,15 @@ const ExpensesPage = () => {
 
     const getCategoryLabel = (category) => {
         const labels = {
-            utilities: 'Utilities',
-            salaries: 'Salaries',
-            maintenance: 'Maintenance',
-            supplies: 'Supplies',
-            cleaning: 'Cleaning',
-            food: 'Food & Beverage',
-            transportation: 'Transportation',
-            marketing: 'Marketing',
-            other: 'Other'
+            utilities: t('Utilities'),
+            salaries: t('Salaries'),
+            maintenance: t('Maintenance'),
+            supplies: t('Supplies'),
+            cleaning: t('Cleaning'),
+            food: t('Food & Beverage'),
+            transportation: t('Transportation'),
+            marketing: t('Marketing'),
+            other: t('Other')
         };
         return labels[category] || category;
     };
@@ -151,7 +151,7 @@ const ExpensesPage = () => {
             <div className="hqb-flex hqb-flex-col sm:hqb-flex-row hqb-justify-between hqb-items-start sm:hqb-items-center hqb-mb-6">
                 <div>
                     <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">{t('expenses.title')}</h1>
-                    <p className="hqb-text-gray-600 hqb-mt-1">Track hotel expenses and spending</p>
+                    <p className="hqb-text-gray-600 hqb-mt-1">{t("Track hotel expenses and spending")}</p>
                 </div>
                 <button
                     onClick={() => {
@@ -177,19 +177,19 @@ const ExpensesPage = () => {
             {/* Stats Cards */}
             <div className="hqb-grid hqb-grid-cols-2 sm:hqb-grid-cols-4 hqb-gap-4 hqb-mb-6">
                 <div className="hqb-card">
-                    <p className="hqb-text-sm hqb-text-gray-600">Total Expenses</p>
+                    <p className="hqb-text-sm hqb-text-gray-600">{t("Total Expenses")}</p>
                     <p className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">${formatCurrency(totalExpenses)}</p>
                 </div>
                 <div className="hqb-card">
-                    <p className="hqb-text-sm hqb-text-gray-600">This Month</p>
+                    <p className="hqb-text-sm hqb-text-gray-600">{t("This Month")}</p>
                     <p className="hqb-text-2xl hqb-font-bold hqb-text-blue-600">${formatCurrency(thisMonthExpenses)}</p>
                 </div>
                 <div className="hqb-card">
-                    <p className="hqb-text-sm hqb-text-gray-600">Transactions</p>
+                    <p className="hqb-text-sm hqb-text-gray-600">{t("Transactions")}</p>
                     <p className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">{expenses.length}</p>
                 </div>
                 <div className="hqb-card">
-                    <p className="hqb-text-sm hqb-text-gray-600">Average</p>
+                    <p className="hqb-text-sm hqb-text-gray-600">{t("Average")}</p>
                     <p className="hqb-text-2xl hqb-font-bold hqb-text-green-600">${formatCurrency(averageExpense)}</p>
                 </div>
             </div>
@@ -201,7 +201,7 @@ const ExpensesPage = () => {
                         <FaSearch className="hqb-absolute hqb-left-3 hqb-top-1/2 hqb-transform hqb--translate-y-1/2 hqb-text-gray-400" />
                         <input
                             type="text"
-                            placeholder="Search by description or vendor..."
+                            placeholder={t('Search by description or vendor...')}
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             className="hqb-input-field hqb-pl-10"
@@ -213,7 +213,7 @@ const ExpensesPage = () => {
                             onChange={(e) => setFilterCategory(e.target.value)}
                             className="hqb-input-field"
                         >
-                            <option value="">All Categories</option>
+                            <option value="">{t("All Categories")}</option>
                             {categories.map(cat => (
                                 <option key={cat} value={cat}>{getCategoryLabel(cat)}</option>
                             ))}
@@ -229,28 +229,28 @@ const ExpensesPage = () => {
             {loading ? (
                 <div className="hqb-text-center hqb-py-12">
                     <div className="hqb-animate-spin hqb-rounded-full hqb-h-10 hqb-w-10 hqb-border-b-2 hqb-border-primary-600 hqb-mx-auto"></div>
-                    <p className="hqb-mt-3 hqb-text-gray-600">Loading expenses...</p>
+                    <p className="hqb-mt-3 hqb-text-gray-600">{t("Loading expenses...")}</p>
                 </div>
             ) : filteredExpenses.length === 0 ? (
                 <div className="hqb-card hqb-text-center hqb-py-12">
                     <FaMoneyBillWave className="hqb-h-16 hqb-w-16 hqb-text-gray-300 hqb-mx-auto hqb-mb-4" />
-                    <p className="hqb-text-gray-500 hqb-text-lg">No expenses recorded</p>
-                    <p className="hqb-text-gray-400 hqb-text-sm">Add your first expense</p>
+                    <p className="hqb-text-gray-500 hqb-text-lg">{t("No expenses recorded")}</p>
+                    <p className="hqb-text-gray-400 hqb-text-sm">{t("Add your first expense")}</p>
                 </div>
             ) : (
                 <div className="hqb-card hqb-overflow-x-auto">
                     <table className="hqb-w-full">
                         <thead>
                             <tr className="hqb-border-b hqb-border-gray-200">
-                                <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">ID</th>
-                                <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Category</th>
-                                <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Description</th>
-                                <th className="hqb-text-right hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Amount</th>
-                                <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Date</th>
-                                <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Payment Method</th>
-                                <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Vendor</th>
-                                <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Notes</th>
-                                <th className="hqb-text-center hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Actions</th>
+                                <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("ID")}</th>
+                                <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Category")}</th>
+                                <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Description")}</th>
+                                <th className="hqb-text-right hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Amount")}</th>
+                                <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Date")}</th>
+                                <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Payment Method")}</th>
+                                <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Vendor")}</th>
+                                <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Notes")}</th>
+                                <th className="hqb-text-center hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Actions")}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -293,14 +293,14 @@ const ExpensesPage = () => {
                                                     setShowForm(true);
                                                 }}
                                                 className="hqb-p-1.5 hqb-text-blue-600 hover:hqb-bg-blue-50 hqb-rounded hqb-transition-colors"
-                                                title="Edit"
+                                                title={t('Edit')}
                                             >
                                                 <FaEdit className="hqb-h-4 hqb-w-4" />
                                             </button>
                                             <button
                                                 onClick={() => handleDelete(expense.id)}
                                                 className="hqb-p-1.5 hqb-text-red-600 hover:hqb-bg-red-50 hqb-rounded hqb-transition-colors"
-                                                title="Delete"
+                                                title={t('Delete')}
                                             >
                                                 <FaTrash className="hqb-h-4 hqb-w-4" />
                                             </button>
@@ -339,15 +339,15 @@ const ExpensesPage = () => {
                                     className="hqb-input-field"
                                     required
                                 >
-                                    <option value="utilities">Utilities</option>
-                                    <option value="salaries">Salaries</option>
-                                    <option value="maintenance">Maintenance</option>
-                                    <option value="supplies">Supplies</option>
-                                    <option value="cleaning">Cleaning</option>
-                                    <option value="food">Food & Beverage</option>
-                                    <option value="transportation">Transportation</option>
-                                    <option value="marketing">Marketing</option>
-                                    <option value="other">Other</option>
+                                    <option value="utilities">{t("Utilities")}</option>
+                                    <option value="salaries">{t("Salaries")}</option>
+                                    <option value="maintenance">{t("Maintenance")}</option>
+                                    <option value="supplies">{t("Supplies")}</option>
+                                    <option value="cleaning">{t("Cleaning")}</option>
+                                    <option value="food">{t("Food & Beverage")}</option>
+                                    <option value="transportation">{t("Transportation")}</option>
+                                    <option value="marketing">{t("Marketing")}</option>
+                                    <option value="other">{t("Other")}</option>
                                 </select>
                             </div>
 
@@ -360,7 +360,7 @@ const ExpensesPage = () => {
                                     value={formData.description}
                                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                                     className="hqb-input-field"
-                                    placeholder="What was this expense for?"
+                                    placeholder={t('What was this expense for?')}
                                     required
                                 />
                             </div>
@@ -382,7 +382,7 @@ const ExpensesPage = () => {
                             </div>
 
                             <div>
-                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Date</label>
+                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Date")}</label>
                                 <input
                                     type="date"
                                     value={formData.expense_date}
@@ -392,39 +392,39 @@ const ExpensesPage = () => {
                             </div>
 
                             <div>
-                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Payment Method</label>
+                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Payment Method")}</label>
                                 <select
                                     value={formData.payment_method}
                                     onChange={(e) => setFormData({ ...formData, payment_method: e.target.value })}
                                     className="hqb-input-field"
                                 >
-                                    <option value="cash">Cash</option>
-                                    <option value="credit_card">Credit Card</option>
-                                    <option value="bank_transfer">Bank Transfer</option>
-                                    <option value="check">Check</option>
-                                    <option value="other">Other</option>
+                                    <option value="cash">{t("Cash")}</option>
+                                    <option value="credit_card">{t("Credit Card")}</option>
+                                    <option value="bank_transfer">{t("Bank Transfer")}</option>
+                                    <option value="check">{t("Check")}</option>
+                                    <option value="other">{t("Other")}</option>
                                 </select>
                             </div>
 
                             <div>
-                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Vendor</label>
+                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Vendor")}</label>
                                 <input
                                     type="text"
                                     value={formData.vendor}
                                     onChange={(e) => setFormData({ ...formData, vendor: e.target.value })}
                                     className="hqb-input-field"
-                                    placeholder="Vendor name"
+                                    placeholder={t('Vendor name')}
                                 />
                             </div>
 
                             <div>
-                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Notes</label>
+                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Notes")}</label>
                                 <textarea
                                     value={formData.notes}
                                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                                     rows="2"
                                     className="hqb-input-field"
-                                    placeholder="Additional notes..."
+                                    placeholder={t('Additional notes...')}
                                 />
                             </div>
 

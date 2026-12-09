@@ -1,6 +1,8 @@
 import React from 'react';
+import { useI18n } from '../../i18n';
 
 const LoadingSpinner = ({ size = 'md', fullScreen = false }) => {
+    const { t } = useI18n();
   const sizes = {
     sm: 'hqb-h-6 hqb-w-6',
     md: 'hqb-h-10 hqb-w-10',
@@ -18,7 +20,7 @@ const LoadingSpinner = ({ size = 'md', fullScreen = false }) => {
       <div className="hqb-min-h-screen hqb-flex hqb-items-center hqb-justify-center hqb-bg-gray-50">
         <div className="hqb-text-center">
           {spinner}
-          <p className="hqb-mt-4 hqb-text-gray-600">Loading...</p>
+          <p className="hqb-mt-4 hqb-text-gray-600">{t("Loading...")}</p>
         </div>
       </div>
     );

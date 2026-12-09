@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { FaTimes } from 'react-icons/fa';
 import roomService from '../../services/roomService';
+import { useI18n } from '../../i18n';
 
 const RoomForm = ({ room, onClose, onSuccess }) => {
+    const { t } = useI18n();
   const [loading, setLoading] = useState(false);
   const [roomTypes, setRoomTypes] = useState([]);
   const [formData, setFormData] = useState({
@@ -11,7 +13,7 @@ const RoomForm = ({ room, onClose, onSuccess }) => {
     image_url: '',
     room_type_id: '',
     floor: 1,
-    building: 'Main',
+    building: t('Main'),
     status: 'available',
     housekeeping_status: 'clean',
     price_override: '',
@@ -27,7 +29,7 @@ const RoomForm = ({ room, onClose, onSuccess }) => {
         image_url: room.image_url || '',
         room_type_id: room.room_type_id || '',
         floor: room.floor || 1,
-        building: room.building || 'Main',
+        building: room.building || t('Main'),
         status: room.status || 'available',
         housekeeping_status: room.housekeeping_status || 'clean',
         price_override: room.price_override || '',
@@ -43,7 +45,7 @@ const RoomForm = ({ room, onClose, onSuccess }) => {
       setRoomTypes(response.data || []);
     } catch (error) {
       console.error('Error fetching room types:', error);
-      toast.error('Failed to load room types');
+      toast.error(t('Failed to load room types'));
     }
   };
 
@@ -56,7 +58,7 @@ const RoomForm = ({ room, onClose, onSuccess }) => {
     e.preventDefault();
     
     if (!formData.room_number || !formData.room_type_id) {
-      toast.error('Room number and room type are required');
+      toast.error(t('Room number and room type are required'));
       return;
     }
 
@@ -69,10 +71,10 @@ const RoomForm = ({ room, onClose, onSuccess }) => {
 
       if (room) {
         await roomService.updateRoom(room.id, data);
-        toast.success('Room updated successfully');
+        toast.success(t('Room updated successfully'));
       } else {
         await roomService.createRoom(data);
-        toast.success('Room created successfully');
+        toast.success(t('Room created successfully'));
       }
       onSuccess();
     } catch (error) {
@@ -136,7 +138,7 @@ const RoomForm = ({ room, onClose, onSuccess }) => {
                 className="hqb-input-field"
                 required
               >
-                <option value="">Select Room Type</option>
+                <option value="">{t("Select Room Type")}</option>
                 {roomTypes.map((type) => (
                   <option key={type.id} value={type.id}>
                     {type.name} - ${type.base_price}/night
@@ -146,7 +148,7 @@ const RoomForm = ({ room, onClose, onSuccess }) => {
             </div>
 
             <div>
-              <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Floor</label>
+              <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Floor")}</label>
               <input
                 type="number"
                 name="floor"
@@ -158,84 +160,84 @@ const RoomForm = ({ room, onClose, onSuccess }) => {
             </div>
 
             <div>
-              <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Building</label>
+              <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Building")}</label>
               <input
                 type="text"
                 name="building"
                 value={formData.building}
                 onChange={handleChange}
                 className="hqb-input-field"
-                placeholder="Main"
+                placeholder={t('Main')}
               />
             </div>
 
             <div>
-              <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Status</label>
+              <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Status")}</label>
               <select
                 name="status"
                 value={formData.status}
                 onChange={handleChange}
                 className="hqb-input-field"
               >
-                <option value="available">Available</option>
-                <option value="reserved">Reserved</option>
-                <option value="occupied">Occupied</option>
-                <option value="dirty">Dirty</option>
-                <option value="cleaning">Cleaning</option>
-                <option value="maintenance">Maintenance</option>
-                <option value="out_of_service">Out of Service</option>
+                <option value="available">{t("Available")}</option>
+                <option value="reserved">{t("Reserved")}</option>
+                <option value="occupied">{t("Occupied")}</option>
+                <option value="dirty">{t("Dirty")}</option>
+                <option value="cleaning">{t("Cleaning")}</option>
+                <option value="maintenance">{t("Maintenance")}</option>
+                <option value="out_of_service">{t("Out of Service")}</option>
               </select>
             </div>
 
             <div>
-              <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Housekeeping Status</label>
+              <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Housekeeping Status")}</label>
               <select
                 name="housekeeping_status"
                 value={formData.housekeeping_status}
                 onChange={handleChange}
                 className="hqb-input-field"
               >
-                <option value="clean">Clean</option>
-                <option value="dirty">Dirty</option>
-                <option value="cleaning">Cleaning</option>
-                <option value="inspected">Inspected</option>
+                <option value="clean">{t("Clean")}</option>
+                <option value="dirty">{t("Dirty")}</option>
+                <option value="cleaning">{t("Cleaning")}</option>
+                <option value="inspected">{t("Inspected")}</option>
               </select>
             </div>
 
             <div>
-              <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Price Override</label>
+              <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Price Override")}</label>
               <input
                 type="number"
                 name="price_override"
                 value={formData.price_override}
                 onChange={handleChange}
                 className="hqb-input-field"
-                placeholder="Leave empty to use default"
+                placeholder={t('Leave empty to use default')}
                 step="0.01"
               />
             </div>
 
             <div className="md:hqb-col-span-2">
-              <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Amenities</label>
+              <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Amenities")}</label>
               <input
                 type="text"
                 name="amenities"
                 value={formData.amenities}
                 onChange={handleChange}
                 className="hqb-input-field"
-                placeholder="TV, WiFi, AC, etc."
+                placeholder={t('TV, WiFi, AC, etc.')}
               />
             </div>
 
             <div className="md:hqb-col-span-2">
-              <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">Notes</label>
+              <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700 hqb-mb-1">{t("Notes")}</label>
               <textarea
                 name="notes"
                 value={formData.notes}
                 onChange={handleChange}
                 rows="2"
                 className="hqb-input-field"
-                placeholder="Any special notes about this room"
+                placeholder={t('Any special notes about this room')}
               />
             </div>
           </div>

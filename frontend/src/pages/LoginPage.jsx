@@ -21,14 +21,14 @@ const LoginPage = () => {
     const trimmedPassword = password; // 密码不做 trim，保留用户真实输入
 
     if (!trimmedEmail || !trimmedPassword) {
-      toast.error('Please fill in all fields');
+      toast.error(t('Please fill in all fields'));
       return;
     }
 
     setLoading(true);
     try {
       await login(trimmedEmail, trimmedPassword);
-      toast.success('Login successful!');
+      toast.success(t('Login successful!'));
       navigate('/');
     } catch (error) {
       toast.error(error.message || 'Login failed. Please try again.');
@@ -73,7 +73,7 @@ const LoginPage = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="hqb-input-field hqb-pl-10"
-                  placeholder="请输入管理员邮箱"
+                  placeholder={t('请输入管理员邮箱')}
                 />
               </div>
             </div>
@@ -154,7 +154,7 @@ const LoginPage = () => {
         <div className="hqb-mt-6 hqb-pt-6 hqb-border-t hqb-border-gray-200">
           <div className="hqb-flex hqb-items-center hqb-justify-center hqb-gap-2 hqb-text-sm hqb-text-gray-600">
             <FaUserFriends className="hqb-h-4 hqb-w-4" />
-            <span>Are you a guest?</span>
+            <span>{t("Are you a guest?")}</span>
             <Link
               to="/guest/login"
               className="hqb-font-medium hqb-text-primary-600 hover:hqb-text-primary-700 hover:hqb-underline hqb-transition-colors"

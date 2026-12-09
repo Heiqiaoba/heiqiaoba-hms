@@ -46,7 +46,7 @@ const MaintenancePage = () => {
       }
     } catch (error) {
       console.error('❌ Error fetching maintenance requests:', error);
-      toast.error('Failed to load maintenance requests');
+      toast.error(t('Failed to load maintenance requests'));
       setRequests([]);
     } finally {
       setLoading(false);
@@ -58,10 +58,10 @@ const MaintenancePage = () => {
     
     try {
       await maintenanceService.deleteRequest(id);
-      toast.success('Request deleted successfully');
+      toast.success(t('Request deleted successfully'));
       await fetchRequests();
     } catch (error) {
-      toast.error('Failed to delete request');
+      toast.error(t('Failed to delete request'));
     }
   };
 
@@ -163,7 +163,7 @@ const MaintenancePage = () => {
       <div className="hqb-flex hqb-flex-col sm:hqb-flex-row hqb-justify-between hqb-items-start sm:hqb-items-center hqb-mb-6">
         <div>
           <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">{t('maintenance.title')}</h1>
-          <p className="hqb-text-gray-600 hqb-mt-1">Manage and track maintenance requests</p>
+          <p className="hqb-text-gray-600 hqb-mt-1">{t("Manage and track maintenance requests")}</p>
         </div>
         <button 
           onClick={() => {
@@ -182,7 +182,7 @@ const MaintenancePage = () => {
         <div className="hqb-card hqb-bg-white">
           <div className="hqb-flex hqb-items-center hqb-justify-between">
             <div>
-              <p className="hqb-text-sm hqb-text-gray-600">Total</p>
+              <p className="hqb-text-sm hqb-text-gray-600">{t("Total")}</p>
               <p className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">{stats.total}</p>
             </div>
             <div className="hqb-p-3 hqb-bg-gray-100 hqb-rounded-lg">
@@ -193,7 +193,7 @@ const MaintenancePage = () => {
         <div className="hqb-card hqb-bg-white">
           <div className="hqb-flex hqb-items-center hqb-justify-between">
             <div>
-              <p className="hqb-text-sm hqb-text-gray-600">Open</p>
+              <p className="hqb-text-sm hqb-text-gray-600">{t("Open")}</p>
               <p className="hqb-text-2xl hqb-font-bold hqb-text-red-600">{stats.open}</p>
             </div>
             <div className="hqb-p-3 hqb-bg-red-100 hqb-rounded-lg">
@@ -204,7 +204,7 @@ const MaintenancePage = () => {
         <div className="hqb-card hqb-bg-white">
           <div className="hqb-flex hqb-items-center hqb-justify-between">
             <div>
-              <p className="hqb-text-sm hqb-text-gray-600">In Progress</p>
+              <p className="hqb-text-sm hqb-text-gray-600">{t("In Progress")}</p>
               <p className="hqb-text-2xl hqb-font-bold hqb-text-yellow-600">{stats.inProgress}</p>
             </div>
             <div className="hqb-p-3 hqb-bg-yellow-100 hqb-rounded-lg">
@@ -215,7 +215,7 @@ const MaintenancePage = () => {
         <div className="hqb-card hqb-bg-white">
           <div className="hqb-flex hqb-items-center hqb-justify-between">
             <div>
-              <p className="hqb-text-sm hqb-text-gray-600">Completed</p>
+              <p className="hqb-text-sm hqb-text-gray-600">{t("Completed")}</p>
               <p className="hqb-text-2xl hqb-font-bold hqb-text-green-600">{stats.completed}</p>
             </div>
             <div className="hqb-p-3 hqb-bg-green-100 hqb-rounded-lg">
@@ -232,7 +232,7 @@ const MaintenancePage = () => {
             <FaSearch className="hqb-absolute hqb-left-3 hqb-top-1/2 hqb-transform hqb--translate-y-1/2 hqb-text-gray-400" />
             <input
               type="text"
-              placeholder="Search by room, category, or description..."
+              placeholder={t('Search by room, category, or description...')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="hqb-input-field hqb-pl-10"
@@ -244,12 +244,12 @@ const MaintenancePage = () => {
               onChange={(e) => setFilterStatus(e.target.value)}
               className="hqb-input-field"
             >
-              <option value="">All Status</option>
-              <option value="open">Open</option>
-              <option value="assigned">Assigned</option>
-              <option value="in_progress">In Progress</option>
-              <option value="completed">Completed</option>
-              <option value="cancelled">Cancelled</option>
+              <option value="">{t("All Status")}</option>
+              <option value="open">{t("Open")}</option>
+              <option value="assigned">{t("Assigned")}</option>
+              <option value="in_progress">{t("In Progress")}</option>
+              <option value="completed">{t("Completed")}</option>
+              <option value="cancelled">{t("Cancelled")}</option>
             </select>
           </div>
           <button 
@@ -266,13 +266,13 @@ const MaintenancePage = () => {
       {loading ? (
         <div className="hqb-text-center hqb-py-12">
           <div className="hqb-animate-spin hqb-rounded-full hqb-h-10 hqb-w-10 hqb-border-b-2 hqb-border-primary-600 hqb-mx-auto"></div>
-          <p className="hqb-mt-3 hqb-text-gray-600">Loading maintenance requests...</p>
+          <p className="hqb-mt-3 hqb-text-gray-600">{t("Loading maintenance requests...")}</p>
         </div>
       ) : filteredRequests.length === 0 ? (
         <div className="hqb-card hqb-text-center hqb-py-12">
           <FaTools className="hqb-h-16 hqb-w-16 hqb-text-gray-300 hqb-mx-auto hqb-mb-4" />
-          <p className="hqb-text-gray-500 hqb-text-lg">No maintenance requests found</p>
-          <p className="hqb-text-gray-400 hqb-text-sm">Create a new maintenance request</p>
+          <p className="hqb-text-gray-500 hqb-text-lg">{t("No maintenance requests found")}</p>
+          <p className="hqb-text-gray-400 hqb-text-sm">{t("Create a new maintenance request")}</p>
         </div>
       ) : (
         <div className="hqb-space-y-3">
@@ -342,7 +342,7 @@ const MaintenancePage = () => {
                         setShowForm(true);
                       }}
                       className="hqb-p-2 hqb-text-blue-600 hover:hqb-bg-blue-50 hqb-rounded-lg hqb-transition-colors"
-                      title="Edit"
+                      title={t('Edit')}
                     >
                       <FaEdit />
                     </button>
@@ -351,7 +351,7 @@ const MaintenancePage = () => {
                     <button
                       onClick={() => handleDelete(request.id)}
                       className="hqb-p-2 hqb-text-red-600 hover:hqb-bg-red-50 hqb-rounded-lg hqb-transition-colors"
-                      title="Delete"
+                      title={t('Delete')}
                     >
                       <FaTrash />
                     </button>

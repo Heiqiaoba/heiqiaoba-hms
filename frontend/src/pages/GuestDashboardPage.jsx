@@ -17,8 +17,10 @@ import {
     FaEnvelope,      // ✅ Messages icon
     FaLock           // ✅ Change password icon
 } from 'react-icons/fa';
+import { useI18n } from '../i18n';
 
 const GuestDashboardPage = () => {
+    const { t } = useI18n();
     const [guest, setGuest] = useState(null);
     const [reservations, setReservations] = useState([]);
     const [invoices, setInvoices] = useState([]);
@@ -88,7 +90,7 @@ const GuestDashboardPage = () => {
             if (reservationsData.success) setReservations(reservationsData.data);
             if (invoicesData.success) setInvoices(invoicesData.data);
         } catch (error) {
-            toast.error('Failed to load guest data');
+            toast.error(t('Failed to load guest data'));
         } finally {
             setLoading(false);
         }
@@ -133,7 +135,7 @@ const GuestDashboardPage = () => {
         e.preventDefault();
         const token = localStorage.getItem('guestToken');
         if (!msgForm.subject.trim() || !msgForm.content.trim()) {
-            toast.error('请填写主题和内容');
+            toast.error(t('请填写主题和内容'));
             return;
         }
         setMsgSending(true);
@@ -162,7 +164,7 @@ const GuestDashboardPage = () => {
         localStorage.removeItem('guestToken');
         localStorage.removeItem('guest');
         navigate('/guest/login');
-        toast.success('Logged out');
+        toast.success(t('Logged out'));
     };
 
     const handleEditClick = () => {
@@ -203,7 +205,7 @@ const GuestDashboardPage = () => {
         e.preventDefault();
         const token = localStorage.getItem('guestToken');
         if (!token) {
-            toast.error('Not authenticated');
+            toast.error(t('Not authenticated'));
             return;
         }
 
@@ -219,7 +221,7 @@ const GuestDashboardPage = () => {
             });
             const data = await response.json();
             if (data.success) {
-                toast.success('Profile updated successfully!');
+                toast.success(t('Profile updated successfully!'));
                 setGuest(data.data);
                 setShowEditModal(false);
                 const storedGuest = JSON.parse(localStorage.getItem('guest') || '{}');
@@ -229,7 +231,7 @@ const GuestDashboardPage = () => {
                 toast.error(data.message || 'Failed to update profile');
             }
         } catch (error) {
-            toast.error('Network error. Please try again.');
+            toast.error(t('Network error. Please try again.'));
         } finally {
             setEditLoading(false);
         }
@@ -262,7 +264,7 @@ const GuestDashboardPage = () => {
             <div className="hqb-min-h-screen hqb-flex hqb-items-center hqb-justify-center">
                 <div className="hqb-text-center">
                     <div className="hqb-animate-spin hqb-rounded-full hqb-h-12 hqb-w-12 hqb-border-b-2 hqb-border-primary-600 hqb-mx-auto"></div>
-                    <p className="hqb-mt-4 hqb-text-gray-600">Loading your dashboard...</p>
+                    <p className="hqb-mt-4 hqb-text-gray-600">{t("Loading your dashboard...")}</p>
                 </div>
             </div>
         );
@@ -277,7 +279,7 @@ const GuestDashboardPage = () => {
                         <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">
                             Welcome back, {guest?.first_name}! 👋
                         </h1>
-                        <p className="hqb-text-gray-600">Here's a summary of your stays</p>
+                        <p className="hqb-text-gray-600">{t("Here's a summary of your stays")}</p>
                     </div>
                     <button
                         onClick={handleLogout}
@@ -290,21 +292,21 @@ const GuestDashboardPage = () => {
                 {/* Quick Stats */}
                 <div className="hqb-grid hqb-grid-cols-2 sm:hqb-grid-cols-4 hqb-gap-4 hqb-mb-6">
                     <div className="hqb-card hqb-text-center">
-                        <p className="hqb-text-sm hqb-text-gray-600">Total Stays</p>
+                        <p className="hqb-text-sm hqb-text-gray-600">{t("Total Stays")}</p>
                         <p className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">{guest?.total_stays || 0}</p>
                     </div>
                     <div className="hqb-card hqb-text-center">
-                        <p className="hqb-text-sm hqb-text-gray-600">Total Spent</p>
+                        <p className="hqb-text-sm hqb-text-gray-600">{t("Total Spent")}</p>
                         <p className="hqb-text-2xl hqb-font-bold hqb-text-primary-600">${guest?.total_spent || 0}</p>
                     </div>
                     <div className="hqb-card hqb-text-center">
-                        <p className="hqb-text-sm hqb-text-gray-600">Upcoming Stays</p>
+                        <p className="hqb-text-sm hqb-text-gray-600">{t("Upcoming Stays")}</p>
                         <p className="hqb-text-2xl hqb-font-bold hqb-text-blue-600">
                             {reservations.filter(r => r.reservation_status === 'confirmed' || r.reservation_status === 'checked_in').length}
                         </p>
                     </div>
                     <div className="hqb-card hqb-text-center">
-                        <p className="hqb-text-sm hqb-text-gray-600">Food Orders</p>
+                        <p className="hqb-text-sm hqb-text-gray-600">{t("Food Orders")}</p>
                         <p className="hqb-text-2xl hqb-font-bold hqb-text-amber-600">{foodOrders.length}</p>
                     </div>
                 </div>
@@ -388,11 +390,11 @@ const GuestDashboardPage = () => {
                 {/* Reservations Tab */}
                 {activeTab === 'dashboard' && (
                     <div>
-                        <h3 className="hqb-text-lg hqb-font-semibold hqb-mb-3">Your Reservations</h3>
+                        <h3 className="hqb-text-lg hqb-font-semibold hqb-mb-3">{t("Your Reservations")}</h3>
                         {reservations.length === 0 ? (
                             <div className="hqb-card hqb-text-center hqb-py-8">
                                 <FaCalendarCheck className="hqb-h-12 hqb-w-12 hqb-text-gray-300 hqb-mx-auto hqb-mb-3" />
-                                <p className="hqb-text-gray-500">No reservations found.</p>
+                                <p className="hqb-text-gray-500">{t("No reservations found.")}</p>
                             </div>
                         ) : (
                             <div className="hqb-space-y-3">
@@ -440,11 +442,11 @@ const GuestDashboardPage = () => {
                 {/* Invoices Tab */}
                 {activeTab === 'invoices' && (
                     <div>
-                        <h3 className="hqb-text-lg hqb-font-semibold hqb-mb-3">Your Invoices</h3>
+                        <h3 className="hqb-text-lg hqb-font-semibold hqb-mb-3">{t("Your Invoices")}</h3>
                         {invoices.length === 0 ? (
                             <div className="hqb-card hqb-text-center hqb-py-8">
                                 <FaFileInvoice className="hqb-h-12 hqb-w-12 hqb-text-gray-300 hqb-mx-auto hqb-mb-3" />
-                                <p className="hqb-text-gray-500">No invoices found.</p>
+                                <p className="hqb-text-gray-500">{t("No invoices found.")}</p>
                             </div>
                         ) : (
                             <div className="hqb-space-y-3">
@@ -498,17 +500,17 @@ const GuestDashboardPage = () => {
                 {/* ✅ Food Orders Tab */}
                 {activeTab === 'food' && (
                     <div>
-                        <h3 className="hqb-text-lg hqb-font-semibold hqb-mb-3">Your Food Orders</h3>
+                        <h3 className="hqb-text-lg hqb-font-semibold hqb-mb-3">{t("Your Food Orders")}</h3>
                         {foodLoading ? (
                             <div className="hqb-text-center hqb-py-8">
                                 <div className="hqb-animate-spin hqb-rounded-full hqb-h-8 hqb-w-8 hqb-border-b-2 hqb-border-primary-600 hqb-mx-auto"></div>
-                                <p className="hqb-mt-2 hqb-text-gray-500">Loading food orders...</p>
+                                <p className="hqb-mt-2 hqb-text-gray-500">{t("Loading food orders...")}</p>
                             </div>
                         ) : foodOrders.length === 0 ? (
                             <div className="hqb-card hqb-text-center hqb-py-8">
                                 <FaUtensils className="hqb-h-12 hqb-w-12 hqb-text-gray-300 hqb-mx-auto hqb-mb-3" />
-                                <p className="hqb-text-gray-500">No food orders found.</p>
-                                <p className="hqb-text-sm hqb-text-gray-400">Order food from the hotel restaurant!</p>
+                                <p className="hqb-text-gray-500">{t("No food orders found.")}</p>
+                                <p className="hqb-text-sm hqb-text-gray-400">{t("Order food from the hotel restaurant!")}</p>
                             </div>
                         ) : (
                             <div className="hqb-space-y-3">
@@ -557,10 +559,10 @@ const GuestDashboardPage = () => {
                 {/* Messages Tab */}
                 {activeTab === 'messages' && (
                     <div>
-                        <h3 className="hqb-text-lg hqb-font-semibold hqb-mb-3">留言 / Messages</h3>
+                        <h3 className="hqb-text-lg hqb-font-semibold hqb-mb-3">{t("留言 / Messages")}</h3>
                         <form onSubmit={handleSendMessage} className="hqb-card hqb-mb-6 hqb-space-y-4">
                             <div>
-                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-mb-1">主题 Subject</label>
+                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-mb-1">{t("主题 Subject")}</label>
                                 <input
                                     type="text"
                                     value={msgForm.subject}
@@ -571,13 +573,13 @@ const GuestDashboardPage = () => {
                                 />
                             </div>
                             <div>
-                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-mb-1">内容 Content</label>
+                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-mb-1">{t("内容 Content")}</label>
                                 <textarea
                                     value={msgForm.content}
                                     onChange={(e) => setMsgForm({ ...msgForm, content: e.target.value })}
                                     className="hqb-input-field"
                                     rows={4}
-                                    placeholder="请描述您的需求，酒店工作人员会尽快回复"
+                                    placeholder={t('请描述您的需求，酒店工作人员会尽快回复')}
                                 />
                             </div>
                             <button type="submit" disabled={msgSending} className="hqb-btn-primary hqb-disabled:opacity-50">
@@ -617,7 +619,7 @@ const GuestDashboardPage = () => {
                 <div className="hqb-fixed hqb-inset-0 hqb-z-50 hqb-overflow-y-auto hqb-bg-black/50 hqb-flex hqb-items-center hqb-justify-center hqb-p-4">
                     <div className="hqb-bg-white hqb-rounded-xl hqb-shadow-2xl hqb-max-w-md hqb-w-full">
                         <div className="hqb-flex hqb-items-center hqb-justify-between hqb-p-4 hqb-border-b hqb-border-gray-200">
-                            <h2 className="hqb-text-lg hqb-font-bold hqb-text-gray-900">Edit Profile</h2>
+                            <h2 className="hqb-text-lg hqb-font-bold hqb-text-gray-900">{t("Edit Profile")}</h2>
                             <button
                                 onClick={() => setShowEditModal(false)}
                                 className="hqb-p-1 hover:hqb-bg-gray-100 hqb-rounded-lg hqb-transition-colors"
@@ -738,14 +740,14 @@ const GuestDashboardPage = () => {
                 <div className="hqb-fixed hqb-inset-0 hqb-z-50 hqb-overflow-y-auto hqb-bg-black/50 hqb-flex hqb-items-center hqb-justify-center hqb-p-4">
                     <div className="hqb-w-full hqb-max-w-md hqb-rounded-xl hqb-bg-white hqb-p-6">
                         <div className="hqb-flex hqb-justify-between hqb-items-center hqb-mb-4">
-                            <h2 className="hqb-text-lg hqb-font-bold hqb-text-gray-900">Change Password</h2>
+                            <h2 className="hqb-text-lg hqb-font-bold hqb-text-gray-900">{t("Change Password")}</h2>
                             <button onClick={() => setShowPwdModal(false)} className="hqb-text-gray-400 hover:hqb-text-gray-600">
                                 <FaTimes />
                             </button>
                         </div>
                         <form onSubmit={handleChangePassword} className="hqb-space-y-4">
                             <div>
-                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-mb-1">Current Password</label>
+                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-mb-1">{t("Current Password")}</label>
                                 <input
                                     type="password"
                                     className="hqb-input-field"
@@ -755,7 +757,7 @@ const GuestDashboardPage = () => {
                                 />
                             </div>
                             <div>
-                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-mb-1">New Password</label>
+                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-mb-1">{t("New Password")}</label>
                                 <input
                                     type="password"
                                     className="hqb-input-field"
@@ -766,7 +768,7 @@ const GuestDashboardPage = () => {
                                 />
                             </div>
                             <button type="submit" disabled={pwdLoading} className="hqb-btn-primary hqb-w-full hqb-disabled:opacity-50">
-                                {pwdLoading ? 'Saving...' : 'Change Password'}
+                                {pwdLoading ? 'Saving...' : t('Change Password')}
                             </button>
                         </form>
                     </div>

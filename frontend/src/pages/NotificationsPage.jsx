@@ -16,7 +16,7 @@ const NotificationsPage = () => {
             const data = await notificationService.getNotifications();
             setNotifications(data?.data || []);
         } catch (error) {
-            toast.error('Failed to load notifications');
+            toast.error(t('Failed to load notifications'));
         } finally {
             setLoading(false);
         }
@@ -27,10 +27,10 @@ const NotificationsPage = () => {
     const handleMarkAll = async () => {
         try {
             await notificationService.markAllAsRead();
-            toast.success('All marked as read');
+            toast.success(t('All marked as read'));
             fetchNotifications();
         } catch (error) {
-            toast.error('Failed to mark as read');
+            toast.error(t('Failed to mark as read'));
         }
     };
 
@@ -39,7 +39,7 @@ const NotificationsPage = () => {
             await notificationService.markAsRead(id);
             fetchNotifications();
         } catch (error) {
-            toast.error('Failed to mark as read');
+            toast.error(t('Failed to mark as read'));
         }
     };
 
@@ -62,8 +62,8 @@ const NotificationsPage = () => {
                         onChange={(e) => setFilter(e.target.value)}
                         className="hqb-input-field hqb-w-auto"
                     >
-                        <option value="all">All</option>
-                        <option value="unread">Unread</option>
+                        <option value="all">{t("All")}</option>
+                        <option value="unread">{t("Unread")}</option>
                     </select>
                     <button onClick={handleMarkAll} className="hqb-btn-secondary hqb-flex hqb-items-center hqb-gap-2">
                         <FaCheckDouble />
@@ -73,7 +73,7 @@ const NotificationsPage = () => {
             </div>
 
             {loading ? (
-                <div className="hqb-card hqb-text-center hqb-py-12">Loading...</div>
+                <div className="hqb-card hqb-text-center hqb-py-12">{t("Loading...")}</div>
             ) : visible.length === 0 ? (
                 <div className="hqb-card hqb-text-center hqb-py-12 hqb-text-gray-500">
                     <FaBell className="hqb-text-3xl hqb-mx-auto hqb-mb-3" />

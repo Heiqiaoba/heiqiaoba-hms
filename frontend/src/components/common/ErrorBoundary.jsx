@@ -1,7 +1,9 @@
 import React from 'react';
 import { FaExclamationTriangle } from 'react-icons/fa';
+import { tPlain } from '../../i18n';
 
-class ErrorBoundary extends React.Component {
+// 类组件不能直接用 hook，用 tPlain 从 localStorage 读取当前语言
+class ErrorBoundaryClass extends React.Component {
   constructor(props) {
     super(props);
     this.state = { hasError: false, error: null };
@@ -23,15 +25,15 @@ class ErrorBoundary extends React.Component {
             <div className="hqb-bg-red-100 hqb-p-4 hqb-rounded-full hqb-inline-block">
               <FaExclamationTriangle className="hqb-h-12 hqb-w-12 hqb-text-red-600" />
             </div>
-            <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900 hqb-mt-4">Something went wrong</h1>
+            <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900 hqb-mt-4">{tPlain('Something went wrong')}</h1>
             <p className="hqb-text-gray-600 hqb-mt-2">
-              We're sorry, but something went wrong. Please try refreshing the page.
+              {tPlain("We're sorry, but something went wrong. Please try refreshing the page.")}
             </p>
             <button
               onClick={() => window.location.reload()}
               className="hqb-mt-4 hqb-btn-primary"
             >
-              Refresh Page
+              {tPlain('Refresh Page')}
             </button>
           </div>
         </div>
@@ -42,4 +44,5 @@ class ErrorBoundary extends React.Component {
   }
 }
 
+const ErrorBoundary = (props) => <ErrorBoundaryClass {...props} />;
 export default ErrorBoundary;

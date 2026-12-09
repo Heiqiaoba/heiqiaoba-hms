@@ -47,7 +47,7 @@ const FoodMenuPage = () => {
             if (catRes.success) setCategories(catRes.data || []);
             if (itemRes.success) setItems(itemRes.data || []);
         } catch (error) {
-            toast.error('Failed to load menu data');
+            toast.error(t('Failed to load menu data'));
         } finally {
             setLoading(false);
         }
@@ -59,10 +59,10 @@ const FoodMenuPage = () => {
         try {
             if (editingCategory) {
                 await foodService.updateCategory(editingCategory.id, categoryForm);
-                toast.success('Category updated');
+                toast.success(t('Category updated'));
             } else {
                 await foodService.createCategory(categoryForm);
-                toast.success('Category created');
+                toast.success(t('Category created'));
             }
             setShowCategoryModal(false);
             setEditingCategory(null);
@@ -77,10 +77,10 @@ const FoodMenuPage = () => {
         if (!window.confirm('Delete this category?')) return;
         try {
             await foodService.deleteCategory(id);
-            toast.success('Category deleted');
+            toast.success(t('Category deleted'));
             fetchData();
         } catch (error) {
-            toast.error('Failed to delete category');
+            toast.error(t('Failed to delete category'));
         }
     };
 
@@ -90,10 +90,10 @@ const FoodMenuPage = () => {
         try {
             if (editingItem) {
                 await foodService.updateItem(editingItem.id, itemForm);
-                toast.success('Item updated');
+                toast.success(t('Item updated'));
             } else {
                 await foodService.createItem(itemForm);
-                toast.success('Item created');
+                toast.success(t('Item created'));
             }
             setShowItemModal(false);
             setEditingItem(null);
@@ -108,10 +108,10 @@ const FoodMenuPage = () => {
         if (!window.confirm('Delete this item?')) return;
         try {
             await foodService.deleteItem(id);
-            toast.success('Item deleted');
+            toast.success(t('Item deleted'));
             fetchData();
         } catch (error) {
-            toast.error('Failed to delete item');
+            toast.error(t('Failed to delete item'));
         }
     };
 
@@ -123,7 +123,7 @@ const FoodMenuPage = () => {
     });
 
     if (loading) {
-        return <div className="hqb-text-center hqb-py-12">Loading menu...</div>;
+        return <div className="hqb-text-center hqb-py-12">{t("Loading menu...")}</div>;
     }
 
     return (
@@ -166,7 +166,7 @@ const FoodMenuPage = () => {
             {activeTab === 'categories' && (
                 <div className="hqb-card">
                     {categories.length === 0 ? (
-                        <p className="hqb-text-gray-500 hqb-text-center hqb-py-8">No categories yet. Add one!</p>
+                        <p className="hqb-text-gray-500 hqb-text-center hqb-py-8">{t("No categories yet. Add one!")}</p>
                     ) : (
                         <div className="hqb-grid hqb-grid-cols-1 md:hqb-grid-cols-2 lg:hqb-grid-cols-3 hqb-gap-4">
                             {categories.map(cat => (
@@ -206,7 +206,7 @@ const FoodMenuPage = () => {
                                 <FaSearch className="hqb-absolute hqb-left-3 hqb-top-1/2 hqb-transform hqb--translate-y-1/2 hqb-text-gray-400" />
                                 <input
                                     type="text"
-                                    placeholder="Search items..."
+                                    placeholder={t('Search items...')}
                                     value={searchTerm}
                                     onChange={(e) => setSearchTerm(e.target.value)}
                                     className="hqb-input-field hqb-pl-10"
@@ -218,7 +218,7 @@ const FoodMenuPage = () => {
                                     onChange={(e) => setCategoryFilter(e.target.value)}
                                     className="hqb-input-field"
                                 >
-                                    <option value="">All Categories</option>
+                                    <option value="">{t("All Categories")}</option>
                                     {categories.map(cat => (
                                         <option key={cat.id} value={cat.id}>{cat.name}</option>
                                     ))}
@@ -238,7 +238,7 @@ const FoodMenuPage = () => {
                                             <div className="hqb-flex hqb-items-center hqb-gap-2 hqb-flex-wrap">
                                                 <h3 className="hqb-font-semibold hqb-text-gray-900">{item.name}</h3>
                                                 <span className={`hqb-px-2 hqb-py-0.5 hqb-text-xs hqb-font-medium hqb-rounded-full ${item.is_available ? 'hqb-bg-green-100 hqb-text-green-800' : 'hqb-bg-red-100 hqb-text-red-800'}`}>
-                                                    {item.is_available ? 'Available' : 'Unavailable'}
+                                                    {item.is_available ? t('Available') : 'Unavailable'}
                                                 </span>
                                             </div>
                                             <p className="hqb-text-sm hqb-text-gray-500 hqb-mt-1">{item.description || 'No description'}</p>
@@ -266,7 +266,7 @@ const FoodMenuPage = () => {
                             );
                         })}
                         {filteredItems.length === 0 && (
-                            <div className="hqb-col-span-full hqb-text-center hqb-py-8 hqb-text-gray-500">No items found</div>
+                            <div className="hqb-col-span-full hqb-text-center hqb-py-8 hqb-text-gray-500">{t("No items found")}</div>
                         )}
                     </div>
                 </>
@@ -282,7 +282,7 @@ const FoodMenuPage = () => {
                         </div>
                         <form onSubmit={handleCategorySubmit} className="hqb-p-6 hqb-space-y-4">
                             <div>
-                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700">Name *</label>
+                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700">{t("Name *")}</label>
                                 <input
                                     type="text"
                                     value={categoryForm.name}
@@ -292,7 +292,7 @@ const FoodMenuPage = () => {
                                 />
                             </div>
                             <div>
-                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700">Description</label>
+                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700">{t("Description")}</label>
                                 <textarea
                                     value={categoryForm.description}
                                     onChange={(e) => setCategoryForm({ ...categoryForm, description: e.target.value })}
@@ -301,7 +301,7 @@ const FoodMenuPage = () => {
                                 />
                             </div>
                             <div className="hqb-flex hqb-justify-end hqb-gap-3">
-                                <button type="button" onClick={() => { setShowCategoryModal(false); setEditingCategory(null); }} className="hqb-btn-secondary">Cancel</button>
+                                <button type="button" onClick={() => { setShowCategoryModal(false); setEditingCategory(null); }} className="hqb-btn-secondary">{t("Cancel")}</button>
                                 <button type="submit" className="hqb-btn-primary">{editingCategory ? 'Update' : 'Create'}</button>
                             </div>
                         </form>
@@ -319,20 +319,20 @@ const FoodMenuPage = () => {
                         </div>
                         <form onSubmit={handleItemSubmit} className="hqb-p-6 hqb-space-y-4">
                             <div>
-                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700">Category</label>
+                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700">{t("Category")}</label>
                                 <select
                                     value={itemForm.category_id}
                                     onChange={(e) => setItemForm({ ...itemForm, category_id: e.target.value })}
                                     className="hqb-input-field"
                                 >
-                                    <option value="">Select category</option>
+                                    <option value="">{t("Select category")}</option>
                                     {categories.map(cat => (
                                         <option key={cat.id} value={cat.id}>{cat.name}</option>
                                     ))}
                                 </select>
                             </div>
                             <div>
-                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700">Name *</label>
+                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700">{t("Name *")}</label>
                                 <input
                                     type="text"
                                     value={itemForm.name}
@@ -342,7 +342,7 @@ const FoodMenuPage = () => {
                                 />
                             </div>
                             <div>
-                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700">Description</label>
+                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700">{t("Description")}</label>
                                 <textarea
                                     value={itemForm.description}
                                     onChange={(e) => setItemForm({ ...itemForm, description: e.target.value })}
@@ -351,7 +351,7 @@ const FoodMenuPage = () => {
                                 />
                             </div>
                             <div>
-                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700">Price *</label>
+                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700">{t("Price *")}</label>
                                 <input
                                     type="number"
                                     step="0.01"
@@ -363,7 +363,7 @@ const FoodMenuPage = () => {
                                 />
                             </div>
                             <div>
-                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700">Image URL</label>
+                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700">{t("Image URL")}</label>
                                 <input
                                     type="text"
                                     value={itemForm.image_url}
@@ -379,10 +379,10 @@ const FoodMenuPage = () => {
                                     onChange={(e) => setItemForm({ ...itemForm, is_available: e.target.checked })}
                                     className="hqb-h-4 hqb-w-4 hqb-text-primary-600 hqb-rounded"
                                 />
-                                <label className="hqb-text-sm hqb-font-medium hqb-text-gray-700">Available</label>
+                                <label className="hqb-text-sm hqb-font-medium hqb-text-gray-700">{t("Available")}</label>
                             </div>
                             <div className="hqb-flex hqb-justify-end hqb-gap-3 hqb-pt-4 hqb-border-t">
-                                <button type="button" onClick={() => { setShowItemModal(false); setEditingItem(null); }} className="hqb-btn-secondary">Cancel</button>
+                                <button type="button" onClick={() => { setShowItemModal(false); setEditingItem(null); }} className="hqb-btn-secondary">{t("Cancel")}</button>
                                 <button type="submit" className="hqb-btn-primary">{editingItem ? 'Update' : 'Create'}</button>
                             </div>
                         </form>

@@ -43,7 +43,7 @@ const RoomsPage = () => {
         toast.error(`Server error (${status}): ${message}`);
       } else if (error.request) {
         // Request was made but no response
-        toast.error('Cannot connect to server. Is backend running?');
+        toast.error(t('Cannot connect to server. Is backend running?'));
       } else {
         toast.error(error.message || 'Failed to load rooms');
       }
@@ -60,7 +60,7 @@ const RoomsPage = () => {
     
     try {
       await roomService.deleteRoom(id);
-      toast.success('Room deleted successfully');
+      toast.success(t('Room deleted successfully'));
       await fetchRooms(); // Refresh the list
     } catch (error) {
       console.error('❌ Error deleting room:', error);
@@ -102,12 +102,12 @@ const RoomsPage = () => {
       {loading ? (
         <div className="hqb-text-center hqb-py-8">
           <div className="hqb-animate-spin hqb-rounded-full hqb-h-8 hqb-w-8 hqb-border-b-2 hqb-border-primary-600 hqb-mx-auto"></div>
-          <p className="hqb-mt-2 hqb-text-gray-600">Loading rooms...</p>
+          <p className="hqb-mt-2 hqb-text-gray-600">{t("Loading rooms...")}</p>
         </div>
       ) : rooms.length === 0 ? (
         <div className="hqb-card hqb-text-center hqb-py-8">
           <FaBed className="hqb-h-12 hqb-w-12 hqb-text-gray-400 hqb-mx-auto hqb-mb-4" />
-          <p className="hqb-text-gray-500">No rooms found. Add your first room!</p>
+          <p className="hqb-text-gray-500">{t("No rooms found. Add your first room!")}</p>
           <button
             onClick={() => {
               setEditingRoom(null);
@@ -138,13 +138,13 @@ const RoomsPage = () => {
                   <p className="hqb-text-sm hqb-text-gray-600">{room.room_type_name || 'Standard'}</p>
                 </div>
                 <span className={`hqb-px-2 hqb-py-1 hqb-text-xs hqb-font-medium hqb-rounded-full ${getStatusColor(room.status)}`}>
-                  {room.status || 'Available'}
+                  {room.status || t('Available')}
                 </span>
               </div>
               
               <div className="hqb-space-y-2 hqb-text-sm hqb-text-gray-600">
                 <p>Floor: {room.floor || 1}</p>
-                <p>Building: {room.building || 'Main'}</p>
+                <p>Building: {room.building || t('Main')}</p>
                 {room.price_override && (
                   <p className="hqb-text-primary-600 hqb-font-semibold">${room.price_override}/night</p>
                 )}
@@ -157,14 +157,14 @@ const RoomsPage = () => {
                     setShowForm(true);
                   }}
                   className="hqb-p-2 hqb-text-blue-600 hover:hqb-bg-blue-50 hqb-rounded-lg hqb-transition-colors"
-                  title="Edit"
+                  title={t('Edit')}
                 >
                   <FaEdit />
                 </button>
                 <button
                   onClick={() => handleDelete(room.id)}
                   className="hqb-p-2 hqb-text-red-600 hover:hqb-bg-red-50 hqb-rounded-lg hqb-transition-colors"
-                  title="Delete"
+                  title={t('Delete')}
                 >
                   <FaTrash />
                 </button>

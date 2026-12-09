@@ -21,7 +21,7 @@ import { useI18n } from '../i18n';
 
 const getErrorMessage = (error) => {
     if (typeof error === 'string') return error;
-    return error?.message || error?.error || 'Something went wrong';
+    return error?.message || error?.error || t('Something went wrong');
 };
 
 const formatDate = (value) => {
@@ -143,7 +143,7 @@ const ReservationsPage = () => {
 
         try {
             await reservationService.cancelReservation(reservation.id);
-            toast.success('Reservation cancelled successfully');
+            toast.success(t('Reservation cancelled successfully'));
             await fetchReservations();
         } catch (error) {
             toast.error(getErrorMessage(error));
@@ -163,7 +163,7 @@ const ReservationsPage = () => {
 
         try {
             await reservationService.checkIn(reservation.id);
-            toast.success('Guest checked in successfully');
+            toast.success(t('Guest checked in successfully'));
             await fetchReservations();
         } catch (error) {
             toast.error(getErrorMessage(error));
@@ -183,7 +183,7 @@ const ReservationsPage = () => {
 
         try {
             await reservationService.checkOut(reservation.id);
-            toast.success('Guest checked out successfully');
+            toast.success(t('Guest checked out successfully'));
             await fetchReservations();
         } catch (error) {
             toast.error(getErrorMessage(error));
@@ -256,14 +256,14 @@ const ReservationsPage = () => {
                     <button
                         type="button"
                         onClick={() => exportCsv(reservations, [
-                            { key: 'id', label: 'ID' },
-                            { key: 'reservation_number', label: 'Reservation' },
-                            { key: 'guest_name', label: 'Guest' },
-                            { key: 'room_number', label: 'Room' },
+                            { key: 'id', label: t('ID') },
+                            { key: 'reservation_number', label: t('Reservation') },
+                            { key: 'guest_name', label: t('Guest') },
+                            { key: 'room_number', label: t('Room') },
                             { key: 'check_in_date', label: 'Check-in' },
                             { key: 'check_out_date', label: 'Check-out' },
-                            { key: 'total_amount', label: 'Total' },
-                            { key: 'reservation_status', label: 'Status' }
+                            { key: 'total_amount', label: t('Total') },
+                            { key: 'reservation_status', label: t('Status') }
                         ], 'HeiQiaoBa-HMS-reservations.csv')}
                         className="hqb-btn-secondary hqb-flex hqb-items-center hqb-justify-center hqb-gap-2"
                     >
@@ -290,7 +290,7 @@ const ReservationsPage = () => {
                         type="text"
                         value={search}
                         onChange={(event) => setSearch(event.target.value)}
-                        placeholder="Search guest, room, or reservation..."
+                        placeholder={t('Search guest, room, or reservation...')}
                         className="hqb-input-field hqb-pl-10"
                     />
                 </div>
@@ -300,13 +300,13 @@ const ReservationsPage = () => {
                     onChange={(event) => changeStatusFilter(event.target.value)}
                     className="hqb-input-field"
                 >
-                    <option value="">All statuses</option>
-                    <option value="pending">Pending</option>
-                    <option value="confirmed">Confirmed</option>
-                    <option value="checked_in">Checked in</option>
-                    <option value="checked_out">Checked out</option>
-                    <option value="cancelled">Cancelled</option>
-                    <option value="no_show">No show</option>
+                    <option value="">{t("All statuses")}</option>
+                    <option value="pending">{t("Pending")}</option>
+                    <option value="confirmed">{t("Confirmed")}</option>
+                    <option value="checked_in">{t("Checked in")}</option>
+                    <option value="checked_out">{t("Checked out")}</option>
+                    <option value="cancelled">{t("Cancelled")}</option>
+                    <option value="no_show">{t("No show")}</option>
                 </select>
 
                 <input
@@ -314,7 +314,7 @@ const ReservationsPage = () => {
                     value={dateFilter}
                     onChange={(event) => changeDateFilter(event.target.value)}
                     className="hqb-input-field"
-                    title="Filter by reservation date"
+                    title={t('Filter by reservation date')}
                 />
             </div>
 
@@ -327,7 +327,7 @@ const ReservationsPage = () => {
                 ) : filteredReservations.length === 0 ? (
                     <div className="hqb-p-12 hqb-text-center">
                         <FaCalendarAlt className="hqb-mx-auto hqb-mb-3 hqb-h-10 hqb-w-10 hqb-text-gray-300" />
-                        <h3 className="hqb-font-semibold hqb-text-gray-700">No reservations found</h3>
+                        <h3 className="hqb-font-semibold hqb-text-gray-700">{t("No reservations found")}</h3>
                         <p className="hqb-mt-1 hqb-text-sm hqb-text-gray-500">
                             Try changing your filters or create a new reservation.
                         </p>
@@ -423,7 +423,7 @@ const ReservationsPage = () => {
                                                             <>
                                                                 <button
                                                                     type="button"
-                                                                    title="Edit reservation"
+                                                                    title={t('Edit reservation')}
                                                                     onClick={() => openEditForm(reservation)}
                                                                     disabled={busy}
                                                                     className="hqb-rounded-lg hqb-p-2 hqb-text-blue-600 hover:hqb-bg-blue-50 disabled:hqb-opacity-50"
@@ -433,7 +433,7 @@ const ReservationsPage = () => {
 
                                                                 <button
                                                                     type="button"
-                                                                    title="Cancel reservation"
+                                                                    title={t('Cancel reservation')}
                                                                     onClick={() => handleCancel(reservation)}
                                                                     disabled={busy}
                                                                     className="hqb-rounded-lg hqb-p-2 hqb-text-red-600 hover:hqb-bg-red-50 disabled:hqb-opacity-50"
@@ -446,7 +446,7 @@ const ReservationsPage = () => {
                                                         {canCheckIn(status) && (
                                                             <button
                                                                 type="button"
-                                                                title="Check in"
+                                                                title={t('Check in')}
                                                                 onClick={() => handleCheckIn(reservation)}
                                                                 disabled={busy}
                                                                 className="hqb-rounded-lg hqb-p-2 hqb-text-green-700 hover:hqb-bg-green-50 disabled:hqb-opacity-50"
@@ -458,7 +458,7 @@ const ReservationsPage = () => {
                                                         {canCheckOut(status) && (
                                                             <button
                                                                 type="button"
-                                                                title="Check out"
+                                                                title={t('Check out')}
                                                                 onClick={() => handleCheckOut(reservation)}
                                                                 disabled={busy}
                                                                 className="hqb-rounded-lg hqb-p-2 hqb-text-orange-700 hover:hqb-bg-orange-50 disabled:hqb-opacity-50"

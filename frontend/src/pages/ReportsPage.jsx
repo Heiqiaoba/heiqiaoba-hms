@@ -13,12 +13,14 @@ import {
   FaSearch
 } from 'react-icons/fa';
 import reportService from '../services/reportService';
+import { useI18n } from '../i18n';
 
 // ============================================
 // FORMATTERS
 // ============================================
 
 const formatCurrency = (value) => {
+    const { t } = useI18n();
   const num = Number(value) || 0;
   return num.toFixed(2);
 };
@@ -112,12 +114,12 @@ const ReportsPage = () => {
     // Guests report does not require dates
     if (selectedReport?.requiresDates) {
       if (!dateRange.start || !dateRange.end) {
-        toast.error('Please select start and end dates');
+        toast.error(t('Please select start and end dates'));
         return;
       }
 
       if (dateRange.start > dateRange.end) {
-        toast.error('Start date cannot be after end date');
+        toast.error(t('Start date cannot be after end date'));
         return;
       }
     }
@@ -170,7 +172,7 @@ const ReportsPage = () => {
 
       setReportData(data);
 
-      toast.success('Report generated successfully');
+      toast.success(t('Report generated successfully'));
     } catch (error) {
       console.error('Report generation error:', error);
 
@@ -192,7 +194,7 @@ const ReportsPage = () => {
 
   const exportPDF = () => {
     if (!reportData) {
-      toast.error('Please generate a report first');
+      toast.error(t('Please generate a report first'));
       return;
     }
 
@@ -210,7 +212,7 @@ const ReportsPage = () => {
       doc.setFontSize(20);
       doc.setFont('helvetica', 'bold');
       doc.setTextColor(30, 30, 30);
-      doc.text('HeiQiaoBa HMS', 14, 20);
+      doc.text(t('HeiQiaoBa HMS'), 14, 20);
 
       doc.setFontSize(14);
       doc.setFont('helvetica', 'normal');
@@ -249,7 +251,7 @@ const ReportsPage = () => {
           head: [['Metric', 'Value']],
           body: [
             [
-              'Total Rooms',
+              t('Total Rooms'),
               formatNumber(reportData.total_rooms)
             ],
             [
@@ -265,7 +267,7 @@ const ReportsPage = () => {
               formatNumber(reportData.available)
             ],
             [
-              'Occupancy Rate',
+              t('Occupancy Rate'),
               `${formatNumber(reportData.occupancy_rate)}%`
             ]
           ],
@@ -287,10 +289,10 @@ const ReportsPage = () => {
       if (reportType === 'revenue') {
         autoTable(doc, {
           startY: currentY,
-          head: [['Metric', 'Amount']],
+          head: [['Metric', t('Amount')]],
           body: [
             [
-              'Total Revenue',
+              t('Total Revenue'),
               `$${formatCurrency(reportData.total_revenue)}`
             ]
           ],
@@ -320,7 +322,7 @@ const ReportsPage = () => {
 
           autoTable(doc, {
             startY: currentY + 5,
-            head: [['Payment Method', 'Total']],
+            head: [[t('Payment Method'), t('Total')]],
             body: reportData.by_payment_method.map((item) => [
               formatLabel(item.payment_method),
               `$${formatCurrency(item.total)}`
@@ -358,7 +360,7 @@ const ReportsPage = () => {
 
           autoTable(doc, {
             startY: currentY + 5,
-            head: [['Room Type', 'Total']],
+            head: [['Room Type', t('Total')]],
             body: reportData.by_room_type.map((item) => [
               item.name || 'Unknown',
               `$${formatCurrency(item.total)}`
@@ -412,7 +414,7 @@ const ReportsPage = () => {
 
           autoTable(doc, {
             startY: currentY + 5,
-            head: [['Status', 'Count']],
+            head: [[t('Status'), 'Count']],
             body: reportData.by_status.map((item) => [
               formatLabel(item.reservation_status),
               formatNumber(item.count)
@@ -449,7 +451,7 @@ const ReportsPage = () => {
 
           autoTable(doc, {
             startY: currentY + 5,
-            head: [['Source', 'Count']],
+            head: [[t('Source'), 'Count']],
             body: reportData.by_source.map((item) => [
               formatLabel(item.source),
               formatNumber(item.count)
@@ -503,7 +505,7 @@ const ReportsPage = () => {
 
           autoTable(doc, {
             startY: currentY + 5,
-            head: [['Country', 'Guests']],
+            head: [[t('Country'), 'Guests']],
             body: reportData.by_country.map((item) => [
               item.country || 'Unknown',
               formatNumber(item.count)
@@ -540,7 +542,7 @@ const ReportsPage = () => {
 
           autoTable(doc, {
             startY: currentY + 5,
-            head: [['Guest', 'Email', 'Total Spent']],
+            head: [[t('Guest'), t('Email'), t('Total Spent')]],
             body: reportData.top_spenders.map((item) => [
               `${item.first_name || ''} ${
                 item.last_name || ''
@@ -568,7 +570,7 @@ const ReportsPage = () => {
         ) {
           autoTable(doc, {
             startY: currentY,
-            head: [['Status', 'Payments', 'Total']],
+            head: [[t('Status'), 'Payments', t('Total')]],
             body: reportData.by_status.map((item) => [
               formatLabel(item.status),
               formatNumber(item.count),
@@ -595,7 +597,7 @@ const ReportsPage = () => {
           doc.setFontSize(12);
           doc.setFont('helvetica', 'bold');
           doc.text(
-            'Outstanding Balance',
+            t('Outstanding Balance'),
             14,
             currentY
           );
@@ -675,7 +677,7 @@ const ReportsPage = () => {
 
       doc.save(filename);
 
-      toast.success('PDF exported successfully');
+      toast.success(t('PDF exported successfully'));
     } catch (error) {
       console.error('PDF export error:', error);
       toast.error(

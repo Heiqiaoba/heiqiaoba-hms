@@ -4,8 +4,10 @@ import { FaTimes } from 'react-icons/fa';
 import maintenanceService from '../../services/maintenanceService';
 import roomService from '../../services/roomService';
 import userService from '../../services/userService';
+import { useI18n } from '../../i18n';
 
 const MaintenanceForm = ({ request, onClose, onSuccess }) => {
+    const { t } = useI18n();
   const [loading, setLoading] = useState(false);
   const [rooms, setRooms] = useState([]);
   const [staff, setStaff] = useState([]);
@@ -52,7 +54,7 @@ const MaintenanceForm = ({ request, onClose, onSuccess }) => {
       setStaff(staffArray);
     } catch (error) {
       console.error('Error fetching data:', error);
-      toast.error('Failed to load data');
+      toast.error(t('Failed to load data'));
       setStaff([]);
     } finally {
       setLoadingData(false);
@@ -68,7 +70,7 @@ const MaintenanceForm = ({ request, onClose, onSuccess }) => {
     e.preventDefault();
     
     if (!formData.room_id || !formData.description) {
-      toast.error('Room and description are required');
+      toast.error(t('Room and description are required'));
       return;
     }
 
@@ -76,10 +78,10 @@ const MaintenanceForm = ({ request, onClose, onSuccess }) => {
     try {
       if (request) {
         await maintenanceService.updateRequest(request.id, formData);
-        toast.success('Request updated successfully');
+        toast.success(t('Request updated successfully'));
       } else {
         await maintenanceService.createRequest(formData);
-        toast.success('Request created successfully');
+        toast.success(t('Request created successfully'));
       }
       onSuccess();
     } catch (error) {
@@ -94,7 +96,7 @@ const MaintenanceForm = ({ request, onClose, onSuccess }) => {
       <div className="hqb-fixed hqb-inset-0 hqb-z-50 hqb-overflow-y-auto hqb-bg-black/50 hqb-flex hqb-items-center hqb-justify-center hqb-p-4">
         <div className="hqb-bg-white hqb-rounded-xl hqb-shadow-2xl hqb-max-w-md hqb-w-full hqb-p-8 hqb-text-center">
           <div className="hqb-animate-spin hqb-rounded-full hqb-h-10 hqb-w-10 hqb-border-b-2 hqb-border-primary-600 hqb-mx-auto"></div>
-          <p className="hqb-mt-4 hqb-text-gray-600">Loading data...</p>
+          <p className="hqb-mt-4 hqb-text-gray-600">{t("Loading data...")}</p>
         </div>
       </div>
     );
@@ -125,7 +127,7 @@ const MaintenanceForm = ({ request, onClose, onSuccess }) => {
               className="hqb-input-field"
               required
             >
-              <option value="">Select Room</option>
+              <option value="">{t("Select Room")}</option>
               {rooms.map((room) => (
                 <option key={room.id} value={room.id}>
                   Room {room.room_number} - {room.room_type_name || 'Standard'}
@@ -146,15 +148,15 @@ const MaintenanceForm = ({ request, onClose, onSuccess }) => {
               className="hqb-input-field"
               required
             >
-              <option value="plumbing">Plumbing</option>
-              <option value="electrical">Electrical</option>
-              <option value="hvac">HVAC</option>
-              <option value="furniture">Furniture</option>
-              <option value="bathroom">Bathroom</option>
-              <option value="internet">Internet</option>
-              <option value="appliance">Appliance</option>
-              <option value="structural">Structural</option>
-              <option value="other">Other</option>
+              <option value="plumbing">{t("Plumbing")}</option>
+              <option value="electrical">{t("Electrical")}</option>
+              <option value="hvac">{t("HVAC")}</option>
+              <option value="furniture">{t("Furniture")}</option>
+              <option value="bathroom">{t("Bathroom")}</option>
+              <option value="internet">{t("Internet")}</option>
+              <option value="appliance">{t("Appliance")}</option>
+              <option value="structural">{t("Structural")}</option>
+              <option value="other">{t("Other")}</option>
             </select>
           </div>
 
@@ -169,7 +171,7 @@ const MaintenanceForm = ({ request, onClose, onSuccess }) => {
               onChange={handleChange}
               rows="3"
               className="hqb-input-field"
-              placeholder="Describe the issue..."
+              placeholder={t('Describe the issue...')}
               required
             />
           </div>
@@ -186,9 +188,9 @@ const MaintenanceForm = ({ request, onClose, onSuccess }) => {
               className="hqb-input-field"
             >
               <option value="low">Low</option>
-              <option value="medium">Medium</option>
-              <option value="high">High</option>
-              <option value="critical">Critical</option>
+              <option value="medium">{t("Medium")}</option>
+              <option value="high">{t("High")}</option>
+              <option value="critical">{t("Critical")}</option>
             </select>
           </div>
 
@@ -203,7 +205,7 @@ const MaintenanceForm = ({ request, onClose, onSuccess }) => {
               onChange={handleChange}
               className="hqb-input-field"
             >
-              <option value="">Unassigned</option>
+              <option value="">{t("Unassigned")}</option>
               {Array.isArray(staff) && staff.map((member) => (
                 <option key={member.id} value={member.id}>
                   {member.name} {member.role && `(${member.role})`}
@@ -228,11 +230,11 @@ const MaintenanceForm = ({ request, onClose, onSuccess }) => {
               onChange={handleChange}
               className="hqb-input-field"
             >
-              <option value="open">Open</option>
-              <option value="assigned">Assigned</option>
-              <option value="in_progress">In Progress</option>
-              <option value="completed">Completed</option>
-              <option value="cancelled">Cancelled</option>
+              <option value="open">{t("Open")}</option>
+              <option value="assigned">{t("Assigned")}</option>
+              <option value="in_progress">{t("In Progress")}</option>
+              <option value="completed">{t("Completed")}</option>
+              <option value="cancelled">{t("Cancelled")}</option>
             </select>
           </div>
 
@@ -247,7 +249,7 @@ const MaintenanceForm = ({ request, onClose, onSuccess }) => {
               onChange={handleChange}
               rows="2"
               className="hqb-input-field"
-              placeholder="Additional notes..."
+              placeholder={t('Additional notes...')}
             />
           </div>
 

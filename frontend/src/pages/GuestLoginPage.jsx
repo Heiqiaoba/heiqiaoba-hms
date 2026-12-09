@@ -3,8 +3,10 @@ import { useNavigate, Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { FaEnvelope, FaLock, FaHotel } from 'react-icons/fa';
 import { API_URL } from '../services/api';
+import { useI18n } from '../i18n';
 
 const GuestLoginPage = () => {
+    const { t } = useI18n();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
@@ -13,7 +15,7 @@ const GuestLoginPage = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         if (!email || !password) {
-            toast.error('Please fill in all fields');
+            toast.error(t('Please fill in all fields'));
             return;
         }
 
@@ -28,13 +30,13 @@ const GuestLoginPage = () => {
             if (data.success) {
                 localStorage.setItem('guestToken', data.token);
                 localStorage.setItem('guest', JSON.stringify(data.guest));
-                toast.success('Welcome back!');
+                toast.success(t('Welcome back!'));
                 navigate('/guest/dashboard');
             } else {
                 toast.error(data.message || 'Login failed');
             }
         } catch (error) {
-            toast.error('Network error. Please try again.');
+            toast.error(t('Network error. Please try again.'));
         } finally {
             setLoading(false);
         }
@@ -49,13 +51,13 @@ const GuestLoginPage = () => {
                             <FaHotel className="hqb-h-12 hqb-w-12 hqb-text-primary-600" />
                         </div>
                     </div>
-                    <h2 className="hqb-mt-4 hqb-text-2xl hqb-font-bold hqb-text-gray-900">Guest Login</h2>
-                    <p className="hqb-mt-1 hqb-text-sm hqb-text-gray-600">Access your reservations and invoices</p>
+                    <h2 className="hqb-mt-4 hqb-text-2xl hqb-font-bold hqb-text-gray-900">{t("Guest Login")}</h2>
+                    <p className="hqb-mt-1 hqb-text-sm hqb-text-gray-600">{t("Access your reservations and invoices")}</p>
                 </div>
 
                 <form onSubmit={handleSubmit} className="hqb-mt-8 hqb-space-y-4">
                     <div>
-                        <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700">Email Address</label>
+                        <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700">{t("Email Address")}</label>
                         <div className="hqb-relative hqb-mt-1">
                             <FaEnvelope className="hqb-absolute hqb-left-3 hqb-top-1/2 hqb-transform hqb--translate-y-1/2 hqb-text-gray-400" />
                             <input
@@ -70,7 +72,7 @@ const GuestLoginPage = () => {
                     </div>
 
                     <div>
-                        <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700">Password</label>
+                        <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700">{t("Password")}</label>
                         <div className="hqb-relative hqb-mt-1">
                             <FaLock className="hqb-absolute hqb-left-3 hqb-top-1/2 hqb-transform hqb--translate-y-1/2 hqb-text-gray-400" />
                             <input
@@ -106,8 +108,8 @@ const GuestLoginPage = () => {
                 </form>
 
                 <div className="hqb-mt-6 hqb-text-center hqb-text-sm hqb-text-gray-600">
-                    <p>Don't have an account?</p>
-                    <p className="hqb-mt-1">Contact the hotel reception to register.</p>
+                    <p>{t("Don't have an account?")}</p>
+                    <p className="hqb-mt-1">{t("Contact the hotel reception to register.")}</p>
                 </div>
 
                 <div className="hqb-mt-4 hqb-text-center">

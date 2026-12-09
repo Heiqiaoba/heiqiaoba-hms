@@ -1,3 +1,4 @@
+import { tPlain as t } from '../i18n';
 // 发票 PDF 生成（jsPDF + autoTable），下载与打印共用
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
@@ -20,7 +21,7 @@ export const buildInvoicePdf = (invoice) => {
     doc.setFontSize(20);
     doc.setFont('helvetica', 'bold');
     doc.setTextColor(30, 30, 30);
-    doc.text('HeiQiaoBa HMS', 14, 20);
+    doc.text(t('HeiQiaoBa HMS'), 14, 20);
 
     doc.setFontSize(13);
     doc.setFont('helvetica', 'normal');
@@ -35,31 +36,31 @@ export const buildInvoicePdf = (invoice) => {
         startY: 46,
         head: [['Field', 'Value']],
         body: [
-            ['Guest', `${invoice.first_name || ''} ${invoice.last_name || ''}`.trim() || '-'],
-            ['Email', invoice.email || '-'],
-            ['Phone', invoice.phone || '-'],
-            ['Address', invoice.address || '-'],
-            ['Reservation', invoice.reservation_number || '-'],
-            ['Room', invoice.room_number || '-'],
+            [t('Guest'), `${invoice.first_name || ''} ${invoice.last_name || ''}`.trim() || '-'],
+            [t('Email'), invoice.email || '-'],
+            [t('Phone'), invoice.phone || '-'],
+            [t('Address'), invoice.address || '-'],
+            [t('Reservation'), invoice.reservation_number || '-'],
+            [t('Room'), invoice.room_number || '-'],
             ['Room Type', invoice.room_type_name || '-'],
             ['Check-in', invoice.check_in_date || '-'],
             ['Check-out', invoice.check_out_date || '-'],
             ['Invoice Date', invoice.invoice_date || '-'],
             ['Due Date', invoice.due_date || '-'],
-            ['Status', invoice.status || '-']
+            [t('Status'), invoice.status || '-']
         ]
     });
 
     const afterInfo = doc.lastAutoTable?.finalY || 46;
     autoTable(doc, {
         startY: afterInfo + 8,
-        head: [['Description', 'Amount']],
+        head: [[t('Description'), t('Amount')]],
         body: [
             ['Subtotal', money(invoice.subtotal)],
             ['Tax', money(invoice.tax)],
-            ['Discount', money(invoice.discount)],
-            ['Total', money(invoice.total)],
-            ['Paid', money(invoice.paid_amount)],
+            [t('Discount'), money(invoice.discount)],
+            [t('Total'), money(invoice.total)],
+            [t('Paid'), money(invoice.paid_amount)],
             ['Balance', money(invoice.balance)]
         ],
         foot: [['TOTAL DUE', money(invoice.balance)]]

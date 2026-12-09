@@ -45,7 +45,7 @@ const FoodOrderPage = () => {
             if (itemRes.success) setItems(itemRes.data || []);
             if (catRes.success) setCategories(catRes.data || []);
         } catch (error) {
-            toast.error('Failed to load menu');
+            toast.error(t('Failed to load menu'));
         } finally {
             setLoading(false);
         }
@@ -112,11 +112,11 @@ const FoodOrderPage = () => {
     const handleSubmitOrder = async () => {
 
         if (!selectedGuest) {
-            toast.error('Please select a guest');
+            toast.error(t('Please select a guest'));
             return;
         }
         if (cart.length === 0) {
-            toast.error('Cart is empty');
+            toast.error(t('Cart is empty'));
             return;
         }
 
@@ -138,7 +138,7 @@ const FoodOrderPage = () => {
             const res = await foodService.createOrder(orderData);
             
             if (res && res.success) {
-                toast.success('✅ Order placed successfully!');
+                toast.success(t('✅ Order placed successfully!'));
                 setCart([]);
                 setNotes('');
                 setSelectedReservation(null);
@@ -163,7 +163,7 @@ const FoodOrderPage = () => {
     });
 
     if (loading) {
-        return <div className="hqb-text-center hqb-py-12">Loading menu...</div>;
+        return <div className="hqb-text-center hqb-py-12">{t("Loading menu...")}</div>;
     }
 
     return (
@@ -179,7 +179,7 @@ const FoodOrderPage = () => {
                     <div className="hqb-card hqb-mb-6">
                         <div className="hqb-flex hqb-items-center hqb-gap-2 hqb-mb-2">
                             <FaUser className="hqb-text-gray-400" />
-                            <span className="hqb-font-medium">Guest</span>
+                            <span className="hqb-font-medium">{t("Guest")}</span>
                             {selectedGuest && (
                                 <span className="hqb-ml-auto hqb-text-sm hqb-text-primary-600">
                                     {selectedGuest.first_name} {selectedGuest.last_name}
@@ -191,7 +191,7 @@ const FoodOrderPage = () => {
                             <div className="hqb-relative">
                                 <input
                                     type="text"
-                                    placeholder="Search guest by name or email..."
+                                    placeholder={t('Search guest by name or email...')}
                                     value={guestSearch}
                                     onChange={(e) => { setGuestSearch(e.target.value); searchGuests(e.target.value); }}
                                     onFocus={() => setShowGuestSearch(true)}
@@ -210,7 +210,7 @@ const FoodOrderPage = () => {
                         )}
                         {selectedGuest && (
                             <div className="hqb-mt-2">
-                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700">Reservation (optional)</label>
+                                <label className="hqb-block hqb-text-sm hqb-font-medium hqb-text-gray-700">{t("Reservation (optional)")}</label>
                                 <select
                                     value={selectedReservation?.id || ''}
                                     onChange={(e) => {
@@ -219,7 +219,7 @@ const FoodOrderPage = () => {
                                     }}
                                     className="hqb-input-field hqb-mt-1"
                                 >
-                                    <option value="">No reservation</option>
+                                    <option value="">{t("No reservation")}</option>
                                     {reservations.map(r => (
                                         <option key={r.id} value={r.id}>
                                             #{r.reservation_number} – {r.check_in_date} to {r.check_out_date}
@@ -237,7 +237,7 @@ const FoodOrderPage = () => {
                         <div className="hqb-flex-1 hqb-relative">
                             <input
                                 type="text"
-                                placeholder="Search menu..."
+                                placeholder={t('Search menu...')}
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
                                 className="hqb-input-field hqb-pl-10"
@@ -250,7 +250,7 @@ const FoodOrderPage = () => {
                                 onChange={(e) => setSelectedCategory(e.target.value)}
                                 className="hqb-input-field"
                             >
-                                <option value="">All Categories</option>
+                                <option value="">{t("All Categories")}</option>
                                 {categories.map(cat => (
                                     <option key={cat.id} value={cat.id}>{cat.name}</option>
                                 ))}
@@ -280,7 +280,7 @@ const FoodOrderPage = () => {
                         </div>
                     ))}
                     {filteredItems.length === 0 && (
-                        <div className="hqb-col-span-full hqb-text-center hqb-py-8 hqb-text-gray-500">No items available</div>
+                        <div className="hqb-col-span-full hqb-text-center hqb-py-8 hqb-text-gray-500">{t("No items available")}</div>
                     )}
                 </div>
             </div>
@@ -289,10 +289,10 @@ const FoodOrderPage = () => {
             <div className="lg:hqb-col-span-1">
                 <div className="hqb-card hqb-sticky hqb-top-4">
                     <h2 className="hqb-text-lg hqb-font-bold hqb-flex hqb-items-center hqb-gap-2 hqb-mb-4">
-                        <FaShoppingCart /> Cart <span className="hqb-text-sm hqb-font-normal hqb-text-gray-500">({cart.length} items)</span>
+                        <FaShoppingCart />{t("Cart")}<span className="hqb-text-sm hqb-font-normal hqb-text-gray-500">({cart.length} items)</span>
                     </h2>
                     {cart.length === 0 ? (
-                        <p className="hqb-text-gray-500 hqb-text-center hqb-py-8">Cart is empty</p>
+                        <p className="hqb-text-gray-500 hqb-text-center hqb-py-8">{t("Cart is empty")}</p>
                     ) : (
                         <>
                             <div className="hqb-space-y-3 hqb-max-h-96 hqb-overflow-y-auto">
@@ -315,7 +315,7 @@ const FoodOrderPage = () => {
                             </div>
                             <div className="hqb-border-t hqb-border-gray-200 hqb-pt-3 hqb-mt-3">
                                 <div className="hqb-flex hqb-justify-between hqb-font-bold hqb-text-lg">
-                                    <span>Total</span>
+                                    <span>{t("Total")}</span>
                                     <span>${totalAmount.toFixed(2)}</span>
                                 </div>
                                 <button
@@ -328,7 +328,7 @@ const FoodOrderPage = () => {
                             </div>
                             <div className="hqb-mt-4">
                                 <textarea
-                                    placeholder="Order notes..."
+                                    placeholder={t('Order notes...')}
                                     value={notes}
                                     onChange={(e) => setNotes(e.target.value)}
                                     className="hqb-input-field hqb-text-sm"
@@ -343,7 +343,7 @@ const FoodOrderPage = () => {
                                 {submitting ? 'Placing...' : 'Place Order'}
                             </button>
                             {!selectedGuest && !isGuest && (
-                                <p className="hqb-text-xs hqb-text-red-500 hqb-mt-1 hqb-text-center">Please select a guest</p>
+                                <p className="hqb-text-xs hqb-text-red-500 hqb-mt-1 hqb-text-center">{t("Please select a guest")}</p>
                             )}
                         </>
                     )}

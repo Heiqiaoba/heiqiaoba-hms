@@ -4,8 +4,10 @@ import { FaTimes } from 'react-icons/fa';
 import housekeepingService from '../../services/housekeepingService';
 import roomService from '../../services/roomService';
 import userService from '../../services/userService';
+import { useI18n } from '../../i18n';
 
 const TaskForm = ({ task, onClose, onSuccess }) => {
+    const { t } = useI18n();
   const [loading, setLoading] = useState(false);
   const [rooms, setRooms] = useState([]);
   const [staff, setStaff] = useState([]);
@@ -60,7 +62,7 @@ const TaskForm = ({ task, onClose, onSuccess }) => {
     e.preventDefault();
     
     if (!formData.room_id) {
-      toast.error('Please select a room');
+      toast.error(t('Please select a room'));
       return;
     }
 
@@ -68,10 +70,10 @@ const TaskForm = ({ task, onClose, onSuccess }) => {
     try {
       if (task) {
         await housekeepingService.updateTask(task.id, formData);
-        toast.success('Task updated successfully');
+        toast.success(t('Task updated successfully'));
       } else {
         await housekeepingService.createTask(formData);
-        toast.success('Task created successfully');
+        toast.success(t('Task created successfully'));
       }
       onSuccess();
     } catch (error) {
@@ -105,7 +107,7 @@ const TaskForm = ({ task, onClose, onSuccess }) => {
               className="hqb-input-field"
               required
             >
-              <option value="">Select Room</option>
+              <option value="">{t("Select Room")}</option>
               {rooms.map((room) => (
                 <option key={room.id} value={room.id}>
                   Room {room.room_number} - {room.room_type_name || 'Standard'}
@@ -124,7 +126,7 @@ const TaskForm = ({ task, onClose, onSuccess }) => {
               onChange={handleChange}
               className="hqb-input-field"
             >
-              <option value="">Unassigned</option>
+              <option value="">{t("Unassigned")}</option>
               {staff.map((member) => (
                 <option key={member.id} value={member.id}>
                   {member.name}
@@ -144,9 +146,9 @@ const TaskForm = ({ task, onClose, onSuccess }) => {
               className="hqb-input-field"
             >
               <option value="low">Low</option>
-              <option value="normal">Normal</option>
-              <option value="high">High</option>
-              <option value="urgent">Urgent</option>
+              <option value="normal">{t("Normal")}</option>
+              <option value="high">{t("High")}</option>
+              <option value="urgent">{t("Urgent")}</option>
             </select>
           </div>
 
@@ -160,11 +162,11 @@ const TaskForm = ({ task, onClose, onSuccess }) => {
               onChange={handleChange}
               className="hqb-input-field"
             >
-              <option value="pending">Pending</option>
-              <option value="assigned">Assigned</option>
-              <option value="cleaning">Cleaning</option>
-              <option value="completed">Completed</option>
-              <option value="inspected">Inspected</option>
+              <option value="pending">{t("Pending")}</option>
+              <option value="assigned">{t("Assigned")}</option>
+              <option value="cleaning">{t("Cleaning")}</option>
+              <option value="completed">{t("Completed")}</option>
+              <option value="inspected">{t("Inspected")}</option>
             </select>
           </div>
 
@@ -178,7 +180,7 @@ const TaskForm = ({ task, onClose, onSuccess }) => {
               onChange={handleChange}
               rows="3"
               className="hqb-input-field"
-              placeholder="Add any special instructions..."
+              placeholder={t('Add any special instructions...')}
             />
           </div>
 

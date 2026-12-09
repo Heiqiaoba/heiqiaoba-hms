@@ -14,11 +14,11 @@ const FoodOrdersPage = () => {
     const [searchTerm, setSearchTerm] = useState('');
 
     const statusOptions = [
-        { value: 'pending', label: 'Pending', color: 'hqb-bg-yellow-100 hqb-text-yellow-800' },
+        { value: 'pending', label: t('Pending'), color: 'hqb-bg-yellow-100 hqb-text-yellow-800' },
         { value: 'preparing', label: 'Preparing', color: 'hqb-bg-blue-100 hqb-text-blue-800' },
         { value: 'ready', label: 'Ready', color: 'hqb-bg-green-100 hqb-text-green-800' },
         { value: 'delivered', label: 'Delivered', color: 'hqb-bg-purple-100 hqb-text-purple-800' },
-        { value: 'cancelled', label: 'Cancelled', color: 'hqb-bg-red-100 hqb-text-red-800' }
+        { value: 'cancelled', label: t('Cancelled'), color: 'hqb-bg-red-100 hqb-text-red-800' }
     ];
 
     useEffect(() => {
@@ -32,7 +32,7 @@ const FoodOrdersPage = () => {
             const res = await foodService.getOrders(filters);
             if (res.success) setOrders(res.data || []);
         } catch (error) {
-            toast.error('Failed to load orders');
+            toast.error(t('Failed to load orders'));
         } finally {
             setLoading(false);
         }
@@ -46,7 +46,7 @@ const FoodOrdersPage = () => {
                 setShowDetailModal(true);
             }
         } catch (error) {
-            toast.error('Failed to load order details');
+            toast.error(t('Failed to load order details'));
         }
     };
 
@@ -54,11 +54,11 @@ const FoodOrdersPage = () => {
         try {
             const res = await foodService.updateOrder(id, { status });
             if (res.success) {
-                toast.success('Order status updated');
+                toast.success(t('Order status updated'));
                 fetchOrders();
             }
         } catch (error) {
-            toast.error('Failed to update status');
+            toast.error(t('Failed to update status'));
         }
     };
 
@@ -67,11 +67,11 @@ const FoodOrdersPage = () => {
         try {
             const res = await foodService.deleteOrder(id);
             if (res.success) {
-                toast.success('Order cancelled');
+                toast.success(t('Order cancelled'));
                 fetchOrders();
             }
         } catch (error) {
-            toast.error('Failed to cancel order');
+            toast.error(t('Failed to cancel order'));
         }
     };
 
@@ -88,14 +88,14 @@ const FoodOrdersPage = () => {
     });
 
     if (loading) {
-        return <div className="hqb-text-center hqb-py-12">Loading orders...</div>;
+        return <div className="hqb-text-center hqb-py-12">{t("Loading orders...")}</div>;
     }
 
     return (
         <div>
             <div className="hqb-flex hqb-justify-between hqb-items-center hqb-mb-6">
                 <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">{t('food.orders.title')}</h1>
-                <button onClick={fetchOrders} className="hqb-btn-secondary">Refresh</button>
+                <button onClick={fetchOrders} className="hqb-btn-secondary">{t("Refresh")}</button>
             </div>
 
             {/* Filters */}
@@ -105,7 +105,7 @@ const FoodOrdersPage = () => {
                         <FaSearch className="hqb-absolute hqb-left-3 hqb-top-1/2 hqb-transform hqb--translate-y-1/2 hqb-text-gray-400" />
                         <input
                             type="text"
-                            placeholder="Search by guest name or order ID..."
+                            placeholder={t('Search by guest name or order ID...')}
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                             className="hqb-input-field hqb-pl-10"
@@ -117,7 +117,7 @@ const FoodOrdersPage = () => {
                             onChange={(e) => setFilterStatus(e.target.value)}
                             className="hqb-input-field"
                         >
-                            <option value="">All Status</option>
+                            <option value="">{t("All Status")}</option>
                             {statusOptions.map(s => (
                                 <option key={s.value} value={s.value}>{s.label}</option>
                             ))}
@@ -131,13 +131,13 @@ const FoodOrdersPage = () => {
                 <table className="hqb-w-full">
                     <thead>
                         <tr className="hqb-border-b hqb-border-gray-200">
-                            <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Order #</th>
-                            <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Guest</th>
-                            <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Room</th>
-                            <th className="hqb-text-right hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Total</th>
-                            <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Status</th>
-                            <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Date</th>
-                            <th className="hqb-text-center hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">Actions</th>
+                            <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Order #")}</th>
+                            <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Guest")}</th>
+                            <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Room")}</th>
+                            <th className="hqb-text-right hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Total")}</th>
+                            <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Status")}</th>
+                            <th className="hqb-text-left hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Date")}</th>
+                            <th className="hqb-text-center hqb-py-3 hqb-px-4 hqb-text-sm hqb-font-semibold hqb-text-gray-600">{t("Actions")}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -151,7 +151,7 @@ const FoodOrdersPage = () => {
                                 <td className="hqb-py-3 hqb-px-4 hqb-text-sm hqb-text-gray-500">{new Date(order.order_date).toLocaleDateString()}</td>
                                 <td className="hqb-py-3 hqb-px-4">
                                     <div className="hqb-flex hqb-items-center hqb-justify-center hqb-gap-2">
-                                        <button onClick={() => handleViewOrder(order.id)} className="hqb-p-1.5 hqb-text-blue-600 hover:hqb-bg-blue-50 hqb-rounded" title="View">
+                                        <button onClick={() => handleViewOrder(order.id)} className="hqb-p-1.5 hqb-text-blue-600 hover:hqb-bg-blue-50 hqb-rounded" title={t('View')}>
                                             <FaEye />
                                         </button>
                                         <select
@@ -164,7 +164,7 @@ const FoodOrdersPage = () => {
                                             ))}
                                         </select>
                                         {order.status !== 'cancelled' && order.status !== 'delivered' && (
-                                            <button onClick={() => handleCancelOrder(order.id)} className="hqb-p-1.5 hqb-text-red-600 hover:hqb-bg-red-50 hqb-rounded" title="Cancel">
+                                            <button onClick={() => handleCancelOrder(order.id)} className="hqb-p-1.5 hqb-text-red-600 hover:hqb-bg-red-50 hqb-rounded" title={t('Cancel')}>
                                                 <FaTrash />
                                             </button>
                                         )}
@@ -173,7 +173,7 @@ const FoodOrdersPage = () => {
                             </tr>
                         ))}
                         {filteredOrders.length === 0 && (
-                            <tr><td colSpan="7" className="hqb-text-center hqb-py-8 hqb-text-gray-500">No orders found</td></tr>
+                            <tr><td colSpan="7" className="hqb-text-center hqb-py-8 hqb-text-gray-500">{t("No orders found")}</td></tr>
                         )}
                     </tbody>
                 </table>
@@ -189,14 +189,14 @@ const FoodOrdersPage = () => {
                         </div>
                         <div className="hqb-p-6 hqb-space-y-4">
                             <div className="hqb-grid hqb-grid-cols-2 hqb-gap-2 hqb-text-sm">
-                                <div><span className="hqb-text-gray-500">Guest:</span> {selectedOrder.guest_name}</div>
-                                <div><span className="hqb-text-gray-500">Room:</span> {selectedOrder.room_number || '-'}</div>
-                                <div><span className="hqb-text-gray-500">Status:</span> {getStatusBadge(selectedOrder.status)}</div>
-                                <div><span className="hqb-text-gray-500">Date:</span> {new Date(selectedOrder.order_date).toLocaleString()}</div>
-                                <div className="hqb-col-span-2"><span className="hqb-text-gray-500">Notes:</span> {selectedOrder.notes || '-'}</div>
+                                <div><span className="hqb-text-gray-500">{t("Guest:")}</span> {selectedOrder.guest_name}</div>
+                                <div><span className="hqb-text-gray-500">{t("Room:")}</span> {selectedOrder.room_number || '-'}</div>
+                                <div><span className="hqb-text-gray-500">{t("Status:")}</span> {getStatusBadge(selectedOrder.status)}</div>
+                                <div><span className="hqb-text-gray-500">{t("Date:")}</span> {new Date(selectedOrder.order_date).toLocaleString()}</div>
+                                <div className="hqb-col-span-2"><span className="hqb-text-gray-500">{t("Notes:")}</span> {selectedOrder.notes || '-'}</div>
                             </div>
                             <div className="hqb-border-t hqb-border-gray-200 hqb-pt-4">
-                                <h3 className="hqb-font-semibold hqb-mb-2">Items</h3>
+                                <h3 className="hqb-font-semibold hqb-mb-2">{t("Items")}</h3>
                                 {selectedOrder.items && selectedOrder.items.length > 0 ? (
                                     <div className="hqb-space-y-2">
                                         {selectedOrder.items.map((item, idx) => (
@@ -206,12 +206,12 @@ const FoodOrdersPage = () => {
                                             </div>
                                         ))}
                                         <div className="hqb-flex hqb-justify-between hqb-font-bold hqb-text-primary-600 hqb-pt-2">
-                                            <span>Total</span>
+                                            <span>{t("Total")}</span>
                                             <span>${selectedOrder.total_amount}</span>
                                         </div>
                                     </div>
                                 ) : (
-                                    <p className="hqb-text-gray-500">No items</p>
+                                    <p className="hqb-text-gray-500">{t("No items")}</p>
                                 )}
                             </div>
                         </div>

@@ -45,7 +45,7 @@ const HousekeepingPage = () => {
       }
     } catch (error) {
       console.error('❌ Error fetching housekeeping tasks:', error);
-      toast.error('Failed to load housekeeping tasks');
+      toast.error(t('Failed to load housekeeping tasks'));
       setTasks([]);
     } finally {
       setLoading(false);
@@ -57,10 +57,10 @@ const HousekeepingPage = () => {
     
     try {
       await housekeepingService.deleteTask(id);
-      toast.success('Task deleted successfully');
+      toast.success(t('Task deleted successfully'));
       await fetchTasks();
     } catch (error) {
-      toast.error('Failed to delete task');
+      toast.error(t('Failed to delete task'));
     }
   };
 
@@ -146,7 +146,7 @@ const HousekeepingPage = () => {
       <div className="hqb-flex hqb-flex-col sm:hqb-flex-row hqb-justify-between hqb-items-start sm:hqb-items-center hqb-mb-6">
         <div>
           <h1 className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">{t('housekeeping.title')}</h1>
-          <p className="hqb-text-gray-600 hqb-mt-1">Manage cleaning tasks and assignments</p>
+          <p className="hqb-text-gray-600 hqb-mt-1">{t("Manage cleaning tasks and assignments")}</p>
         </div>
         <button 
           onClick={() => {
@@ -165,7 +165,7 @@ const HousekeepingPage = () => {
         <div className="hqb-card hqb-bg-white">
           <div className="hqb-flex hqb-items-center hqb-justify-between">
             <div>
-              <p className="hqb-text-sm hqb-text-gray-600">Total Tasks</p>
+              <p className="hqb-text-sm hqb-text-gray-600">{t("Total Tasks")}</p>
               <p className="hqb-text-2xl hqb-font-bold hqb-text-gray-900">{stats.total}</p>
             </div>
             <div className="hqb-p-3 hqb-bg-gray-100 hqb-rounded-lg">
@@ -176,7 +176,7 @@ const HousekeepingPage = () => {
         <div className="hqb-card hqb-bg-white">
           <div className="hqb-flex hqb-items-center hqb-justify-between">
             <div>
-              <p className="hqb-text-sm hqb-text-gray-600">Pending</p>
+              <p className="hqb-text-sm hqb-text-gray-600">{t("Pending")}</p>
               <p className="hqb-text-2xl hqb-font-bold hqb-text-yellow-600">{stats.pending}</p>
             </div>
             <div className="hqb-p-3 hqb-bg-yellow-100 hqb-rounded-lg">
@@ -187,7 +187,7 @@ const HousekeepingPage = () => {
         <div className="hqb-card hqb-bg-white">
           <div className="hqb-flex hqb-items-center hqb-justify-between">
             <div>
-              <p className="hqb-text-sm hqb-text-gray-600">In Progress</p>
+              <p className="hqb-text-sm hqb-text-gray-600">{t("In Progress")}</p>
               <p className="hqb-text-2xl hqb-font-bold hqb-text-purple-600">{stats.inProgress}</p>
             </div>
             <div className="hqb-p-3 hqb-bg-purple-100 hqb-rounded-lg">
@@ -198,7 +198,7 @@ const HousekeepingPage = () => {
         <div className="hqb-card hqb-bg-white">
           <div className="hqb-flex hqb-items-center hqb-justify-between">
             <div>
-              <p className="hqb-text-sm hqb-text-gray-600">Completed</p>
+              <p className="hqb-text-sm hqb-text-gray-600">{t("Completed")}</p>
               <p className="hqb-text-2xl hqb-font-bold hqb-text-green-600">{stats.completed}</p>
             </div>
             <div className="hqb-p-3 hqb-bg-green-100 hqb-rounded-lg">
@@ -215,7 +215,7 @@ const HousekeepingPage = () => {
             <FaSearch className="hqb-absolute hqb-left-3 hqb-top-1/2 hqb-transform hqb--translate-y-1/2 hqb-text-gray-400" />
             <input
               type="text"
-              placeholder="Search by room number or staff..."
+              placeholder={t('Search by room number or staff...')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="hqb-input-field hqb-pl-10"
@@ -227,12 +227,12 @@ const HousekeepingPage = () => {
               onChange={(e) => setFilterStatus(e.target.value)}
               className="hqb-input-field"
             >
-              <option value="">All Status</option>
-              <option value="pending">Pending</option>
-              <option value="assigned">Assigned</option>
-              <option value="cleaning">Cleaning</option>
-              <option value="completed">Completed</option>
-              <option value="inspected">Inspected</option>
+              <option value="">{t("All Status")}</option>
+              <option value="pending">{t("Pending")}</option>
+              <option value="assigned">{t("Assigned")}</option>
+              <option value="cleaning">{t("Cleaning")}</option>
+              <option value="completed">{t("Completed")}</option>
+              <option value="inspected">{t("Inspected")}</option>
             </select>
           </div>
           <button 
@@ -248,13 +248,13 @@ const HousekeepingPage = () => {
       {loading ? (
         <div className="hqb-text-center hqb-py-12">
           <div className="hqb-animate-spin hqb-rounded-full hqb-h-10 hqb-w-10 hqb-border-b-2 hqb-border-primary-600 hqb-mx-auto"></div>
-          <p className="hqb-mt-3 hqb-text-gray-600">Loading tasks...</p>
+          <p className="hqb-mt-3 hqb-text-gray-600">{t("Loading tasks...")}</p>
         </div>
       ) : filteredTasks.length === 0 ? (
         <div className="hqb-card hqb-text-center hqb-py-12">
           <FaBroom className="hqb-h-16 hqb-w-16 hqb-text-gray-300 hqb-mx-auto hqb-mb-4" />
-          <p className="hqb-text-gray-500 hqb-text-lg">No housekeeping tasks</p>
-          <p className="hqb-text-gray-400 hqb-text-sm">Create a new task or wait for checkouts</p>
+          <p className="hqb-text-gray-500 hqb-text-lg">{t("No housekeeping tasks")}</p>
+          <p className="hqb-text-gray-400 hqb-text-sm">{t("Create a new task or wait for checkouts")}</p>
         </div>
       ) : (
         <div className="hqb-space-y-3">
@@ -273,7 +273,7 @@ const HousekeepingPage = () => {
                           Room {task.room_number}
                         </h3>
                         <span className={`hqb-px-2 hqb-py-0.5 hqb-text-xs hqb-font-medium hqb-rounded-full ${getPriorityColor(task.priority)}`}>
-                          {task.priority || 'Normal'}
+                          {task.priority || t('Normal')}
                         </span>
                       </div>
                       <div className="hqb-flex hqb-flex-wrap hqb-items-center hqb-gap-3 hqb-text-xs hqb-text-gray-500">
@@ -284,7 +284,7 @@ const HousekeepingPage = () => {
                             {task.assigned_to_name}
                           </span>
                         ) : (
-                          <span className="hqb-text-yellow-600">Unassigned</span>
+                          <span className="hqb-text-yellow-600">{t("Unassigned")}</span>
                         )}
                       </div>
                     </div>
@@ -315,7 +315,7 @@ const HousekeepingPage = () => {
                         setShowForm(true);
                       }}
                       className="hqb-p-2 hqb-text-blue-600 hover:hqb-bg-blue-50 hqb-rounded-lg hqb-transition-colors"
-                      title="Edit"
+                      title={t('Edit')}
                     >
                       <FaEdit />
                     </button>
@@ -324,7 +324,7 @@ const HousekeepingPage = () => {
                     <button
                       onClick={() => handleDelete(task.id)}
                       className="hqb-p-2 hqb-text-red-600 hover:hqb-bg-red-50 hqb-rounded-lg hqb-transition-colors"
-                      title="Delete"
+                      title={t('Delete')}
                     >
                       <FaTrash />
                     </button>
