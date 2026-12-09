@@ -1,7 +1,7 @@
 {
   "name": "heiqiaoba-hms-frontend",
   "version": "1.0.0",
-  "description": "HeiQiaoBa 酒店管理系统前端（私有化改造版）",
+  "description": "HeiQiaoBa 酒店管理系统前端",
   "type": "module",
   "scripts": {
     "dev": "vite",

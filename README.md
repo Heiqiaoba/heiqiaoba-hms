@@ -9,9 +9,10 @@ HeiQiaoBa 的个人酒店管理系统，覆盖员工管理、客房、预订、�
 - `frontend/` — React 18 + Vite 5 + React Router + Tailwind（统一 `hqb-` class 前缀）+ Chart.js + react-hook-form + zod
 - `backend/` — Node.js + Express + MySQL（mysql2）+ JWT + Nodemailer
 - `database/` — 数据库建表 SQL
-- `scripts/` — 一键启停 / 备份脚本（`start.sh` · `stop.sh` · `backup.sh`）
-- `docs/deploy.md` — 生产部署指引
-- `.github/workflows/ci.yml` — CI：前端构建 + 后端语法检查 + Compose 校验
+- `scripts/` — 一键启停 / 备份 / 恢复脚本（`start.sh` · `stop.sh` · `backup.sh` · `restore.sh`）
+- `migrations/` — 数据库版本化迁移（位于 `backend/migrations/`）
+- `docs/` — 生产部署与配置参考（`deploy.md` · `configuration.md`）
+- `.github/workflows/ci.yml` — CI：前端构建 + 后端单测 + Compose 校验
 - `AGENTS.md` — AI 协作规范（**commit 中英双语**为强制要求）
 
 ## 端口
@@ -86,8 +87,8 @@ cd ../frontend && npm run dev  # http://localhost:3000
 ## 备份与恢复
 
 ```bash
-./scripts/backup.sh            # 导出数据库到 ./backups/backup-YYYYMMDD-HHMMSS.tar.gz
-# 恢复：解压后 docker compose exec -T mysql mysql -u root -p"$DB_PASSWORD" "$DB_NAME" < restore/database.sql
+./scripts/backup.sh                            # 导出数据库到 ./backups/backup-YYYYMMDD-HHMMSS.tar.gz
+./scripts/restore.sh ./backups/backup-xxx.tar.gz  # 校验完整性并恢复（会二次确认）
 ```
 
 ## 文档索引
@@ -95,6 +96,7 @@ cd ../frontend && npm run dev  # http://localhost:3000
 | 文档 | 内容 |
 |---|---|
 | [`docs/deploy.md`](docs/deploy.md) | 生产部署：Docker Compose + 反向代理 + HTTPS + 备份 |
+| [`docs/configuration.md`](docs/configuration.md) | 全部环境变量的含义、默认值与是否必填 |
 | [`AGENTS.md`](AGENTS.md) | AI 协作规范：中英双语 commit、验证与数据库约定 |
 
 ## 说明

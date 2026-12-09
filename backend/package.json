@@ -1,7 +1,7 @@
 {
   "name": "heiqiaoba-hms-backend",
   "version": "1.0.0",
-  "description": "HeiQiaoBa 酒店管理系统 API（私有化改造版）",
+  "description": "HeiQiaoBa 酒店管理系统 API",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
